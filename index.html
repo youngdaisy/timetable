@@ -6,10 +6,40 @@
   <title>시간표 편집기</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gaegu:wght@400;700&family=Gamja+Flower&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hi+Melody&family=IBM+Plex+Sans+KR:wght@400;700&family=Jua&family=Nanum+Gothic:wght@400;700&family=Noto+Sans+KR:wght@400;700&family=Single+Day&family=Sunflower:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
+    /* 요청하신 한글 웹폰트 정의 (CORS 허용 CDN) */
+    @font-face {
+      font-family: 'NanumBarunpen';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/NanumBarunpen.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'NanumSquareRound';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/NanumSquareRound.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'MaruBuri';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_20-10-21@1.0/MaruBuri-Regular.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'ChosunCentennial';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2206-02@1.0/ChosunCentennial.woff2') format('woff2');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --bg: #f1f5f9;
       --panel: #ffffff;
@@ -28,7 +58,7 @@
     }
 
     body {
-      font-family: 'Nanum Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
       background: var(--bg);
       color: var(--text);
       padding: 16px;
@@ -161,7 +191,7 @@
       border: 1px solid var(--border);
       background: #f8fafc;
       border-radius: 6px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       cursor: pointer;
       color: var(--text);
     }
@@ -180,16 +210,6 @@
       border-radius: 6px;
       font-size: 0.82rem;
       text-align: center;
-    }
-
-    .select-mini {
-      padding: 4px 6px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.82rem;
-      background: #fff;
-      color: var(--text);
-      cursor: pointer;
     }
 
     input[type="color"] {
@@ -229,7 +249,6 @@
       overflow: hidden;
     }
 
-    /* 실제 출력 해상도를 유지한 채 화면 폭에 맞춰 축소하는 래퍼 */
     #scale-wrapper {
       position: relative;
       display: flex;
@@ -238,7 +257,7 @@
       margin: 0 auto;
     }
 
-    /* 실제 인쇄/캡처 대상 시간표 카드 (편집 화면과 출력 화면 100% 동일 비율) */
+    /* 실제 인쇄/캡처 대상 시간표 카드 */
     #timetable-canvas {
       background: #ffffff;
       padding: 8px 10px;
@@ -503,23 +522,6 @@
       <button class="chip" onclick="changeFontSize(-1)">A-</button>
       <input type="number" id="font-size-input" class="input-mini" min="5" max="60" value="14" onchange="setFontSize(this.value)">
       <span>px</span>
-      <select id="font-size-select" class="select-mini" onchange="setFontSize(this.value)" title="빠른 크기 선택">
-        <option value="8">8px</option>
-        <option value="10">10px</option>
-        <option value="12">12px</option>
-        <option value="14" selected>14px</option>
-        <option value="16">16px</option>
-        <option value="18">18px</option>
-        <option value="20">20px</option>
-        <option value="24">24px</option>
-        <option value="28">28px</option>
-        <option value="32">32px</option>
-        <option value="36">36px</option>
-        <option value="42">42px</option>
-        <option value="48">48px</option>
-        <option value="54">54px</option>
-        <option value="60">60px</option>
-      </select>
       <button class="chip" onclick="changeFontSize(1)">A+</button>
       <button class="chip" id="btn-global-bold" onclick="toggleGlobalBold()">전체 <b>B</b></button>
     </div>
@@ -552,7 +554,7 @@
 
   <!-- 메인 작업 공간 -->
   <div class="workspace">
-    <!-- 시간표 캔버스 (편집 화면 = 출력 화면 1:1 비율 축소 뷰) -->
+    <!-- 시간표 캔버스 -->
     <div class="preview-area" id="preview-area">
       <div id="scale-wrapper">
         <div id="timetable-canvas">
@@ -571,7 +573,7 @@
         시간표에서 원하는 부분을 클릭하면 여기서 꾸밀 수 있습니다.
         <ul>
           <li><b>출력 비율 일치:</b> 지금 화면에 보이는 글자 크기와 비율 그대로 이미지와 PDF가 저장됩니다.</li>
-          <li><b>제목 클릭:</b> 제목 문구, 글자 크기(최대 60px), 정렬, 배경·테두리 변경</li>
+          <li><b>제목 클릭:</b> 제목 문구, 글자 크기(A-/A+ 및 직접 입력), 정렬, 배경·테두리 변경</li>
           <li><b>요일 헤더(월~금) 클릭:</b> 요일 이름·개별 색상 변경, <b>요일(열) 추가/삭제</b></li>
           <li><b>시간 헤더/칸 클릭:</b> 라벨·개별 색상 변경, <b>교시(행) 추가/삭제</b></li>
           <li><b>과목 셀 클릭:</b> 내용, 아이콘(가로 배치), 배경색, 글자색, 셀 병합</li>
@@ -597,7 +599,12 @@
 
         <div class="form-group">
           <label>제목 글자 크기 (8px ~ 60px)</label>
-          <input type="number" id="title-size-input" class="input-mini" min="8" max="60" step="1" value="16"> px
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button type="button" class="chip" onclick="changeTitleFontSize(-1)">A-</button>
+            <input type="number" id="title-size-input" class="input-mini" min="8" max="60" step="1" value="16" onchange="setTitleFontSizeInput(this.value)">
+            <span>px</span>
+            <button type="button" class="chip" onclick="changeTitleFontSize(1)">A+</button>
+          </div>
         </div>
 
         <div class="form-group">
@@ -736,18 +743,13 @@
 
 <script>
   const FONTS = [
-    { name: "기본", family: "'Nanum Gothic', sans-serif" },
-    { name: "고운돋움", family: "'Gowun Dodum', sans-serif" },
-    { name: "본고딕", family: "'Noto Sans KR', sans-serif" },
-    { name: "플렉스", family: "'IBM Plex Sans KR', sans-serif" },
-    { name: "주아", family: "'Jua', sans-serif" },
-    { name: "개구", family: "'Gaegu', cursive" },
-    { name: "하이멜로디", family: "'Hi Melody', cursive" },
-    { name: "싱글데이", family: "'Single Day', cursive" },
-    { name: "해바라기", family: "'Sunflower', sans-serif" },
-    { name: "감자꽃", family: "'Gamja Flower', cursive" },
-    { name: "도현", family: "'Do Hyeon', sans-serif" },
-    { name: "바탕", family: "'Gowun Batang', serif" }
+    { name: "기본폰트", family: "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" },
+    { name: "애플명조", family: "'AppleMyungjo', 'Noto Serif KR', serif" },
+    { name: "나눔고딕", family: "'Nanum Gothic', sans-serif" },
+    { name: "나눔바른펜", family: "'NanumBarunpen', sans-serif" },
+    { name: "나눔스퀘어라운드", family: "'NanumSquareRound', sans-serif" },
+    { name: "마루부리", family: "'MaruBuri', serif" },
+    { name: "조선100년체", family: "'ChosunCentennial', serif" }
   ];
 
   const ICONS = [
@@ -783,8 +785,8 @@
   ];
 
   const DAY_SEQUENCE = ["월", "화", "수", "목", "금", "토", "일", "비고"];
-  const STORAGE_KEY = "kids_timetable_editor_v7";
-  const BASE_SCALE = 4.2; // 1mm 당 실제 렌더링 픽셀 기준
+  const STORAGE_KEY = "kids_timetable_editor_v8";
+  const BASE_SCALE = 4.2;
 
   let state = {
     title: "📅 우리 아이 시간표",
@@ -797,7 +799,7 @@
       fg: "#1e293b",
       border: "none"
     },
-    fontFamily: "'Nanum Gothic', sans-serif",
+    fontFamily: FONTS[0].family,
     fontSize: 14,
     globalBold: false,
     widthMm: 85,
@@ -990,7 +992,7 @@
     renderTable();
   }
 
-  // 1px 단위 증감 및 5px ~ 60px 범위 설정
+  // 본문 폰트 크기 1px 단위 증감 및 5px ~ 60px 범위 설정
   function changeFontSize(delta) {
     setFontSize(Math.round(state.fontSize) + delta);
   }
@@ -1055,10 +1057,6 @@
     });
 
     document.getElementById("font-size-input").value = state.fontSize;
-    const sel = document.getElementById("font-size-select");
-    const matchingOpt = Array.from(sel.options).find(o => Number(o.value) === state.fontSize);
-    if (matchingOpt) sel.value = String(state.fontSize);
-
     document.getElementById("btn-global-bold").classList.toggle("active", state.globalBold);
 
     document.querySelectorAll("#size-chips .chip").forEach(b => {
@@ -1211,7 +1209,7 @@
     applyVisualScale();
   }
 
-  // 1. 제목 선택 및 편집
+  // 1. 제목 선택 및 편집 (제목 폰트 크기 A-/A+ 지원)
   function selectTitle() {
     selected = { type: "title" };
     showPanel("panel-title", "🏷️ 상단 제목 디자인 편집");
@@ -1224,6 +1222,20 @@
     tempTitleBold = ts.bold;
     tempTitleBorder = ts.border;
     syncTitlePanelButtons();
+    renderTable();
+  }
+
+  function changeTitleFontSize(delta) {
+    const input = document.getElementById("title-size-input");
+    const current = Math.round(Number(input.value) || state.titleStyle.fontSize);
+    setTitleFontSizeInput(current + delta);
+  }
+
+  function setTitleFontSizeInput(val) {
+    const clamped = Math.max(8, Math.min(60, Math.round(Number(val) || 16)));
+    document.getElementById("title-size-input").value = clamped;
+    state.titleStyle.fontSize = clamped;
+    pushHistory();
     renderTable();
   }
 
@@ -1484,8 +1496,11 @@
     renderTable();
   }
 
-  // 캡처 시 transform: scale(1) 원복 후 1:1 동일 모습 그대로 고해상도 스냅샷 생성
+  // 웹폰트 로딩 완료 대기 후 1:1 동일 비율 고해상도 스냅샷 생성
   async function captureHighResCanvas() {
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
     const target = document.getElementById("timetable-canvas");
     const origTransform = target.style.transform;
     const origBoxShadow = target.style.boxShadow;
@@ -1505,7 +1520,7 @@
     return canvas;
   }
 
-  // 이미지(PNG) 내보내기 (PC 즉시 다운로드 + 아이폰/모바일 사파리 이미지 모달/공유 지원)
+  // 이미지(PNG) 내보내기
   async function exportImage() {
     const prevSel = selected;
     selected = null;
@@ -1558,7 +1573,7 @@
     document.getElementById("image-modal").classList.add("hidden");
   }
 
-  // PDF 내보내기 (모든 규격을 A4 가로 297×210mm 용지 정중앙 실물 크기로 출력)
+  // PDF 내보내기 (모든 규격을 A4 가로 297×210mm 용지 정중앙 실물 크기로 출력 + 연하고 잔잔한 재단 점선)
   async function exportPDF() {
     const prevSel = selected;
     selected = null;
@@ -1584,11 +1599,11 @@
 
       pdf.addImage(imgData, "PNG", offsetX, offsetY, targetW, targetH);
 
-      // A4 전체 꽉 차는 크기가 아닐 경우 오리기 쉽도록 연한 점선 재단선 표시
+      // A4 전체 크기보다 작을 때 매우 연하고 잔잔한 점선 재단선 표시
       if (targetW < pageW || targetH < pageH) {
-        pdf.setDrawColor(180, 180, 180);
-        pdf.setLineWidth(0.3);
-        pdf.setLineDashPattern([2, 2], 0);
+        pdf.setDrawColor(220, 220, 220);
+        pdf.setLineWidth(0.15);
+        pdf.setLineDashPattern([0.8, 1.2], 0);
         pdf.rect(offsetX, offsetY, targetW, targetH);
       }
 
