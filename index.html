@@ -6,10 +6,9 @@
   <title>시간표 편집기</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gaegu:wght@400;700&family=Gamja+Flower&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Nanum+Gothic:wght@400;700&family=Single+Day&family=Sunflower:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gaegu:wght@400;700&family=Gamja+Flower&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hi+Melody&family=IBM+Plex+Sans+KR:wght@400;700&family=Jua&family=Nanum+Gothic:wght@400;700&family=Noto+Sans+KR:wght@400;700&family=Single+Day&family=Sunflower:wght@500;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -183,6 +182,16 @@
       text-align: center;
     }
 
+    .select-mini {
+      padding: 4px 6px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+    }
+
     input[type="color"] {
       width: 28px;
       height: 28px;
@@ -209,45 +218,43 @@
 
     .preview-area {
       background: #e2e8f0;
-      padding: 16px;
+      padding: 18px;
       border-radius: var(--radius);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 450px;
+      min-height: 360px;
       width: 100%;
       overflow: hidden;
     }
 
-    .size-badge {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-sub);
-      margin-bottom: 10px;
-      background: rgba(255,255,255,0.85);
-      padding: 4px 12px;
-      border-radius: 999px;
-      text-align: center;
+    /* 실제 출력 해상도를 유지한 채 화면 폭에 맞춰 축소하는 래퍼 */
+    #scale-wrapper {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      margin: 0 auto;
     }
 
-    /* 실제 인쇄/캡처 대상 시간표 카드 (바깥 여백 최소화) */
+    /* 실제 인쇄/캡처 대상 시간표 카드 (편집 화면과 출력 화면 100% 동일 비율) */
     #timetable-canvas {
       background: #ffffff;
-      padding: 6px 8px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      padding: 8px 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.14);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: width 0.2s, height 0.2s;
       color: #1e293b;
-      max-width: 100%;
+      transform-origin: top left;
+      flex-shrink: 0;
     }
 
     .tt-title-bar {
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       cursor: pointer;
-      padding: 2px 6px;
+      padding: 3px 8px;
       border-radius: 4px;
       transition: outline 0.15s;
     }
@@ -267,13 +274,12 @@
       table-layout: fixed;
     }
 
-    /* 셀 내부 여백을 최소한으로 줄여 가로 공간 극대화 */
     table.tt-table th,
     table.tt-table td {
-      border: 1px solid #cbd5e1;
+      border: 1.5px solid #cbd5e1;
       text-align: center;
       vertical-align: middle;
-      padding: 1px 1px;
+      padding: 2px 2px;
       word-break: keep-all;
       overflow-wrap: break-word;
       cursor: pointer;
@@ -283,12 +289,12 @@
 
     table.tt-table th {
       font-weight: 700;
-      height: 20px;
+      height: 1.9em;
     }
 
     table.tt-table th.selected,
     table.tt-table td.selected {
-      outline: 2px solid #2563eb;
+      outline: 2.5px solid #2563eb;
       outline-offset: -2px;
       z-index: 2;
     }
@@ -299,7 +305,7 @@
       flex-direction: row;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       flex-wrap: wrap;
       width: 100%;
     }
@@ -417,6 +423,47 @@
       margin-top: 10px;
     }
 
+    /* 모바일 이미지 저장용 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    .modal-card h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .modal-card p {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
+    .modal-card img {
+      max-width: 100%;
+      max-height: 55vh;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -431,7 +478,7 @@
       <span class="brand-icon">📅</span>
       <div>
         <h1>시간표 편집기</h1>
-        <p>제목·요일·시간·셀 클릭 편집 · 행/열 추가 · A4 가로 기준 PDF/이미지/Excel 저장</p>
+        <p>편집 화면과 동일한 비율로 출력 · A4 가로 기준 PDF & 이미지 저장</p>
       </div>
     </div>
     <div class="action-btns">
@@ -439,7 +486,6 @@
       <button class="btn" id="btn-redo" onclick="redo()" disabled>↪ 다시하기</button>
       <button class="btn" onclick="saveState(true)">💾 저장</button>
       <button class="btn btn-danger" onclick="resetAll()">🔄 초기화</button>
-      <button class="btn" onclick="exportExcel()">📊 Excel</button>
       <button class="btn btn-primary" onclick="exportImage()">🖼️ 이미지</button>
       <button class="btn btn-primary" onclick="exportPDF()">📄 PDF</button>
     </div>
@@ -450,10 +496,31 @@
     <div class="tool-row">
       <span class="tool-label">폰트</span>
       <div class="chip-group" id="font-chips"></div>
-      <span class="tool-label" style="min-width:auto; margin-left:8px;">크기</span>
-      <button class="chip" onclick="changeFontSize(-0.5)">A-</button>
-      <span id="font-size-label" style="font-weight:700; min-width:38px; text-align:center;">11px</span>
-      <button class="chip" onclick="changeFontSize(0.5)">A+</button>
+    </div>
+
+    <div class="tool-row">
+      <span class="tool-label">글자 크기</span>
+      <button class="chip" onclick="changeFontSize(-1)">A-</button>
+      <input type="number" id="font-size-input" class="input-mini" min="5" max="60" value="14" onchange="setFontSize(this.value)">
+      <span>px</span>
+      <select id="font-size-select" class="select-mini" onchange="setFontSize(this.value)" title="빠른 크기 선택">
+        <option value="8">8px</option>
+        <option value="10">10px</option>
+        <option value="12">12px</option>
+        <option value="14" selected>14px</option>
+        <option value="16">16px</option>
+        <option value="18">18px</option>
+        <option value="20">20px</option>
+        <option value="24">24px</option>
+        <option value="28">28px</option>
+        <option value="32">32px</option>
+        <option value="36">36px</option>
+        <option value="42">42px</option>
+        <option value="48">48px</option>
+        <option value="54">54px</option>
+        <option value="60">60px</option>
+      </select>
+      <button class="chip" onclick="changeFontSize(1)">A+</button>
       <button class="chip" id="btn-global-bold" onclick="toggleGlobalBold()">전체 <b>B</b></button>
     </div>
 
@@ -475,7 +542,7 @@
       <span class="tool-label">🎨 표시·색상</span>
       <button class="chip active" id="btn-toggle-title" onclick="toggleTitle()">제목 ON</button>
       <span>시간칸 <input type="number" id="input-time-w" class="input-mini" value="15" min="8" max="40" onchange="updateLayout()">%</span>
-      <span>줄간격 <input type="number" id="input-lh" class="input-mini" value="1.15" step="0.05" min="0.9" max="2.2" onchange="updateLayout()"></span>
+      <span>줄간격 <input type="number" id="input-lh" class="input-mini" value="1.2" step="0.05" min="0.9" max="2.2" onchange="updateLayout()"></span>
       <span style="margin-left:4px;">요일일괄 <input type="color" id="color-header-bg" value="#e0f2fe" onchange="applyAllHeaderColors()"></span>
       <span>글자 <input type="color" id="color-header-fg" value="#0369a1" onchange="applyAllHeaderColors()"></span>
       <span style="margin-left:4px;">시간칸일괄 <input type="color" id="color-time-bg" value="#f8fafc" onchange="applyAllTimeColors()"></span>
@@ -485,12 +552,13 @@
 
   <!-- 메인 작업 공간 -->
   <div class="workspace">
-    <!-- 시간표 캔버스 -->
+    <!-- 시간표 캔버스 (편집 화면 = 출력 화면 1:1 비율 축소 뷰) -->
     <div class="preview-area" id="preview-area">
-      <div class="size-badge" id="size-indicator">인쇄 규격: 85 × 55 mm</div>
-      <div id="timetable-canvas">
-        <div class="tt-title-bar" id="tt-title" onclick="selectTitle()">📅 우리 아이 시간표</div>
-        <table class="tt-table" id="tt-table"></table>
+      <div id="scale-wrapper">
+        <div id="timetable-canvas">
+          <div class="tt-title-bar" id="tt-title" onclick="selectTitle()">📅 우리 아이 시간표</div>
+          <table class="tt-table" id="tt-table"></table>
+        </div>
       </div>
     </div>
 
@@ -502,8 +570,8 @@
       <div id="panel-empty" class="empty-guide">
         시간표에서 원하는 부분을 클릭하면 여기서 꾸밀 수 있습니다.
         <ul>
-          <li><b>미세 폰트 조절:</b> 상단 <code>A-</code> / <code>A+</code> 버튼으로 <b>5px ~ 28px</b>까지 0.5px 단위로 조절할 수 있습니다.</li>
-          <li><b>제목 클릭:</b> 제목 문구, 글자 크기, 정렬, 배경·테두리 디자인 변경</li>
+          <li><b>출력 비율 일치:</b> 지금 화면에 보이는 글자 크기와 비율 그대로 이미지와 PDF가 저장됩니다.</li>
+          <li><b>제목 클릭:</b> 제목 문구, 글자 크기(최대 60px), 정렬, 배경·테두리 변경</li>
           <li><b>요일 헤더(월~금) 클릭:</b> 요일 이름·개별 색상 변경, <b>요일(열) 추가/삭제</b></li>
           <li><b>시간 헤더/칸 클릭:</b> 라벨·개별 색상 변경, <b>교시(행) 추가/삭제</b></li>
           <li><b>과목 셀 클릭:</b> 내용, 아이콘(가로 배치), 배경색, 글자색, 셀 병합</li>
@@ -528,8 +596,8 @@
         </div>
 
         <div class="form-group">
-          <label>제목 글자 크기 (px)</label>
-          <input type="number" id="title-size-input" class="input-mini" min="7" max="36" step="0.5" value="13"> px
+          <label>제목 글자 크기 (8px ~ 60px)</label>
+          <input type="number" id="title-size-input" class="input-mini" min="8" max="60" step="1" value="16"> px
         </div>
 
         <div class="form-group">
@@ -653,9 +721,25 @@
   </div>
 </div>
 
+<!-- 모바일 이미지 저장용 모달 -->
+<div id="image-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeImageModal()">
+  <div class="modal-card">
+    <h4>🖼️ 시간표 이미지 완성!</h4>
+    <p>아래 이미지를 <b>길게 눌러 '사진 앱에 저장'</b>하거나 공유 버튼으로 저장하세요.</p>
+    <img id="modal-preview-img" src="" alt="완성된 시간표 이미지">
+    <div class="row-actions" style="justify-content:center;">
+      <button class="btn btn-primary" id="modal-share-btn" onclick="shareGeneratedImage()">📤 공유 / 파일 저장</button>
+      <button class="btn" onclick="closeImageModal()">닫기</button>
+    </div>
+  </div>
+</div>
+
 <script>
   const FONTS = [
     { name: "기본", family: "'Nanum Gothic', sans-serif" },
+    { name: "고운돋움", family: "'Gowun Dodum', sans-serif" },
+    { name: "본고딕", family: "'Noto Sans KR', sans-serif" },
+    { name: "플렉스", family: "'IBM Plex Sans KR', sans-serif" },
     { name: "주아", family: "'Jua', sans-serif" },
     { name: "개구", family: "'Gaegu', cursive" },
     { name: "하이멜로디", family: "'Hi Melody', cursive" },
@@ -699,26 +783,27 @@
   ];
 
   const DAY_SEQUENCE = ["월", "화", "수", "목", "금", "토", "일", "비고"];
-  const STORAGE_KEY = "kids_timetable_editor_v6";
+  const STORAGE_KEY = "kids_timetable_editor_v7";
+  const BASE_SCALE = 4.2; // 1mm 당 실제 렌더링 픽셀 기준
 
   let state = {
     title: "📅 우리 아이 시간표",
     showTitle: true,
     titleStyle: {
       align: "center",
-      fontSize: 13,
+      fontSize: 16,
       bold: true,
       bg: "#ffffff",
       fg: "#1e293b",
       border: "none"
     },
     fontFamily: "'Nanum Gothic', sans-serif",
-    fontSize: 11,
+    fontSize: 14,
     globalBold: false,
     widthMm: 85,
     heightMm: 55,
     timeColWidth: 15,
-    lineHeight: 1.15,
+    lineHeight: 1.2,
     timeHeader: { label: "시간", bg: "#e0f2fe", fg: "#0369a1" },
     dayHeaders: [
       { label: "월", bg: "#e0f2fe", fg: "#0369a1" },
@@ -756,14 +841,8 @@
   let tempTitleAlign = "center";
   let tempTitleBold = true;
   let tempTitleBorder = "none";
-
-  function isASeriesOnA4Landscape(w, h) {
-    return (
-      (w === 148 && h === 105) ||
-      (w === 210 && h === 148) ||
-      (w === 297 && h === 210)
-    );
-  }
+  let latestGeneratedBlob = null;
+  let latestGeneratedFilename = "시간표.png";
 
   function init() {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -785,7 +864,7 @@
     syncControlsFromState();
     pushHistory();
     renderTable();
-    window.addEventListener("resize", renderTable);
+    window.addEventListener("resize", applyVisualScale);
   }
 
   function pushHistory() {
@@ -911,10 +990,15 @@
     renderTable();
   }
 
-  // 최소 5px ~ 최대 28px, 0.5px 단위 조절
+  // 1px 단위 증감 및 5px ~ 60px 범위 설정
   function changeFontSize(delta) {
-    const next = Math.round((state.fontSize + delta) * 10) / 10;
-    state.fontSize = Math.min(28, Math.max(5, next));
+    setFontSize(Math.round(state.fontSize) + delta);
+  }
+
+  function setFontSize(val) {
+    const parsed = Math.round(Number(val));
+    if (isNaN(parsed)) return;
+    state.fontSize = Math.min(60, Math.max(5, parsed));
     pushHistory();
     syncControlsFromState();
     renderTable();
@@ -936,7 +1020,7 @@
 
   function updateLayout() {
     state.timeColWidth = Number(document.getElementById("input-time-w").value) || 15;
-    state.lineHeight = Number(document.getElementById("input-lh").value) || 1.15;
+    state.lineHeight = Number(document.getElementById("input-lh").value) || 1.2;
     pushHistory();
     renderTable();
   }
@@ -969,7 +1053,12 @@
     document.querySelectorAll("#font-chips .chip").forEach(b => {
       b.classList.toggle("active", b.dataset.family === state.fontFamily);
     });
-    document.getElementById("font-size-label").textContent = `${state.fontSize}px`;
+
+    document.getElementById("font-size-input").value = state.fontSize;
+    const sel = document.getElementById("font-size-select");
+    const matchingOpt = Array.from(sel.options).find(o => Number(o.value) === state.fontSize);
+    if (matchingOpt) sel.value = String(state.fontSize);
+
     document.getElementById("btn-global-bold").classList.toggle("active", state.globalBold);
 
     document.querySelectorAll("#size-chips .chip").forEach(b => {
@@ -978,11 +1067,6 @@
     });
     document.getElementById("input-w").value = state.widthMm;
     document.getElementById("input-h").value = state.heightMm;
-
-    const isA4Print = isASeriesOnA4Landscape(state.widthMm, state.heightMm);
-    document.getElementById("size-indicator").textContent = isA4Print
-      ? `인쇄 규격: ${state.widthMm} × ${state.heightMm} mm (PDF 저장 시 A4 가로 용지 기준 출력)`
-      : `인쇄 규격: ${state.widthMm} × ${state.heightMm} mm`;
 
     const titleBtn = document.getElementById("btn-toggle-title");
     titleBtn.textContent = state.showTitle ? "제목 ON" : "제목 OFF";
@@ -999,19 +1083,28 @@
     document.getElementById("panel-heading").textContent = headingText;
   }
 
-  // 렌더링
+  // 실제 출력 픽셀 크기(rawW × rawH)로 렌더링 후 화면 크기에 맞춰 비율만 축소
+  function applyVisualScale() {
+    const canvas = document.getElementById("timetable-canvas");
+    const wrapper = document.getElementById("scale-wrapper");
+    const previewArea = document.getElementById("preview-area");
+
+    const rawW = Math.round(state.widthMm * BASE_SCALE);
+    const rawH = Math.round(state.heightMm * BASE_SCALE);
+
+    canvas.style.width = `${rawW}px`;
+    canvas.style.height = `${rawH}px`;
+
+    const availW = Math.max(240, previewArea.clientWidth - 36);
+    const scale = Math.min(1, availW / rawW);
+
+    canvas.style.transform = `scale(${scale})`;
+    wrapper.style.width = `${Math.round(rawW * scale)}px`;
+    wrapper.style.height = `${Math.round(rawH * scale)}px`;
+  }
+
   function renderTable() {
     const canvas = document.getElementById("timetable-canvas");
-    const previewArea = document.getElementById("preview-area");
-    const baseScale = 4.2;
-    const rawW = state.widthMm * baseScale;
-    const maxAvailableW = Math.max(260, previewArea.clientWidth - 32);
-    const effectiveW = Math.min(rawW, maxAvailableW);
-    const ratio = state.heightMm / state.widthMm;
-    const effectiveH = Math.round(effectiveW * ratio);
-
-    canvas.style.width = `${Math.round(effectiveW)}px`;
-    canvas.style.minHeight = `${effectiveH}px`;
     canvas.style.fontFamily = state.fontFamily;
     canvas.style.fontSize = `${state.fontSize}px`;
     canvas.style.lineHeight = state.lineHeight;
@@ -1114,6 +1207,8 @@
       tbody.appendChild(tr);
     });
     table.appendChild(tbody);
+
+    applyVisualScale();
   }
 
   // 1. 제목 선택 및 편집
@@ -1166,7 +1261,7 @@
     state.title = document.getElementById("title-text-input").value;
     state.titleStyle = {
       align: tempTitleAlign,
-      fontSize: Math.max(7, Math.min(36, Number(document.getElementById("title-size-input").value) || 13)),
+      fontSize: Math.max(8, Math.min(60, Math.round(Number(document.getElementById("title-size-input").value) || 16))),
       bold: tempTitleBold,
       bg: document.getElementById("title-bg-input").value,
       fg: document.getElementById("title-fg-input").value,
@@ -1389,18 +1484,13 @@
     renderTable();
   }
 
-  // 캡처 전 실제 비율 크기 복원 후 고해상도 스냅샷 생성
+  // 캡처 시 transform: scale(1) 원복 후 1:1 동일 모습 그대로 고해상도 스냅샷 생성
   async function captureHighResCanvas() {
     const target = document.getElementById("timetable-canvas");
-    const origWidth = target.style.width;
-    const origMinHeight = target.style.minHeight;
-    const origMaxWidth = target.style.maxWidth;
+    const origTransform = target.style.transform;
     const origBoxShadow = target.style.boxShadow;
 
-    const captureScale = 4.2;
-    target.style.maxWidth = "none";
-    target.style.width = `${Math.round(state.widthMm * captureScale)}px`;
-    target.style.minHeight = `${Math.round(state.heightMm * captureScale)}px`;
+    target.style.transform = "scale(1)";
     target.style.boxShadow = "none";
 
     const canvas = await html2canvas(target, {
@@ -1409,43 +1499,76 @@
       useCORS: true
     });
 
-    target.style.width = origWidth;
-    target.style.minHeight = origMinHeight;
-    target.style.maxWidth = origMaxWidth;
+    target.style.transform = origTransform;
     target.style.boxShadow = origBoxShadow;
 
     return canvas;
   }
 
-  // 이미지(PNG) 내보내기
+  // 이미지(PNG) 내보내기 (PC 즉시 다운로드 + 아이폰/모바일 사파리 이미지 모달/공유 지원)
   async function exportImage() {
     const prevSel = selected;
     selected = null;
     renderTable();
 
-    const canvas = await captureHighResCanvas();
-    const link = document.createElement("a");
-    link.download = `시간표_${state.widthMm}x${state.heightMm}mm.png`;
-    link.href = canvas.toDataURL("image/png");
-    link.click();
+    try {
+      const canvas = await captureHighResCanvas();
+      const dataUrl = canvas.toDataURL("image/png");
+      latestGeneratedFilename = `시간표_${state.widthMm}x${state.heightMm}mm.png`;
 
-    selected = prevSel;
-    renderTable();
+      await new Promise(resolve => canvas.toBlob(b => { latestGeneratedBlob = b; resolve(); }, "image/png"));
+
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      if (isMobile) {
+        document.getElementById("modal-preview-img").src = dataUrl;
+        document.getElementById("image-modal").classList.remove("hidden");
+      } else {
+        const link = document.createElement("a");
+        link.download = latestGeneratedFilename;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+    } catch (err) {
+      alert("이미지 생성 중 오류가 발생했습니다. 다시 시도해 주세요.");
+    } finally {
+      selected = prevSel;
+      renderTable();
+    }
   }
 
-  // PDF 내보내기 (A6, A5, A4는 A4 가로 297×210mm 용지 기준으로 출력)
+  async function shareGeneratedImage() {
+    if (!latestGeneratedBlob) return;
+    const file = new File([latestGeneratedBlob], latestGeneratedFilename, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({
+          files: [file],
+          title: "우리 아이 시간표"
+        });
+      } catch (e) {}
+    } else {
+      const url = URL.createObjectURL(latestGeneratedBlob);
+      window.open(url, "_blank");
+    }
+  }
+
+  function closeImageModal() {
+    document.getElementById("image-modal").classList.add("hidden");
+  }
+
+  // PDF 내보내기 (모든 규격을 A4 가로 297×210mm 용지 정중앙 실물 크기로 출력)
   async function exportPDF() {
     const prevSel = selected;
     selected = null;
     renderTable();
 
-    const canvas = await captureHighResCanvas();
-    const imgData = canvas.toDataURL("image/png");
-    const { jsPDF } = window.jspdf;
+    try {
+      const canvas = await captureHighResCanvas();
+      const imgData = canvas.toDataURL("image/png");
+      const { jsPDF } = window.jspdf;
 
-    const useA4Landscape = isASeriesOnA4Landscape(state.widthMm, state.heightMm);
-
-    if (useA4Landscape) {
       const pageW = 297;
       const pageH = 210;
       const pdf = new jsPDF({
@@ -1454,13 +1577,14 @@
         format: [pageW, pageH]
       });
 
-      const targetW = state.widthMm;
-      const targetH = state.heightMm;
+      const targetW = Math.min(pageW, state.widthMm);
+      const targetH = Math.min(pageH, state.heightMm);
       const offsetX = (pageW - targetW) / 2;
       const offsetY = (pageH - targetH) / 2;
 
       pdf.addImage(imgData, "PNG", offsetX, offsetY, targetW, targetH);
 
+      // A4 전체 꽉 차는 크기가 아닐 경우 오리기 쉽도록 연한 점선 재단선 표시
       if (targetW < pageW || targetH < pageH) {
         pdf.setDrawColor(180, 180, 180);
         pdf.setLineWidth(0.3);
@@ -1468,33 +1592,11 @@
         pdf.rect(offsetX, offsetY, targetW, targetH);
       }
 
-      const labelMap = { 148: "A6", 210: "A5", 297: "A4" };
-      const sizeTag = labelMap[targetW] || `${targetW}x${targetH}mm`;
-      pdf.save(`시간표_${sizeTag}_A4가로출력용.pdf`);
-    } else {
-      const orientation = state.widthMm >= state.heightMm ? "l" : "p";
-      const pdf = new jsPDF({
-        orientation,
-        unit: "mm",
-        format: [state.widthMm, state.heightMm]
-      });
-      pdf.addImage(imgData, "PNG", 0, 0, state.widthMm, state.heightMm);
-      pdf.save(`시간표_${state.widthMm}x${state.heightMm}mm.pdf`);
+      pdf.save(`시간표_${state.widthMm}x${state.heightMm}mm_A4가로출력.pdf`);
+    } finally {
+      selected = prevSel;
+      renderTable();
     }
-
-    selected = prevSel;
-    renderTable();
-  }
-
-  function exportExcel() {
-    const aoa = [[state.timeHeader.label, ...state.dayHeaders.map(d => d.label)]];
-    state.rows.forEach(r => {
-      aoa.push([r.time, ...r.cells.map(c => c.hidden ? "" : `${c.icon ? c.icon + " " : ""}${c.text}`)]);
-    });
-    const ws = XLSX.utils.aoa_to_sheet(aoa);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, "시간표");
-    XLSX.writeFile(wb, "우리_아이_시간표.xlsx");
   }
 
   init();
