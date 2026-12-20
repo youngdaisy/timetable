@@ -11,7 +11,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
-    /* 요청하신 한글 웹폰트 정의 (CORS 허용 CDN) */
     @font-face {
       font-family: 'NanumBarunpen';
       src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/NanumBarunpen.woff') format('woff');
@@ -255,6 +254,16 @@
       text-align: center;
     }
 
+    .select-slot {
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      background: #fff;
+      color: var(--text);
+      min-width: 145px;
+    }
+
     input[type="color"] {
       width: 28px;
       height: 28px;
@@ -336,7 +345,6 @@
       table-layout: fixed;
     }
 
-    /* 메인 표 테두리 두께를 가장 얇은 선(0.5px)으로 적용 */
     table.tt-table th,
     table.tt-table td {
       border: 0.5px solid #cbd5e1;
@@ -362,7 +370,6 @@
       z-index: 2;
     }
 
-    /* 아이콘 + 내용 가로 나란히 밀착 배치 */
     .cell-inner {
       display: flex;
       flex-direction: row;
@@ -430,7 +437,6 @@
       font-family: inherit;
     }
 
-    /* 아이콘 선택 그리드 */
     .icon-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -486,7 +492,6 @@
       margin-top: 10px;
     }
 
-    /* 모바일 이미지 저장용 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -541,13 +546,12 @@
       <span class="brand-icon">📅</span>
       <div>
         <h1>시간표 편집기</h1>
-        <p>편집 화면과 동일한 비율로 출력 · A4 가로 기준 PDF & 이미지 저장</p>
+        <p>편집 화면과 동일한 비율로 출력 · 버전 저장 및 백업 파일 불러오기 지원</p>
       </div>
     </div>
     <div class="action-btns">
       <button class="btn" id="btn-undo" onclick="undo()" disabled>↩ 되돌리기</button>
       <button class="btn" id="btn-redo" onclick="redo()" disabled>↪ 다시하기</button>
-      <button class="btn" onclick="saveState(true)">💾 저장</button>
       <button class="btn btn-danger" onclick="resetAll()">🔄 초기화</button>
       <button class="btn btn-primary" onclick="exportImage()">🖼️ 이미지</button>
       <button class="btn btn-primary" onclick="exportPDF()">📄 PDF</button>
@@ -556,6 +560,20 @@
 
   <!-- 서식 & 사이즈 툴바 -->
   <section class="toolbar">
+    <!-- 저장 & 불러오기 바 -->
+    <div class="tool-row">
+      <span class="tool-label">💾 버전 관리</span>
+      <select id="slot-select" class="select-slot" onchange="loadSelectedSlot()">
+        <option value="">-- 저장된 버전 선택 --</option>
+      </select>
+      <button class="chip" onclick="saveNewSlot()">＋ 현재 버전 저장</button>
+      <button class="chip" onclick="deleteSelectedSlot()">버전 삭제</button>
+      <span style="color:#cbd5e1;">|</span>
+      <button class="chip" onclick="exportBackupFile()">📥 파일 백업(.json)</button>
+      <button class="chip" onclick="document.getElementById('backup-file-input').click()">📂 파일 불러오기</button>
+      <input type="file" id="backup-file-input" accept=".json,application/json" class="hidden" onchange="importBackupFile(event)">
+    </div>
+
     <div class="tool-row">
       <span class="tool-label">폰트</span>
       <div class="chip-group" id="font-chips"></div>
@@ -598,7 +616,6 @@
 
   <!-- 메인 작업 공간 -->
   <div class="workspace">
-    <!-- 시간표 캔버스 -->
     <div class="preview-area" id="preview-area">
       <div id="scale-wrapper">
         <div id="timetable-canvas">
@@ -608,15 +625,13 @@
       </div>
     </div>
 
-    <!-- 우측 편집 패널 -->
     <aside class="editor-panel">
       <h3 id="panel-heading">👆 편집할 영역을 선택하세요</h3>
 
-      <!-- 미선택 안내 -->
       <div id="panel-empty" class="empty-guide">
         시간표에서 원하는 부분을 클릭하면 여기서 꾸밀 수 있습니다.
         <ul>
-          <li><b>출력 비율 일치:</b> 지금 화면에 보이는 글자 크기와 비율 그대로 이미지와 PDF가 저장됩니다.</li>
+          <li><b>저장 & 다시 수정:</b> 상단 <b>＋ 현재 버전 저장</b>으로 여러 개를 저장해 두고 드롭다운에서 불러오거나, <b>📥 파일 백업(.json)</b>으로 저장한 파일을 다른 기기에서 <b>📂 파일 불러오기</b>로 이어서 수정할 수 있습니다.</li>
           <li><b>제목 클릭:</b> 제목 문구, 글자 크기(A-/A+ 및 직접 입력), 정렬, 배경·테두리 변경</li>
           <li><b>요일 헤더(월~금) 클릭:</b> 요일 이름·개별 색상 변경, <b>요일(열) 추가/삭제</b></li>
           <li><b>시간 헤더/칸 클릭:</b> 라벨·개별 색상 변경, <b>교시(행) 추가/삭제</b></li>
@@ -834,7 +849,8 @@
   ];
 
   const DAY_SEQUENCE = ["월", "화", "수", "목", "금", "토", "일", "비고"];
-  const STORAGE_KEY = "kids_timetable_editor_v9";
+  const STORAGE_KEY = "kids_timetable_editor_v10";
+  const SLOTS_KEY = "kids_timetable_slots_v1";
   const BASE_SCALE = 4.2;
 
   let state = {
@@ -896,7 +912,7 @@
   let latestGeneratedFilename = "시간표.png";
 
   function init() {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("kids_timetable_editor_v9");
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -912,18 +928,142 @@
     buildPalette("col-palette", "col-bg-input");
     buildPalette("time-palette", "time-bg-input");
     bindSizeChips();
+    refreshSlotDropdown();
     syncControlsFromState();
     pushHistory();
     renderTable();
     window.addEventListener("resize", applyVisualScale);
   }
 
+  /* =========================================================
+     버전 다중 저장 & JSON 백업 파일 내보내기/불러오기
+  ========================================================= */
+  function getSavedSlots() {
+    try {
+      return JSON.parse(localStorage.getItem(SLOTS_KEY) || "{}");
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function refreshSlotDropdown(selectedName = "") {
+    const select = document.getElementById("slot-select");
+    const slots = getSavedSlots();
+    const names = Object.keys(slots);
+    select.innerHTML = `<option value="">-- 저장된 버전 (${names.length}개) --</option>`;
+    names.forEach(name => {
+      const opt = document.createElement("option");
+      opt.value = name;
+      opt.textContent = name;
+      if (name === selectedName) opt.selected = true;
+      select.appendChild(opt);
+    });
+  }
+
+  function saveNewSlot() {
+    const defaultName = state.title.replace(/[^\w가-힣\s]/g, "").trim() || "내 시간표";
+    const name = prompt("저장할 버전 이름을 입력하세요 (같은 이름 입력 시 덮어쓰기):", defaultName);
+    if (!name || !name.trim()) return;
+    const cleanName = name.trim();
+    const slots = getSavedSlots();
+    slots[cleanName] = JSON.parse(JSON.stringify(state));
+    localStorage.setItem(SLOTS_KEY, JSON.stringify(slots));
+    refreshSlotDropdown(cleanName);
+    alert(`'${cleanName}' 버전이 저장되었습니다. 상단 드롭다운에서 언제든 다시 불러올 수 있습니다.`);
+  }
+
+  function loadSelectedSlot() {
+    const name = document.getElementById("slot-select").value;
+    if (!name) return;
+    const slots = getSavedSlots();
+    if (!slots[name]) return;
+    state = JSON.parse(JSON.stringify(slots[name]));
+    selected = null;
+    showPanel("panel-empty", "👆 편집할 영역을 선택하세요");
+    pushHistory();
+    syncControlsFromState();
+    renderTable();
+  }
+
+  function deleteSelectedSlot() {
+    const name = document.getElementById("slot-select").value;
+    if (!name) {
+      alert("먼저 드롭다운에서 삭제할 버전을 선택해 주세요.");
+      return;
+    }
+    if (!confirm(`'${name}' 저장 버전을 삭제할까요?`)) return;
+    const slots = getSavedSlots();
+    delete slots[name];
+    localStorage.setItem(SLOTS_KEY, JSON.stringify(slots));
+    refreshSlotDropdown();
+  }
+
+  async function exportBackupFile() {
+    const cleanTitle = (state.title.replace(/[^\w가-힣]/g, "") || "시간표").slice(0, 15);
+    const filename = `${cleanTitle}_백업.json`;
+    const jsonStr = JSON.stringify(state, null, 2);
+    const blob = new Blob([jsonStr], { type: "application/json" });
+
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    if (isMobile && navigator.canShare) {
+      const file = new File([blob], filename, { type: "application/json" });
+      if (navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: "시간표 백업 파일"
+          });
+          return;
+        } catch (e) {}
+      }
+    }
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function importBackupFile(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (!parsed || !Array.isArray(parsed.dayHeaders) || !Array.isArray(parsed.rows)) {
+          alert("올바른 시간표 백업(.json) 파일이 아닙니다.");
+          return;
+        }
+        state = parsed;
+        selected = null;
+        showPanel("panel-empty", "👆 편집할 영역을 선택하세요");
+        pushHistory();
+        syncControlsFromState();
+        renderTable();
+        alert("백업 파일을 성공적으로 불러왔습니다! 이어서 수정할 수 있습니다.");
+      } catch (err) {
+        alert("파일을 읽는 중 오류가 발생했습니다.");
+      } finally {
+        event.target.value = "";
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  /* =========================================================
+     히스토리 및 기본 편집 로직
+  ========================================================= */
   function pushHistory() {
     history = history.slice(0, historyIdx + 1);
     history.push(JSON.stringify(state));
     historyIdx++;
     updateHistoryButtons();
-    saveState(false);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
 
   function undo() {
@@ -951,14 +1091,10 @@
     document.getElementById("btn-redo").disabled = historyIdx >= history.length - 1;
   }
 
-  function saveState(notify) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    if (notify) alert("현재 시간표가 브라우저에 저장되었습니다!");
-  }
-
   function resetAll() {
-    if (confirm("시간표를 초기 상태로 되돌릴까요?")) {
+    if (confirm("현재 편집 중인 시간표를 초기 상태로 되돌릴까요? (저장된 버전 목록은 유지됩니다)")) {
       localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem("kids_timetable_editor_v9");
       location.reload();
     }
   }
@@ -1155,7 +1291,6 @@
     canvas.style.lineHeight = state.lineHeight;
     canvas.style.fontWeight = state.globalBold ? "700" : "400";
 
-    // 제목 렌더링
     const titleEl = document.getElementById("tt-title");
     const ts = state.titleStyle;
     titleEl.textContent = state.title;
@@ -1181,7 +1316,6 @@
     const table = document.getElementById("tt-table");
     table.innerHTML = "";
 
-    // 헤더 행
     const thead = document.createElement("thead");
     const headTr = document.createElement("tr");
 
@@ -1208,7 +1342,6 @@
     thead.appendChild(headTr);
     table.appendChild(thead);
 
-    // 데이터 행
     const tbody = document.createElement("tbody");
 
     state.rows.forEach((row, rIdx) => {
@@ -1330,7 +1463,7 @@
     renderTable();
   }
 
-  // 2. 시간 헤더 & 요일 헤더 선택/편집/열 추가·삭제
+  // 2. 시간 헤더 & 요일 헤더 선택/편집
   function selectTimeHeader() {
     selected = { type: "timeHeader" };
     showPanel("panel-col", "🕐 왼쪽 상단 '시간' 헤더 편집");
@@ -1543,7 +1676,7 @@
     renderTable();
   }
 
-  // 웹폰트 로딩 완료 대기 후 1:1 동일 비율 고해상도 스냅샷 생성
+  // 스냅샷 생성
   async function captureHighResCanvas() {
     if (document.fonts && document.fonts.ready) {
       await document.fonts.ready;
@@ -1620,7 +1753,7 @@
     document.getElementById("image-modal").classList.add("hidden");
   }
 
-  // PDF 내보내기 (모든 규격을 A4 가로 297×210mm 용지 정중앙 실물 크기로 출력 + 연하고 잔잔한 재단 점선)
+  // PDF 내보내기
   async function exportPDF() {
     const prevSel = selected;
     selected = null;
