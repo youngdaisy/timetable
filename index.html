@@ -67,20 +67,6 @@
       font-style: normal;
       font-display: swap;
     }
-    @font-face {
-      font-family: 'Cafe24Ssurround';
-      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24Ssurround.woff') format('woff');
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'yg-jalnan';
-      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_four@1.2/JalnanOTF00.woff') format('woff');
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
 
     :root {
       --bg: #f1f5f9;
@@ -322,12 +308,34 @@
       flex-shrink: 0;
     }
 
+    /* A6 / A5 / A4 자동 행높이 모드 */
+    #timetable-canvas.auto-height {
+      height: auto !important;
+      justify-content: flex-start;
+      padding: 14px 16px;
+    }
+
+    #timetable-canvas.auto-height table.tt-table {
+      flex: 0 0 auto;
+      height: auto;
+    }
+
+    #timetable-canvas.auto-height table.tt-table th,
+    #timetable-canvas.auto-height table.tt-table td {
+      height: auto;
+      padding: 0.48em 0.35em;
+    }
+
     .tt-title-bar {
       margin-bottom: 5px;
       cursor: pointer;
       padding: 3px 8px;
       border-radius: 4px;
       transition: outline 0.15s;
+    }
+
+    #timetable-canvas.auto-height .tt-title-bar {
+      margin-bottom: 10px;
     }
 
     .tt-title-bar:hover {
@@ -546,7 +554,7 @@
       <span class="brand-icon">📅</span>
       <div>
         <h1>시간표 편집기</h1>
-        <p>편집 화면과 동일한 비율로 출력 · 버전 저장 및 백업 파일 불러오기 지원</p>
+        <p>카드형(고정높이) & A6·A5·A4(글자높이 자동 행높이) 지원</p>
       </div>
     </div>
     <div class="action-btns">
@@ -594,9 +602,9 @@
         <button class="chip active" data-w="85" data-h="55">85×55mm</button>
         <button class="chip" data-w="98" data-h="68">98×68mm</button>
         <button class="chip" data-w="100" data-h="70">100×70mm</button>
-        <button class="chip" data-w="148" data-h="105">A6 (148×105)</button>
-        <button class="chip" data-w="210" data-h="148">A5 (210×148)</button>
-        <button class="chip" data-w="297" data-h="210">A4 (297×210)</button>
+        <button class="chip" data-w="148" data-h="105">A6 (자동높이)</button>
+        <button class="chip" data-w="210" data-h="148">A5 (자동높이)</button>
+        <button class="chip" data-w="297" data-h="210">A4 (자동높이)</button>
       </div>
       <span>W <input type="number" id="input-w" class="input-mini" value="85" onchange="applyCustomSize()"></span>
       <span>× H <input type="number" id="input-h" class="input-mini" value="55" onchange="applyCustomSize()"> mm</span>
@@ -631,11 +639,11 @@
       <div id="panel-empty" class="empty-guide">
         시간표에서 원하는 부분을 클릭하면 여기서 꾸밀 수 있습니다.
         <ul>
-          <li><b>저장 & 다시 수정:</b> 상단 <b>＋ 현재 버전 저장</b>으로 여러 개를 저장해 두고 드롭다운에서 불러오거나, <b>📥 파일 백업(.json)</b>으로 저장한 파일을 다른 기기에서 <b>📂 파일 불러오기</b>로 이어서 수정할 수 있습니다.</li>
-          <li><b>제목 클릭:</b> 제목 문구, 글자 크기(A-/A+ 및 직접 입력), 정렬, 배경·테두리 변경</li>
-          <li><b>요일 헤더(월~금) 클릭:</b> 요일 이름·개별 색상 변경, <b>요일(열) 추가/삭제</b></li>
-          <li><b>시간 헤더/칸 클릭:</b> 라벨·개별 색상 변경, <b>교시(행) 추가/삭제</b></li>
-          <li><b>과목 셀 클릭:</b> 내용, 아이콘(가로 배치), 배경색, 글자색, 셀 병합</li>
+          <li><b>A6 / A5 / A4 자동 행높이:</b> A6·A5·A4 사이즈를 선택하면 각 행이 전체 용지 높이에 억지로 늘어나지 않고 <b>글자 높이에 따라 자동으로 알맞게 조정</b>됩니다.</li>
+          <li><b>저장 & 다시 수정:</b> 상단 <b>＋ 현재 버전 저장</b> 또는 <b>📥 파일 백업(.json)</b>으로 저장 후 언제든 불러와 이어서 수정할 수 있습니다.</li>
+          <li><b>제목 클릭:</b> 제목 문구, 글자 크기, 정렬, 배경·테두리 변경</li>
+          <li><b>요일/시간 헤더 클릭:</b> 이름·색상 변경 및 행·열 추가/삭제</li>
+          <li><b>과목 셀 클릭:</b> 내용, 아이콘(가로 배치), 색상, 셀 병합</li>
         </ul>
       </div>
 
@@ -811,9 +819,7 @@
     { name: "나눔바른펜", family: "'NanumBarunpen', sans-serif" },
     { name: "나눔스퀘어라운드", family: "'NanumSquareRound', sans-serif" },
     { name: "마루부리", family: "'MaruBuri', serif" },
-    { name: "조선100년체", family: "'ChosunCentennial', serif" },
-    { name: "카페24 써라운드", family: "'Cafe24Ssurround', sans-serif" },
-    { name: "여기어때 잘난체", family: "'yg-jalnan', sans-serif" }
+    { name: "조선100년체", family: "'ChosunCentennial', serif" }
   ];
 
   const ICONS = [
@@ -849,7 +855,7 @@
   ];
 
   const DAY_SEQUENCE = ["월", "화", "수", "목", "금", "토", "일", "비고"];
-  const STORAGE_KEY = "kids_timetable_editor_v10";
+  const STORAGE_KEY = "kids_timetable_editor_v11";
   const SLOTS_KEY = "kids_timetable_slots_v1";
   const BASE_SCALE = 4.2;
 
@@ -911,8 +917,13 @@
   let latestGeneratedBlob = null;
   let latestGeneratedFilename = "시간표.png";
 
+  // A6(148x105), A5(210x148), A4(297x210) 판별 (자동 행높이 모드)
+  function isAutoRowHeightMode() {
+    return state.widthMm >= 148;
+  }
+
   function init() {
-    const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("kids_timetable_editor_v9");
+    const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("kids_timetable_editor_v10") || localStorage.getItem("kids_timetable_editor_v9");
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -1094,6 +1105,7 @@
   function resetAll() {
     if (confirm("현재 편집 중인 시간표를 초기 상태로 되돌릴까요? (저장된 버전 목록은 유지됩니다)")) {
       localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem("kids_timetable_editor_v10");
       localStorage.removeItem("kids_timetable_editor_v9");
       location.reload();
     }
@@ -1270,11 +1282,20 @@
     const wrapper = document.getElementById("scale-wrapper");
     const previewArea = document.getElementById("preview-area");
 
-    const rawW = Math.round(state.widthMm * BASE_SCALE);
-    const rawH = Math.round(state.heightMm * BASE_SCALE);
+    const autoMode = isAutoRowHeightMode();
+    canvas.classList.toggle("auto-height", autoMode);
 
+    const rawW = Math.round(state.widthMm * BASE_SCALE);
     canvas.style.width = `${rawW}px`;
-    canvas.style.height = `${rawH}px`;
+
+    let rawH;
+    if (autoMode) {
+      canvas.style.height = "auto";
+      rawH = canvas.offsetHeight || Math.round(state.heightMm * BASE_SCALE);
+    } else {
+      rawH = Math.round(state.heightMm * BASE_SCALE);
+      canvas.style.height = `${rawH}px`;
+    }
 
     const availW = Math.max(240, previewArea.clientWidth - 36);
     const scale = Math.min(1, availW / rawW);
@@ -1753,7 +1774,7 @@
     document.getElementById("image-modal").classList.add("hidden");
   }
 
-  // PDF 내보내기
+  // PDF 내보내기 (자동 높이 모드에서는 실제 렌더링된 높이 비율 그대로 출력)
   async function exportPDF() {
     const prevSel = selected;
     selected = null;
@@ -1773,20 +1794,23 @@
       });
 
       const targetW = Math.min(pageW, state.widthMm);
-      const targetH = Math.min(pageH, state.heightMm);
+      const actualH = isAutoRowHeightMode()
+        ? Math.min(pageH, targetW * (canvas.height / canvas.width))
+        : Math.min(pageH, state.heightMm);
+
       const offsetX = (pageW - targetW) / 2;
-      const offsetY = (pageH - targetH) / 2;
+      const offsetY = (pageH - actualH) / 2;
 
-      pdf.addImage(imgData, "PNG", offsetX, offsetY, targetW, targetH);
+      pdf.addImage(imgData, "PNG", offsetX, offsetY, targetW, actualH);
 
-      if (targetW < pageW || targetH < pageH) {
+      if (targetW < pageW || actualH < pageH) {
         pdf.setDrawColor(220, 220, 220);
         pdf.setLineWidth(0.15);
         pdf.setLineDashPattern([0.8, 1.2], 0);
-        pdf.rect(offsetX, offsetY, targetW, targetH);
+        pdf.rect(offsetX, offsetY, targetW, actualH);
       }
 
-      pdf.save(`시간표_${state.widthMm}x${state.heightMm}mm_A4가로출력.pdf`);
+      pdf.save(`시간표_${state.widthMm}mm_A4가로출력.pdf`);
     } finally {
       selected = prevSel;
       renderTable();
