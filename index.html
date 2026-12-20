@@ -4,11 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>시간표 편집기</title>
-  <!-- Google Fonts (한글 손글씨/디자인 폰트) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gaegu:wght@400;700&family=Gamja+Flower&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Nanum+Gothic:wght@400;700&family=Nanum+Pen+Script&family=Single+Day&family=Sunflower:wght@500;700&display=swap" rel="stylesheet">
-  <!-- 이미지 / PDF / Excel 내보내기 라이브러리 -->
+  <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gaegu:wght@400;700&family=Gamja+Flower&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Nanum+Gothic:wght@400;700&family=Single+Day&family=Sunflower:wght@500;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -127,7 +125,7 @@
       background: #fef2f2;
     }
 
-    /* 툴바 (폰트, 사이즈, 색상) */
+    /* 툴바 */
     .toolbar {
       background: var(--panel);
       padding: 14px 18px;
@@ -195,10 +193,10 @@
       background: #fff;
     }
 
-    /* 메인 작업 영역 (좌: 미리보기 / 우: 셀 편집기) */
+    /* 메인 작업 공간 */
     .workspace {
       display: grid;
-      grid-template-columns: 1fr 340px;
+      grid-template-columns: 1fr 350px;
       gap: 16px;
       align-items: start;
     }
@@ -211,7 +209,7 @@
 
     .preview-area {
       background: #e2e8f0;
-      padding: 24px;
+      padding: 20px;
       border-radius: var(--radius);
       display: flex;
       flex-direction: column;
@@ -226,7 +224,7 @@
       font-weight: 700;
       color: var(--text-sub);
       margin-bottom: 10px;
-      background: rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.85);
       padding: 4px 10px;
       border-radius: 999px;
     }
@@ -234,7 +232,7 @@
     /* 실제 인쇄/캡처 대상 시간표 카드 */
     #timetable-canvas {
       background: #ffffff;
-      padding: 14px;
+      padding: 12px 14px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.12);
       display: flex;
       flex-direction: column;
@@ -246,7 +244,7 @@
     .tt-title-bar {
       text-align: center;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       font-size: 1.15em;
       cursor: pointer;
       padding: 2px 4px;
@@ -259,7 +257,7 @@
 
     table.tt-table {
       width: 100%;
-      height: 100%;
+      flex: 1;
       border-collapse: collapse;
       table-layout: fixed;
     }
@@ -269,7 +267,7 @@
       border: 1.5px solid #cbd5e1;
       text-align: center;
       vertical-align: middle;
-      padding: 4px 2px;
+      padding: 3px 2px;
       word-break: keep-all;
       overflow-wrap: break-word;
       cursor: pointer;
@@ -279,14 +277,52 @@
 
     table.tt-table th {
       font-weight: 700;
-      height: 28px;
+      height: 26px;
     }
 
-    table.tt-table td.selected,
-    table.tt-table th.selected {
+    table.tt-table td.selected {
       outline: 2.5px solid #2563eb;
       outline-offset: -2px;
       z-index: 2;
+    }
+
+    .cell-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+    }
+
+    .cell-ico {
+      font-size: 1.05em;
+      line-height: 1.1;
+    }
+
+    /* 하단 아이콘 범례 영역 */
+    .tt-legend {
+      margin-top: 7px;
+      padding-top: 5px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 10px;
+      font-size: 0.76em;
+      color: #475569;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .legend-item:hover {
+      background: #f1f5f9;
     }
 
     /* 우측 편집 패널 */
@@ -340,6 +376,41 @@
       font-family: inherit;
     }
 
+    /* 아이콘 선택 그리드 */
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+      max-height: 150px;
+      overflow-y: auto;
+      padding: 4px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+
+    .icon-btn {
+      height: 34px;
+      border: 1px solid transparent;
+      background: #fff;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover {
+      border-color: #cbd5e1;
+    }
+
+    .icon-btn.active {
+      border-color: var(--primary);
+      background: #eff6ff;
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
     .palette {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -348,15 +419,10 @@
     }
 
     .swatch {
-      height: 26px;
+      height: 24px;
       border-radius: 6px;
       border: 1px solid rgba(0,0,0,0.1);
       cursor: pointer;
-    }
-
-    .swatch.active {
-      outline: 2px solid var(--primary);
-      outline-offset: 1px;
     }
 
     .row-actions {
@@ -380,7 +446,7 @@
       <span class="brand-icon">📅</span>
       <div>
         <h1>시간표 편집기</h1>
-        <p>셀 클릭으로 편집 · 인쇄 사이즈 맞춤 · 이미지/PDF/Excel 다운로드</p>
+        <p>셀 클릭으로 편집 · 아이콘 & 범례 지원 · 이미지/PDF/Excel 저장</p>
       </div>
     </div>
     <div class="action-btns">
@@ -420,13 +486,14 @@
     </div>
 
     <div class="tool-row">
-      <span class="tool-label">🎨 스타일</span>
+      <span class="tool-label">🎨 표시·색상</span>
       <button class="chip active" id="btn-toggle-title" onclick="toggleTitle()">제목 ON</button>
+      <button class="chip active" id="btn-toggle-legend" onclick="toggleLegend()">범례 ON</button>
       <span>시간칸 <input type="number" id="input-time-w" class="input-mini" value="18" min="10" max="40" onchange="updateLayout()">%</span>
-      <span>줄간격 <input type="number" id="input-lh" class="input-mini" value="1.3" step="0.1" min="1.0" max="2.2" onchange="updateLayout()"></span>
-      <span style="margin-left:6px;">헤더배경 <input type="color" id="color-header-bg" value="#e0f2fe" onchange="updateColors()"></span>
+      <span>줄간격 <input type="number" id="input-lh" class="input-mini" value="1.25" step="0.05" min="1.0" max="2.2" onchange="updateLayout()"></span>
+      <span style="margin-left:4px;">헤더 <input type="color" id="color-header-bg" value="#e0f2fe" onchange="updateColors()"></span>
       <span>글자 <input type="color" id="color-header-fg" value="#0369a1" onchange="updateColors()"></span>
-      <span style="margin-left:6px;">시간칸배경 <input type="color" id="color-time-bg" value="#f8fafc" onchange="updateColors()"></span>
+      <span style="margin-left:4px;">시간칸 <input type="color" id="color-time-bg" value="#f8fafc" onchange="updateColors()"></span>
       <span>글자 <input type="color" id="color-time-fg" value="#334155" onchange="updateColors()"></span>
     </div>
   </section>
@@ -439,6 +506,7 @@
       <div id="timetable-canvas">
         <div class="tt-title-bar" id="tt-title" onclick="editTitle()">📅 우리 아이 시간표</div>
         <table class="tt-table" id="tt-table"></table>
+        <div class="tt-legend" id="tt-legend"></div>
       </div>
     </div>
 
@@ -450,9 +518,9 @@
       <div id="panel-empty" class="empty-guide">
         시간표의 셀을 클릭하면 여기서 편집할 수 있습니다.
         <ul>
-          <li><b>셀 편집:</b> 요일 칸 클릭 → 과목명·배경색·글자색·셀 병합</li>
+          <li><b>셀 편집:</b> 요일 칸 클릭 → 과목명·아이콘·배경색·병합</li>
+          <li><b>하단 범례:</b> 시간표에 넣은 아이콘이 아래 범례에 자동 표시되며, 범례 글씨를 누르면 설명을 수정할 수 있습니다.</li>
           <li><b>시간 편집:</b> 왼쪽 시간 칸 클릭 → 교시 수정, 행 추가/삭제</li>
-          <li><b>제목 편집:</b> 상단 제목 클릭 시 이름 변경</li>
         </ul>
       </div>
 
@@ -464,7 +532,12 @@
         </div>
 
         <div class="form-group">
-          <label>파스텔 배경색 선택</label>
+          <label>아이콘 선택 (선택 시 하단 범례에 표시)</label>
+          <div class="icon-grid" id="icon-grid"></div>
+        </div>
+
+        <div class="form-group">
+          <label>배경 & 글자 색상</label>
           <div class="palette" id="color-palette"></div>
           <div style="display:flex; align-items:center; gap:8px; margin-top:6px; font-size:0.8rem;">
             <span>배경 <input type="color" id="cell-bg" value="#ffffff"></span>
@@ -484,7 +557,7 @@
 
         <div class="row-actions">
           <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="applyCellEdit()">✓ 적용</button>
-          <button class="btn btn-danger" onclick="clearCell()">내용 비우기</button>
+          <button class="btn btn-danger" onclick="clearCell()">비우기</button>
         </div>
       </div>
 
@@ -520,53 +593,96 @@
     { name: "바탕", family: "'Gowun Batang', serif" }
   ];
 
+  const ICONS = [
+    { icon: "", label: "없음" },
+    { icon: "📖", label: "국어/독서" },
+    { icon: "🔢", label: "수학" },
+    { icon: "🌍", label: "통합교과" },
+    { icon: "🔤", label: "영어" },
+    { icon: "漢", label: "한자" },
+    { icon: "🎨", label: "미술" },
+    { icon: "🎵", label: "음악" },
+    { icon: "⚽", label: "체육복" },
+    { icon: "⚾", label: "야구" },
+    { icon: "🏊", label: "수영" },
+    { icon: "🥋", label: "태권도" },
+    { icon: "🎹", label: "피아노" },
+    { icon: "📚", label: "도서관" },
+    { icon: "🎒", label: "준비물" },
+    { icon: "🍱", label: "급식/간식" },
+    { icon: "🚌", label: "차량탑승" },
+    { icon: "🏫", label: "방과후" },
+    { icon: "🧩", label: "놀이/창체" },
+    { icon: "🛡️", label: "안전" },
+    { icon: "⭐", label: "중요" },
+    { icon: "❤️", label: "즐거움" },
+    { icon: "✏️", label: "숙제" },
+    { icon: "🏠", label: "하교" }
+  ];
+
   const PASTEL_COLORS = [
     "#ffffff", "#fef2f2", "#fff7ed", "#fefce8", "#f0fdf4", "#ecfeff", "#eff6ff",
     "#f5f3ff", "#fdf2f8", "#fee2e2", "#ffedd5", "#fef08a", "#dcfce7", "#dbeafe"
   ];
 
-  const STORAGE_KEY = "kids_timetable_editor_v1";
+  const STORAGE_KEY = "kids_timetable_editor_v2";
 
   let state = {
     title: "📅 우리 아이 시간표",
     showTitle: true,
+    showLegend: true,
     fontFamily: "'Nanum Gothic', sans-serif",
-    fontSize: 13,
+    fontSize: 12,
     globalBold: false,
     widthMm: 85,
     heightMm: 55,
     timeColWidth: 18,
-    lineHeight: 1.3,
+    lineHeight: 1.25,
     headerBg: "#e0f2fe",
     headerFg: "#0369a1",
     timeBg: "#f8fafc",
     timeFg: "#334155",
+    legendLabels: {
+      "⚽": "체육복",
+      "⚾": "야구교실",
+      "漢": "한자공부",
+      "📚": "책가방"
+    },
     days: ["월", "화", "수", "목", "금"],
     rows: [
-      { time: "1교시", cells: defaultRowCells(["국어", "수학", "국어", "통합", "수학"]) },
-      { time: "2교시", cells: defaultRowCells(["수학", "통합", "수학", "국어", "국어"]) },
-      { time: "3교시", cells: defaultRowCells(["통합", "국어", "통합", "창체", "통합"]) },
-      { time: "4교시", cells: defaultRowCells(["창체", "창체", "안전", "체육", "창체"]) },
-      { time: "방과후", cells: defaultRowCells(["야구", "한자", "독서", "야구", "놀이"]) }
+      { time: "1교시", cells: defaultRowCells([["국어",""], ["수학",""], ["국어",""], ["통합",""], ["수학",""]]) },
+      { time: "2교시", cells: defaultRowCells([["수학",""], ["통합",""], ["수학",""], ["국어",""], ["국어",""]]) },
+      { time: "3교시", cells: defaultRowCells([["통합",""], ["국어",""], ["통합",""], ["창체",""], ["통합",""]]) },
+      { time: "4교시", cells: defaultRowCells([["창체",""], ["창체",""], ["안전",""], ["체육","⚽"], ["창체",""]]) },
+      { time: "방과후", cells: defaultRowCells([["야구","⚾"], ["한자","漢"], ["독서","📚"], ["야구","⚾"], ["놀이",""]]) }
     ]
   };
 
-  function defaultRowCells(texts) {
-    return texts.map(t => ({ text: t, bg: "#ffffff", fg: "#1e293b", bold: false, rowSpan: 1, hidden: false }));
+  function defaultRowCells(pairs) {
+    return pairs.map(([t, ico]) => ({
+      text: t,
+      icon: ico || "",
+      bg: "#ffffff",
+      fg: "#1e293b",
+      bold: false,
+      rowSpan: 1,
+      hidden: false
+    }));
   }
 
   let history = [];
   let historyIdx = -1;
-  let selected = null; // { type: 'cell'|'time', r: number, c?: number }
+  let selected = null;
   let tempCellBold = false;
+  let tempCellIcon = "";
 
-  // 초기화
   function init() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       try { state = JSON.parse(saved); } catch (e) {}
     }
     buildFontChips();
+    buildIconGrid();
     buildPalette();
     bindSizeChips();
     syncControlsFromState();
@@ -638,6 +754,31 @@
     });
   }
 
+  function buildIconGrid() {
+    const grid = document.getElementById("icon-grid");
+    grid.innerHTML = "";
+    ICONS.forEach(item => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "icon-btn";
+      btn.title = item.label;
+      btn.dataset.icon = item.icon;
+      btn.textContent = item.icon || "없음";
+      if (!item.icon) btn.style.fontSize = "0.72rem";
+      btn.onclick = () => {
+        tempCellIcon = item.icon;
+        updateIconGridActive();
+      };
+      grid.appendChild(btn);
+    });
+  }
+
+  function updateIconGridActive() {
+    document.querySelectorAll("#icon-grid .icon-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.icon === tempCellIcon);
+    });
+  }
+
   function buildPalette() {
     const pal = document.getElementById("color-palette");
     PASTEL_COLORS.forEach(hex => {
@@ -692,6 +833,13 @@
     renderTable();
   }
 
+  function toggleLegend() {
+    state.showLegend = !state.showLegend;
+    pushHistory();
+    syncControlsFromState();
+    renderTable();
+  }
+
   function editTitle() {
     const next = prompt("시간표 제목을 입력하세요:", state.title);
     if (next !== null) {
@@ -703,7 +851,7 @@
 
   function updateLayout() {
     state.timeColWidth = Number(document.getElementById("input-time-w").value) || 18;
-    state.lineHeight = Number(document.getElementById("input-lh").value) || 1.3;
+    state.lineHeight = Number(document.getElementById("input-lh").value) || 1.25;
     pushHistory();
     renderTable();
   }
@@ -736,6 +884,10 @@
     titleBtn.textContent = state.showTitle ? "제목 ON" : "제목 OFF";
     titleBtn.classList.toggle("active", state.showTitle);
 
+    const legendBtn = document.getElementById("btn-toggle-legend");
+    legendBtn.textContent = state.showLegend ? "범례 ON" : "범례 OFF";
+    legendBtn.classList.toggle("active", state.showLegend);
+
     document.getElementById("input-time-w").value = state.timeColWidth;
     document.getElementById("input-lh").value = state.lineHeight;
     document.getElementById("color-header-bg").value = state.headerBg;
@@ -744,10 +896,8 @@
     document.getElementById("color-time-fg").value = state.timeFg;
   }
 
-  // 시간표 렌더링
   function renderTable() {
     const canvas = document.getElementById("timetable-canvas");
-    // 화면 미리보기 스케일 (1mm ≈ 4.2px 비율로 쾌적하게 표시)
     const scale = 4.2;
     canvas.style.width = `${Math.round(state.widthMm * scale)}px`;
     canvas.style.minHeight = `${Math.round(state.heightMm * scale)}px`;
@@ -763,7 +913,6 @@
     const table = document.getElementById("tt-table");
     table.innerHTML = "";
 
-    // 헤더 행
     const thead = document.createElement("thead");
     const headTr = document.createElement("tr");
 
@@ -784,12 +933,12 @@
     thead.appendChild(headTr);
     table.appendChild(thead);
 
-    // 데이터 행
+    const usedIcons = new Set();
     const tbody = document.createElement("tbody");
+
     state.rows.forEach((row, rIdx) => {
       const tr = document.createElement("tr");
 
-      // 시간 셀
       const timeTd = document.createElement("td");
       timeTd.textContent = row.time;
       timeTd.style.background = state.timeBg;
@@ -801,15 +950,23 @@
       timeTd.onclick = () => selectTime(rIdx);
       tr.appendChild(timeTd);
 
-      // 요일 셀
       row.cells.forEach((cell, cIdx) => {
         if (cell.hidden) return;
+        if (cell.icon) usedIcons.add(cell.icon);
+
         const td = document.createElement("td");
-        td.innerHTML = cell.text.replace(/\n/g, "<br>");
         td.style.background = cell.bg;
         td.style.color = cell.fg;
         if (cell.bold || state.globalBold) td.style.fontWeight = "700";
         if (cell.rowSpan > 1) td.rowSpan = cell.rowSpan;
+
+        const textHtml = cell.text.replace(/\n/g, "<br>");
+        td.innerHTML = `
+          <div class="cell-inner">
+            ${cell.icon ? `<span class="cell-ico">${cell.icon}</span>` : ""}
+            ${textHtml ? `<span>${textHtml}</span>` : ""}
+          </div>
+        `;
 
         if (selected && selected.type === "cell" && selected.r === rIdx && selected.c === cIdx) {
           td.classList.add("selected");
@@ -821,9 +978,42 @@
       tbody.appendChild(tr);
     });
     table.appendChild(tbody);
+
+    renderLegend(usedIcons);
   }
 
-  // 셀 선택
+  function renderLegend(usedIcons) {
+    const legendEl = document.getElementById("tt-legend");
+    legendEl.innerHTML = "";
+
+    if (!state.showLegend || usedIcons.size === 0) {
+      legendEl.classList.add("hidden");
+      return;
+    }
+
+    legendEl.classList.remove("hidden");
+    usedIcons.forEach(ico => {
+      if (!state.legendLabels[ico]) {
+        const found = ICONS.find(x => x.icon === ico);
+        state.legendLabels[ico] = found ? found.label : "설명 입력";
+      }
+
+      const span = document.createElement("span");
+      span.className = "legend-item";
+      span.title = "클릭해서 범례 설명 수정";
+      span.innerHTML = `<span>${ico}</span><span>${state.legendLabels[ico]}</span>`;
+      span.onclick = () => {
+        const next = prompt(`'${ico}' 아이콘의 범례 설명을 입력하세요:`, state.legendLabels[ico]);
+        if (next !== null && next.trim() !== "") {
+          state.legendLabels[ico] = next.trim();
+          pushHistory();
+          renderTable();
+        }
+      };
+      legendEl.appendChild(span);
+    });
+  }
+
   function selectCell(r, c) {
     selected = { type: "cell", r, c };
     const cell = state.rows[r].cells[c];
@@ -836,7 +1026,9 @@
     document.getElementById("cell-bg").value = cell.bg;
     document.getElementById("cell-fg").value = cell.fg;
     tempCellBold = cell.bold;
+    tempCellIcon = cell.icon || "";
     document.getElementById("cell-bold-btn").classList.toggle("active", tempCellBold);
+    updateIconGridActive();
     renderTable();
   }
 
@@ -854,6 +1046,7 @@
     if (!selected || selected.type !== "cell") return;
     const cell = state.rows[selected.r].cells[selected.c];
     cell.text = document.getElementById("cell-text").value;
+    cell.icon = tempCellIcon;
     cell.bg = document.getElementById("cell-bg").value;
     cell.fg = document.getElementById("cell-fg").value;
     cell.bold = tempCellBold;
@@ -864,10 +1057,11 @@
   function clearCell() {
     if (!selected || selected.type !== "cell") return;
     document.getElementById("cell-text").value = "";
+    tempCellIcon = "";
+    updateIconGridActive();
     applyCellEdit();
   }
 
-  // 아래 칸과 병합
   function mergeDown() {
     if (!selected || selected.type !== "cell") return;
     const { r, c } = selected;
@@ -885,7 +1079,6 @@
     renderTable();
   }
 
-  // 병합 해제
   function unmergeCell() {
     if (!selected || selected.type !== "cell") return;
     const { r, c } = selected;
@@ -900,7 +1093,6 @@
     renderTable();
   }
 
-  // 시간 셀 선택
   function selectTime(r) {
     selected = { type: "time", r };
     document.getElementById("panel-heading").textContent = `🕐 시간 라벨 · 행 편집`;
@@ -922,7 +1114,7 @@
     if (!selected || selected.type !== "time") return;
     const newRow = {
       time: `${state.rows.length + 1}교시`,
-      cells: defaultRowCells(["", "", "", "", ""])
+      cells: defaultRowCells([["",""], ["",""], ["",""], ["",""], ["",""]])
     };
     state.rows.splice(selected.r + 1, 0, newRow);
     pushHistory();
@@ -944,7 +1136,6 @@
     renderTable();
   }
 
-  // 이미지(PNG) 내보내기
   async function exportImage() {
     const prevSel = selected;
     selected = null;
@@ -959,7 +1150,6 @@
     renderTable();
   }
 
-  // PDF 내보내기 (실제 mm 규격 반영)
   async function exportPDF() {
     const prevSel = selected;
     selected = null;
@@ -980,11 +1170,10 @@
     renderTable();
   }
 
-  // Excel 내보내기
   function exportExcel() {
     const aoa = [["시간", ...state.days]];
     state.rows.forEach(r => {
-      aoa.push([r.time, ...r.cells.map(c => c.hidden ? "" : c.text)]);
+      aoa.push([r.time, ...r.cells.map(c => c.hidden ? "" : `${c.icon ? c.icon + " " : ""}${c.text}`)]);
     });
     const ws = XLSX.utils.aoa_to_sheet(aoa);
     const wb = XLSX.utils.book_new();
