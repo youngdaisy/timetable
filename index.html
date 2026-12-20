@@ -216,7 +216,8 @@
       align-items: center;
       justify-content: center;
       min-height: 450px;
-      overflow-x: auto;
+      width: 100%;
+      overflow: hidden;
     }
 
     .size-badge {
@@ -237,8 +238,9 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: all 0.2s;
+      transition: width 0.2s, height 0.2s;
       color: #1e293b;
+      max-width: 100%;
     }
 
     .tt-title-bar {
@@ -269,7 +271,7 @@
       border: 1.5px solid #cbd5e1;
       text-align: center;
       vertical-align: middle;
-      padding: 3px 2px;
+      padding: 3px 3px;
       word-break: keep-all;
       overflow-wrap: break-word;
       cursor: pointer;
@@ -289,43 +291,20 @@
       z-index: 2;
     }
 
+    /* 아이콘 + 내용 가로 나란히 배치 */
     .cell-inner {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
       justify-content: center;
-      gap: 1px;
+      gap: 4px;
+      flex-wrap: wrap;
     }
 
     .cell-ico {
       font-size: 1.05em;
-      line-height: 1.1;
-    }
-
-    /* 하단 아이콘 범례 영역 */
-    .tt-legend {
-      margin-top: 7px;
-      padding-top: 5px;
-      border-top: 1px dashed #cbd5e1;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px 10px;
-      font-size: 0.76em;
-      color: #475569;
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      cursor: pointer;
-      padding: 1px 4px;
-      border-radius: 4px;
-    }
-
-    .legend-item:hover {
-      background: #f1f5f9;
+      line-height: 1;
+      flex-shrink: 0;
     }
 
     /* 우측 편집 패널 */
@@ -483,6 +462,7 @@
         <button class="chip" data-w="100" data-h="70">100×70mm</button>
         <button class="chip" data-w="148" data-h="105">A6 (148×105)</button>
         <button class="chip" data-w="210" data-h="148">A5 (210×148)</button>
+        <button class="chip" data-w="297" data-h="210">A4 (297×210)</button>
       </div>
       <span>W <input type="number" id="input-w" class="input-mini" value="85" onchange="applyCustomSize()"></span>
       <span>× H <input type="number" id="input-h" class="input-mini" value="55" onchange="applyCustomSize()"> mm</span>
@@ -491,7 +471,6 @@
     <div class="tool-row">
       <span class="tool-label">🎨 표시·색상</span>
       <button class="chip active" id="btn-toggle-title" onclick="toggleTitle()">제목 ON</button>
-      <button class="chip active" id="btn-toggle-legend" onclick="toggleLegend()">범례 ON</button>
       <span>시간칸 <input type="number" id="input-time-w" class="input-mini" value="18" min="10" max="40" onchange="updateLayout()">%</span>
       <span>줄간격 <input type="number" id="input-lh" class="input-mini" value="1.25" step="0.05" min="1.0" max="2.2" onchange="updateLayout()"></span>
       <span style="margin-left:4px;">요일일괄 <input type="color" id="color-header-bg" value="#e0f2fe" onchange="applyAllHeaderColors()"></span>
@@ -504,12 +483,11 @@
   <!-- 메인 작업 공간 -->
   <div class="workspace">
     <!-- 시간표 캔버스 -->
-    <div class="preview-area">
+    <div class="preview-area" id="preview-area">
       <div class="size-badge" id="size-indicator">인쇄 규격: 85 × 55 mm</div>
       <div id="timetable-canvas">
         <div class="tt-title-bar" id="tt-title" onclick="selectTitle()">📅 우리 아이 시간표</div>
         <table class="tt-table" id="tt-table"></table>
-        <div class="tt-legend" id="tt-legend"></div>
       </div>
     </div>
 
@@ -524,7 +502,7 @@
           <li><b>제목 클릭:</b> 제목 문구, 글자 크기, 정렬, 배경·테두리 디자인 변경</li>
           <li><b>요일 헤더(월~금) 클릭:</b> 요일 이름·개별 색상 변경, <b>요일(열) 추가/삭제</b></li>
           <li><b>시간 헤더/칸 클릭:</b> 라벨·개별 색상 변경, <b>교시(행) 추가/삭제</b></li>
-          <li><b>과목 셀 클릭:</b> 내용, 아이콘, 배경색, 글자색, 셀 병합</li>
+          <li><b>과목 셀 클릭:</b> 내용, 아이콘(가로 배치), 배경색, 글자색, 셀 병합</li>
         </ul>
       </div>
 
@@ -547,7 +525,7 @@
 
         <div class="form-group">
           <label>제목 글자 크기 (px)</label>
-          <input type="number" id="title-size-input" class="input-mini" min="10" max="32" value="15"> px
+          <input type="number" id="title-size-input" class="input-mini" min="10" max="36" value="15"> px
         </div>
 
         <div class="form-group">
@@ -613,7 +591,7 @@
         </div>
 
         <div class="form-group">
-          <label>아이콘 선택 (선택 시 하단 범례에 표시)</label>
+          <label>아이콘 선택 (내용 옆 가로 배치)</label>
           <div class="icon-grid" id="icon-grid"></div>
         </div>
 
@@ -717,7 +695,7 @@
   ];
 
   const DAY_SEQUENCE = ["월", "화", "수", "목", "금", "토", "일", "비고"];
-  const STORAGE_KEY = "kids_timetable_editor_v3";
+  const STORAGE_KEY = "kids_timetable_editor_v4";
 
   let state = {
     title: "📅 우리 아이 시간표",
@@ -728,9 +706,8 @@
       bold: true,
       bg: "#ffffff",
       fg: "#1e293b",
-      border: "none" // 'none' | 'underline' | 'box'
+      border: "none"
     },
-    showLegend: true,
     fontFamily: "'Nanum Gothic', sans-serif",
     fontSize: 12,
     globalBold: false,
@@ -746,12 +723,6 @@
       { label: "목", bg: "#e0f2fe", fg: "#0369a1" },
       { label: "금", bg: "#e0f2fe", fg: "#0369a1" }
     ],
-    legendLabels: {
-      "⚽": "체육복",
-      "⚾": "야구교실",
-      "漢": "한자공부",
-      "📚": "책가방"
-    },
     rows: [
       { time: "1교시", timeBg: "#f8fafc", timeFg: "#334155", cells: defaultRowCells([["국어",""], ["수학",""], ["국어",""], ["통합",""], ["수학",""]]) },
       { time: "2교시", timeBg: "#f8fafc", timeFg: "#334155", cells: defaultRowCells([["수학",""], ["통합",""], ["수학",""], ["국어",""], ["국어",""]]) },
@@ -775,7 +746,7 @@
 
   let history = [];
   let historyIdx = -1;
-  let selected = null; // { type: 'title'|'timeHeader'|'dayHeader'|'cell'|'time', r?: number, c?: number }
+  let selected = null;
   let tempCellBold = false;
   let tempCellIcon = "";
   let tempTitleAlign = "center";
@@ -802,6 +773,7 @@
     syncControlsFromState();
     pushHistory();
     renderTable();
+    window.addEventListener("resize", renderTable);
   }
 
   function pushHistory() {
@@ -948,13 +920,6 @@
     renderTable();
   }
 
-  function toggleLegend() {
-    state.showLegend = !state.showLegend;
-    pushHistory();
-    syncControlsFromState();
-    renderTable();
-  }
-
   function updateLayout() {
     state.timeColWidth = Number(document.getElementById("input-time-w").value) || 18;
     state.lineHeight = Number(document.getElementById("input-lh").value) || 1.25;
@@ -962,7 +927,6 @@
     renderTable();
   }
 
-  // 상단 툴바 일괄 색상 적용
   function applyAllHeaderColors() {
     const bg = document.getElementById("color-header-bg").value;
     const fg = document.getElementById("color-header-fg").value;
@@ -1006,10 +970,6 @@
     titleBtn.textContent = state.showTitle ? "제목 ON" : "제목 OFF";
     titleBtn.classList.toggle("active", state.showTitle);
 
-    const legendBtn = document.getElementById("btn-toggle-legend");
-    legendBtn.textContent = state.showLegend ? "범례 ON" : "범례 OFF";
-    legendBtn.classList.toggle("active", state.showLegend);
-
     document.getElementById("input-time-w").value = state.timeColWidth;
     document.getElementById("input-lh").value = state.lineHeight;
   }
@@ -1021,12 +981,19 @@
     document.getElementById("panel-heading").textContent = headingText;
   }
 
-  // 렌더링
+  // 렌더링 (A4 등 대형 규격 시 화면 너비에 맞춰 비율 자동 조정)
   function renderTable() {
     const canvas = document.getElementById("timetable-canvas");
-    const scale = 4.2;
-    canvas.style.width = `${Math.round(state.widthMm * scale)}px`;
-    canvas.style.minHeight = `${Math.round(state.heightMm * scale)}px`;
+    const previewArea = document.getElementById("preview-area");
+    const baseScale = 4.2;
+    const rawW = state.widthMm * baseScale;
+    const maxAvailableW = Math.max(260, previewArea.clientWidth - 40);
+    const effectiveW = Math.min(rawW, maxAvailableW);
+    const ratio = state.heightMm / state.widthMm;
+    const effectiveH = Math.round(effectiveW * ratio);
+
+    canvas.style.width = `${Math.round(effectiveW)}px`;
+    canvas.style.minHeight = `${effectiveH}px`;
     canvas.style.fontFamily = state.fontFamily;
     canvas.style.fontSize = `${state.fontSize}px`;
     canvas.style.lineHeight = state.lineHeight;
@@ -1086,7 +1053,6 @@
     table.appendChild(thead);
 
     // 데이터 행
-    const usedIcons = new Set();
     const tbody = document.createElement("tbody");
 
     state.rows.forEach((row, rIdx) => {
@@ -1105,7 +1071,6 @@
 
       row.cells.forEach((cell, cIdx) => {
         if (cell.hidden) return;
-        if (cell.icon) usedIcons.add(cell.icon);
 
         const td = document.createElement("td");
         td.style.background = cell.bg;
@@ -1131,40 +1096,6 @@
       tbody.appendChild(tr);
     });
     table.appendChild(tbody);
-
-    renderLegend(usedIcons);
-  }
-
-  function renderLegend(usedIcons) {
-    const legendEl = document.getElementById("tt-legend");
-    legendEl.innerHTML = "";
-
-    if (!state.showLegend || usedIcons.size === 0) {
-      legendEl.classList.add("hidden");
-      return;
-    }
-
-    legendEl.classList.remove("hidden");
-    usedIcons.forEach(ico => {
-      if (!state.legendLabels[ico]) {
-        const found = ICONS.find(x => x.icon === ico);
-        state.legendLabels[ico] = found ? found.label : "설명 입력";
-      }
-
-      const span = document.createElement("span");
-      span.className = "legend-item";
-      span.title = "클릭해서 범례 설명 수정";
-      span.innerHTML = `<span>${ico}</span><span>${state.legendLabels[ico]}</span>`;
-      span.onclick = () => {
-        const next = prompt(`'${ico}' 아이콘의 범례 설명을 입력하세요:`, state.legendLabels[ico]);
-        if (next !== null && next.trim() !== "") {
-          state.legendLabels[ico] = next.trim();
-          pushHistory();
-          renderTable();
-        }
-      };
-      legendEl.appendChild(span);
-    });
   }
 
   // 1. 제목 선택 및 편집
