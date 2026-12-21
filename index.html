@@ -602,9 +602,9 @@
         <button class="chip active" data-w="85" data-h="55">85×55mm</button>
         <button class="chip" data-w="98" data-h="68">98×68mm</button>
         <button class="chip" data-w="100" data-h="70">100×70mm</button>
-        <button class="chip" data-w="148" data-h="105">A6 (자동높이)</button>
-        <button class="chip" data-w="210" data-h="148">A5 (자동높이)</button>
-        <button class="chip" data-w="297" data-h="210">A4 (자동높이)</button>
+        <button class="chip" data-w="148" data-h="105">A6 (148×105)</button>
+        <button class="chip" data-w="210" data-h="148">A5 (210×148)</button>
+        <button class="chip" data-w="297" data-h="210">A4 (297×210)</button>
       </div>
       <span>W <input type="number" id="input-w" class="input-mini" value="85" onchange="applyCustomSize()"></span>
       <span>× H <input type="number" id="input-h" class="input-mini" value="55" onchange="applyCustomSize()"> mm</span>
@@ -810,8 +810,7 @@
 
 <script>
   const FONTS = [
-    { name: "기본폰트", family: "-apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif" },
-    { name: "애플기본", family: "'Apple SD Gothic Neo', sans-serif" },
+    { name: "기본폰트", family: "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" },
     { name: "프리텐다드", family: "'Pretendard', -apple-system, sans-serif" },
     { name: "에스코어 드림", family: "'S-CoreDream', sans-serif" },
     { name: "페이퍼로지", family: "'Paperlogy', sans-serif" },
@@ -855,7 +854,7 @@
   ];
 
   const DAY_SEQUENCE = ["월", "화", "수", "목", "금", "토", "일", "비고"];
-  const STORAGE_KEY = "kids_timetable_editor_v11";
+  const STORAGE_KEY = "kids_timetable_editor_v12";
   const SLOTS_KEY = "kids_timetable_slots_v1";
   const BASE_SCALE = 4.2;
 
@@ -877,6 +876,10 @@
     heightMm: 55,
     timeColWidth: 15,
     lineHeight: 1.2,
+    headerBg: "#e0f2fe",
+    headerFg: "#0369a1",
+    timeBg: "#f8fafc",
+    timeFg: "#334155",
     timeHeader: { label: "시간", bg: "#e0f2fe", fg: "#0369a1" },
     dayHeaders: [
       { label: "월", bg: "#e0f2fe", fg: "#0369a1" },
@@ -886,18 +889,18 @@
       { label: "금", bg: "#e0f2fe", fg: "#0369a1" }
     ],
     rows: [
-      { time: "1교시", timeBg: "#f8fafc", timeFg: "#334155", cells: defaultRowCells([["국어",""], ["수학",""], ["국어",""], ["통합",""], ["수학",""]]) },
-      { time: "2교시", timeBg: "#f8fafc", timeFg: "#334155", cells: defaultRowCells([["수학",""], ["통합",""], ["수학",""], ["국어",""], ["국어",""]]) },
-      { time: "3교시", timeBg: "#f8fafc", timeFg: "#334155", cells: defaultRowCells([["통합",""], ["국어",""], ["통합",""], ["창체",""], ["통합",""]]) },
-      { time: "4교시", timeBg: "#f8fafc", timeFg: "#334155", cells: defaultRowCells([["창체",""], ["창체",""], ["안전",""], ["체육","⚽"], ["창체",""]]) },
-      { time: "방과후", timeBg: "#f8fafc", timeFg: "#334155", cells: defaultRowCells([["야구","⚾"], ["한자","漢"], ["독서","📚"], ["야구","⚾"], ["놀이",""]]) }
+      { time: "1교시", timeBg: "#f8fafc", timeFg: "#334155", cells: defaultRowCells(["국어", "수학", "국어", "통합", "수학"]) },
+      { time: "2교시", timeBg: "#f8fafc", timeFg: "#334155", cells: defaultRowCells(["수학", "통합", "수학", "국어", "국어"]) },
+      { time: "3교시", timeBg: "#f8fafc", timeFg: "#334155", cells: defaultRowCells(["통합", "국어", "통합", "창체", "통합"]) },
+      { time: "4교시", timeBg: "#f8fafc", timeFg: "#334155", cells: defaultRowCells(["창체", "창체", "안전", "체육", "창체"]) },
+      { time: "방과후", timeBg: "#f8fafc", timeFg: "#334155", cells: defaultRowCells(["야구", "한자", "독서", "야구", "놀이"]) }
     ]
   };
 
-  function defaultRowCells(pairs) {
-    return pairs.map(([t, ico]) => ({
+  function defaultRowCells(texts) {
+    return texts.map(t => ({
       text: t,
-      icon: ico || "",
+      icon: "",
       bg: "#ffffff",
       fg: "#1e293b",
       bold: false,
@@ -917,13 +920,12 @@
   let latestGeneratedBlob = null;
   let latestGeneratedFilename = "시간표.png";
 
-  // A6(148x105), A5(210x148), A4(297x210) 판별 (자동 행높이 모드)
   function isAutoRowHeightMode() {
     return state.widthMm >= 148;
   }
 
   function init() {
-    const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("kids_timetable_editor_v10") || localStorage.getItem("kids_timetable_editor_v9");
+    const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -1103,10 +1105,8 @@
   }
 
   function resetAll() {
-    if (confirm("현재 편집 중인 시간표를 초기 상태로 되돌릴까요? (저장된 버전 목록은 유지됩니다)")) {
+    if (confirm("현재 편집 중인 시간표를 기본 설정 상태로 되돌릴까요? (저장된 버전 목록은 유지됩니다)")) {
       localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem("kids_timetable_editor_v10");
-      localStorage.removeItem("kids_timetable_editor_v9");
       location.reload();
     }
   }
@@ -1226,6 +1226,8 @@
   function applyAllHeaderColors() {
     const bg = document.getElementById("color-header-bg").value;
     const fg = document.getElementById("color-header-fg").value;
+    state.headerBg = bg;
+    state.headerFg = fg;
     state.timeHeader.bg = bg;
     state.timeHeader.fg = fg;
     state.dayHeaders.forEach(d => {
@@ -1239,6 +1241,8 @@
   function applyAllTimeColors() {
     const bg = document.getElementById("color-time-bg").value;
     const fg = document.getElementById("color-time-fg").value;
+    state.timeBg = bg;
+    state.timeFg = fg;
     state.rows.forEach(r => {
       r.timeBg = bg;
       r.timeFg = fg;
@@ -1248,6 +1252,9 @@
   }
 
   function syncControlsFromState() {
+    const hasFont = FONTS.some(f => f.family === state.fontFamily);
+    if (!hasFont) state.fontFamily = FONTS[0].family;
+
     document.querySelectorAll("#font-chips .chip").forEach(b => {
       b.classList.toggle("active", b.dataset.family === state.fontFamily);
     });
@@ -1268,6 +1275,10 @@
 
     document.getElementById("input-time-w").value = state.timeColWidth;
     document.getElementById("input-lh").value = state.lineHeight;
+    document.getElementById("color-header-bg").value = state.headerBg || state.timeHeader.bg || "#e0f2fe";
+    document.getElementById("color-header-fg").value = state.headerFg || state.timeHeader.fg || "#0369a1";
+    document.getElementById("color-time-bg").value = state.timeBg || (state.rows[0] && state.rows[0].timeBg) || "#f8fafc";
+    document.getElementById("color-time-fg").value = state.timeFg || (state.rows[0] && state.rows[0].timeFg) || "#334155";
   }
 
   function showPanel(panelId, headingText) {
@@ -1671,13 +1682,13 @@
 
   function addRowBelow() {
     if (!selected || selected.type !== "time") return;
-    const emptyPairs = state.dayHeaders.map(() => ["", ""]);
+    const emptyTexts = state.dayHeaders.map(() => "");
     const refRow = state.rows[selected.r];
     const newRow = {
       time: `${state.rows.length + 1}교시`,
       timeBg: refRow.timeBg || "#f8fafc",
       timeFg: refRow.timeFg || "#334155",
-      cells: defaultRowCells(emptyPairs)
+      cells: defaultRowCells(emptyTexts)
     };
     state.rows.splice(selected.r + 1, 0, newRow);
     pushHistory();
@@ -1774,7 +1785,7 @@
     document.getElementById("image-modal").classList.add("hidden");
   }
 
-  // PDF 내보내기 (자동 높이 모드에서는 실제 렌더링된 높이 비율 그대로 출력)
+  // PDF 내보내기
   async function exportPDF() {
     const prevSel = selected;
     selected = null;
