@@ -378,19 +378,10 @@
       z-index: 2;
     }
 
-    /* 아이콘이 첫째 줄 텍스트 바로 앞에 인라인으로 오도록 배치 */
     .cell-inner {
       display: block;
       width: 100%;
       text-align: center;
-    }
-
-    .cell-ico {
-      display: inline;
-      font-size: 1em;
-      line-height: 1;
-      margin-right: 2px;
-      vertical-align: -0.05em;
     }
 
     /* 우측 편집 패널 */
@@ -442,40 +433,6 @@
       border-radius: 8px;
       font-size: 0.9rem;
       font-family: inherit;
-    }
-
-    .icon-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 5px;
-      max-height: 145px;
-      overflow-y: auto;
-      padding: 4px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #f8fafc;
-    }
-
-    .icon-btn {
-      height: 34px;
-      border: 1px solid transparent;
-      background: #fff;
-      border-radius: 6px;
-      font-size: 1.1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .icon-btn:hover {
-      border-color: #cbd5e1;
-    }
-
-    .icon-btn.active {
-      border-color: var(--primary);
-      background: #eff6ff;
-      box-shadow: 0 0 0 1px var(--primary);
     }
 
     .palette {
@@ -638,11 +595,9 @@
       <div id="panel-empty" class="empty-guide">
         시간표에서 원하는 부분을 클릭하면 여기서 꾸밀 수 있습니다.
         <ul>
-          <li><b>A6 / A5 / A4 자동 행높이:</b> A6·A5·A4 사이즈를 선택하면 각 행이 전체 용지 높이에 억지로 늘어나지 않고 <b>글자 높이에 따라 자동으로 알맞게 조정</b>됩니다.</li>
+          <li><b>아이콘 입력:</b> 과목 셀을 누른 뒤 <b>내용</b> 입력칸에 아이폰/PC 키보드의 이모지를 원하는 위치에 자유롭게 넣어보세요.</li>
+          <li><b>A6 / A5 / A4 자동 행높이:</b> A6·A5·A4 사이즈 선택 시 글자 높이에 맞춰 행높이가 자동 조정됩니다.</li>
           <li><b>저장 & 다시 수정:</b> 상단 <b>＋ 현재 버전 저장</b> 또는 <b>📥 파일 백업(.json)</b>으로 저장 후 언제든 불러와 이어서 수정할 수 있습니다.</li>
-          <li><b>제목 클릭:</b> 제목 문구, 글자 크기, 정렬, 배경·테두리 변경</li>
-          <li><b>요일/시간 헤더 클릭:</b> 이름·색상 변경 및 행·열 추가/삭제</li>
-          <li><b>과목 셀 클릭:</b> 내용, 아이콘(첫째 줄 텍스트 앞 배치), 색상, 셀 병합</li>
         </ul>
       </div>
 
@@ -731,13 +686,8 @@
       <!-- 3. 요일 셀 편집기 -->
       <div id="panel-cell" class="hidden">
         <div class="form-group">
-          <label>내용 (줄바꿈은 Enter)</label>
-          <textarea id="cell-text" class="form-control" rows="2" placeholder="예: 국어"></textarea>
-        </div>
-
-        <div class="form-group">
-          <label>아이콘 선택 (첫째 줄 텍스트 앞 배치)</label>
-          <div class="icon-grid" id="icon-grid"></div>
+          <label>내용 (이모지 직접 입력 · 줄바꿈은 Enter)</label>
+          <textarea id="cell-text" class="form-control" rows="3" placeholder="예: ⚾ 야구"></textarea>
         </div>
 
         <div class="form-group">
@@ -820,33 +770,6 @@
     { name: "조선100년체", family: "'ChosunCentennial', serif" }
   ];
 
-  const ICONS = [
-    { icon: "", label: "없음" },
-    { icon: "📖", label: "국어/독서" },
-    { icon: "🔢", label: "수학" },
-    { icon: "🌍", label: "통합교과" },
-    { icon: "🔤", label: "영어" },
-    { icon: "漢", label: "한자" },
-    { icon: "🎨", label: "미술" },
-    { icon: "🎵", label: "음악" },
-    { icon: "⚽", label: "체육복" },
-    { icon: "⚾", label: "야구" },
-    { icon: "🏊", label: "수영" },
-    { icon: "🥋", label: "태권도" },
-    { icon: "🎹", label: "피아노" },
-    { icon: "📚", label: "도서관" },
-    { icon: "🎒", label: "준비물" },
-    { icon: "🍱", label: "급식/간식" },
-    { icon: "🚌", label: "차량탑승" },
-    { icon: "🏫", label: "방과후" },
-    { icon: "🧩", label: "놀이/창체" },
-    { icon: "🛡️", label: "안전" },
-    { icon: "⭐", label: "중요" },
-    { icon: "❤️", label: "즐거움" },
-    { icon: "✏️", label: "숙제" },
-    { icon: "🏠", label: "하교" }
-  ];
-
   const PASTEL_COLORS = [
     "#ffffff", "#fef2f2", "#fff7ed", "#fefce8", "#f0fdf4", "#ecfeff", "#eff6ff",
     "#f5f3ff", "#fdf2f8", "#fee2e2", "#ffedd5", "#fef08a", "#dcfce7", "#dbeafe"
@@ -908,11 +831,24 @@
     }));
   }
 
+  // 기존 저장 데이터에 별도 icon 필드가 있으면 text 앞에 자동 병합해 보존
+  function normalizeCellData(targetState) {
+    if (!targetState || !Array.isArray(targetState.rows)) return;
+    targetState.rows.forEach(row => {
+      if (!Array.isArray(row.cells)) return;
+      row.cells.forEach(cell => {
+        if (cell.icon) {
+          cell.text = cell.text ? `${cell.icon} ${cell.text}` : cell.icon;
+          cell.icon = "";
+        }
+      });
+    });
+  }
+
   let history = [];
   let historyIdx = -1;
   let selected = null;
   let tempCellBold = false;
-  let tempCellIcon = "";
   let tempTitleAlign = "center";
   let tempTitleBold = true;
   let tempTitleBorder = "none";
@@ -929,12 +865,12 @@
       try {
         const parsed = JSON.parse(saved);
         if (parsed && parsed.dayHeaders && parsed.rows) {
+          normalizeCellData(parsed);
           state = parsed;
         }
       } catch (e) {}
     }
     buildFontChips();
-    buildIconGrid();
     buildPalette("color-palette", "cell-bg");
     buildPalette("title-palette", "title-bg-input");
     buildPalette("col-palette", "col-bg-input");
@@ -989,7 +925,9 @@
     if (!name) return;
     const slots = getSavedSlots();
     if (!slots[name]) return;
-    state = JSON.parse(JSON.stringify(slots[name]));
+    const loaded = JSON.parse(JSON.stringify(slots[name]));
+    normalizeCellData(loaded);
+    state = loaded;
     selected = null;
     showPanel("panel-empty", "👆 편집할 영역을 선택하세요");
     pushHistory();
@@ -1051,6 +989,7 @@
           alert("올바른 시간표 백업(.json) 파일이 아닙니다.");
           return;
         }
+        normalizeCellData(parsed);
         state = parsed;
         selected = null;
         showPanel("panel-empty", "👆 편집할 영역을 선택하세요");
@@ -1126,31 +1065,6 @@
         renderTable();
       };
       wrap.appendChild(btn);
-    });
-  }
-
-  function buildIconGrid() {
-    const grid = document.getElementById("icon-grid");
-    grid.innerHTML = "";
-    ICONS.forEach(item => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "icon-btn";
-      btn.title = item.label;
-      btn.dataset.icon = item.icon;
-      btn.textContent = item.icon || "없음";
-      if (!item.icon) btn.style.fontSize = "0.72rem";
-      btn.onclick = () => {
-        tempCellIcon = item.icon;
-        updateIconGridActive();
-      };
-      grid.appendChild(btn);
-    });
-  }
-
-  function updateIconGridActive() {
-    document.querySelectorAll("#icon-grid .icon-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.icon === tempCellIcon);
     });
   }
 
@@ -1407,9 +1321,9 @@
         if (cell.bold || state.globalBold) td.style.fontWeight = "700";
         if (cell.rowSpan > 1) td.rowSpan = cell.rowSpan;
 
-        const textHtml = escapeHtml(cell.text).replace(/\n/g, "<br>");
-        const iconHtml = cell.icon ? `<span class="cell-ico">${cell.icon}</span>` : "";
-        td.innerHTML = `<div class="cell-inner">${iconHtml}${textHtml}</div>`;
+        const displayStr = cell.icon ? (cell.text ? `${cell.icon} ${cell.text}` : cell.icon) : cell.text;
+        const textHtml = escapeHtml(displayStr).replace(/\n/g, "<br>");
+        td.innerHTML = `<div class="cell-inner">${textHtml}</div>`;
 
         if (selected && selected.type === "cell" && selected.r === rIdx && selected.c === cIdx) {
           td.classList.add("selected");
@@ -1590,15 +1504,17 @@
   function selectCell(r, c) {
     selected = { type: "cell", r, c };
     const cell = state.rows[r].cells[c];
+    if (cell.icon) {
+      cell.text = cell.text ? `${cell.icon} ${cell.text}` : cell.icon;
+      cell.icon = "";
+    }
     showPanel("panel-cell", `📌 ${state.dayHeaders[c].label} · ${state.rows[r].time} 편집`);
 
     document.getElementById("cell-text").value = cell.text;
     document.getElementById("cell-bg").value = cell.bg;
     document.getElementById("cell-fg").value = cell.fg;
     tempCellBold = cell.bold;
-    tempCellIcon = cell.icon || "";
     document.getElementById("cell-bold-btn").classList.toggle("active", tempCellBold);
-    updateIconGridActive();
     renderTable();
   }
 
@@ -1616,7 +1532,7 @@
     if (!selected || selected.type !== "cell") return;
     const cell = state.rows[selected.r].cells[selected.c];
     cell.text = document.getElementById("cell-text").value;
-    cell.icon = tempCellIcon;
+    cell.icon = "";
     cell.bg = document.getElementById("cell-bg").value;
     cell.fg = document.getElementById("cell-fg").value;
     cell.bold = tempCellBold;
@@ -1627,8 +1543,6 @@
   function clearCell() {
     if (!selected || selected.type !== "cell") return;
     document.getElementById("cell-text").value = "";
-    tempCellIcon = "";
-    updateIconGridActive();
     applyCellEdit();
   }
 
