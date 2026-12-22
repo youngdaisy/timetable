@@ -822,27 +822,12 @@
   function defaultRowCells(texts) {
     return texts.map(t => ({
       text: t,
-      icon: "",
       bg: "#ffffff",
       fg: "#1e293b",
       bold: false,
       rowSpan: 1,
       hidden: false
     }));
-  }
-
-  // 기존 저장 데이터에 별도 icon 필드가 있으면 text 앞에 자동 병합해 보존
-  function normalizeCellData(targetState) {
-    if (!targetState || !Array.isArray(targetState.rows)) return;
-    targetState.rows.forEach(row => {
-      if (!Array.isArray(row.cells)) return;
-      row.cells.forEach(cell => {
-        if (cell.icon) {
-          cell.text = cell.text ? `${cell.icon} ${cell.text}` : cell.icon;
-          cell.icon = "";
-        }
-      });
-    });
   }
 
   let history = [];
@@ -865,7 +850,6 @@
       try {
         const parsed = JSON.parse(saved);
         if (parsed && parsed.dayHeaders && parsed.rows) {
-          normalizeCellData(parsed);
           state = parsed;
         }
       } catch (e) {}
@@ -925,9 +909,7 @@
     if (!name) return;
     const slots = getSavedSlots();
     if (!slots[name]) return;
-    const loaded = JSON.parse(JSON.stringify(slots[name]));
-    normalizeCellData(loaded);
-    state = loaded;
+    state = JSON.parse(JSON.stringify(slots[name]));
     selected = null;
     showPanel("panel-empty", "👆 편집할 영역을 선택하세요");
     pushHistory();
@@ -989,7 +971,6 @@
           alert("올바른 시간표 백업(.json) 파일이 아닙니다.");
           return;
         }
-        normalizeCellData(parsed);
         state = parsed;
         selected = null;
         showPanel("panel-empty", "👆 편집할 영역을 선택하세요");
@@ -1321,8 +1302,7 @@
         if (cell.bold || state.globalBold) td.style.fontWeight = "700";
         if (cell.rowSpan > 1) td.rowSpan = cell.rowSpan;
 
-        const displayStr = cell.icon ? (cell.text ? `${cell.icon} ${cell.text}` : cell.icon) : cell.text;
-        const textHtml = escapeHtml(displayStr).replace(/\n/g, "<br>");
+        const textHtml = escapeHtml(cell.text).replace(/\n/g, "<br>");
         td.innerHTML = `<div class="cell-inner">${textHtml}</div>`;
 
         if (selected && selected.type === "cell" && selected.r === rIdx && selected.c === cIdx) {
@@ -1468,7 +1448,6 @@
     state.rows.forEach(row => {
       row.cells.splice(insertIdx, 0, {
         text: "",
-        icon: "",
         bg: "#ffffff",
         fg: "#1e293b",
         bold: false,
@@ -1504,10 +1483,6 @@
   function selectCell(r, c) {
     selected = { type: "cell", r, c };
     const cell = state.rows[r].cells[c];
-    if (cell.icon) {
-      cell.text = cell.text ? `${cell.icon} ${cell.text}` : cell.icon;
-      cell.icon = "";
-    }
     showPanel("panel-cell", `📌 ${state.dayHeaders[c].label} · ${state.rows[r].time} 편집`);
 
     document.getElementById("cell-text").value = cell.text;
@@ -1532,7 +1507,6 @@
     if (!selected || selected.type !== "cell") return;
     const cell = state.rows[selected.r].cells[selected.c];
     cell.text = document.getElementById("cell-text").value;
-    cell.icon = "";
     cell.bg = document.getElementById("cell-bg").value;
     cell.fg = document.getElementById("cell-fg").value;
     cell.bold = tempCellBold;
