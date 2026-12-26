@@ -69,14 +69,25 @@
     }
 
     :root {
-      --bg: #f1f5f9;
+      --bg: #f4f6fb;
       --panel: #ffffff;
+      --subtle: #f8fafc;
       --border: #e2e8f0;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --text: #1e293b;
+      --border-strong: #cbd5e1;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --accent-grad: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%);
+      --text: #0f172a;
       --text-sub: #64748b;
-      --radius: 12px;
+      --text-muted: #94a3b8;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
     }
 
     * {
@@ -86,153 +97,209 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 16px;
-      line-height: 1.4;
+      padding: 16px 14px 40px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 1220px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
-    /* 헤더 */
-    .top-header {
+    /* 상단 헤더 (Weight Tracker 대시보드 스타일) */
+    .app-header {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .header-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      background: var(--panel);
-      padding: 14px 20px;
-      border-radius: var(--radius);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
-    .brand {
+    .brand-group {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 2px;
     }
 
-    .brand h1 {
-      font-size: 1.3rem;
+    .brand-title {
+      font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
+      letter-spacing: -0.02em;
+      color: var(--text);
     }
 
-    .nav-tabs {
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    .util-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      background: #f1f5f9;
+    }
+
+    /* 세그먼트 탭 */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--bg);
       padding: 4px;
-      border-radius: 10px;
+      border-radius: var(--radius-md);
     }
 
     .nav-tab {
-      padding: 6px 12px;
+      padding: 9px 10px;
       border: none;
       background: transparent;
-      border-radius: 8px;
-      font-size: 0.84rem;
+      border-radius: 9px;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--text-sub);
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.15s ease;
     }
 
     .nav-tab.active {
-      background: #ffffff;
+      background: var(--panel);
       color: var(--primary);
-      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
     }
 
-    .action-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    /* 공통 버튼 */
     .btn {
       padding: 7px 12px;
       border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      background: var(--panel);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
       color: var(--text);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 4px;
-      transition: all 0.15s;
+      transition: all 0.15s ease;
+      font-family: inherit;
     }
 
     .btn:hover:not(:disabled) {
-      background: #f8fafc;
-      border-color: #cbd5e1;
+      background: var(--subtle);
+      border-color: var(--border-strong);
     }
 
     .btn:disabled {
-      opacity: 0.4;
+      opacity: 0.38;
       cursor: not-allowed;
     }
 
     .btn-primary {
       background: var(--primary);
-      color: #fff;
+      color: #ffffff;
       border-color: var(--primary);
+      font-weight: 700;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--primary-hover);
+      border-color: var(--primary-hover);
     }
 
-    .btn-success {
-      background: #10b981;
-      color: #fff;
-      border-color: #10b981;
+    .btn-gradient {
+      background: var(--accent-grad);
+      color: #ffffff;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
     }
 
-    .btn-success:hover {
-      background: #059669;
+    .btn-gradient:hover:not(:disabled) {
+      opacity: 0.94;
     }
 
     .btn-danger {
-      color: #ef4444;
-      border-color: #fecaca;
+      color: var(--danger);
+      border-color: #fecdd3;
+      background: #ffffff;
     }
 
-    .btn-danger:hover {
-      background: #fef2f2;
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-soft);
     }
 
-    /* 공통 버전 관리 바 */
-    .version-bar {
+    /* 버전 및 내보내기 바 */
+    .control-strip {
       background: var(--panel);
-      padding: 10px 18px;
-      border-radius: var(--radius);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      box-shadow: var(--shadow-sm);
       margin-bottom: 12px;
       display: flex;
       flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
+      gap: 10px;
+    }
+
+    .strip-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .strip-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-right: 2px;
+    }
+
+    /* 카드 공통 */
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
     }
 
     /* 툴바 */
     .toolbar {
-      background: var(--panel);
-      padding: 14px 18px;
-      border-radius: var(--radius);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-      margin-bottom: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -243,85 +310,97 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
     }
 
     .tool-label {
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-sub);
-      min-width: 72px;
+      min-width: 68px;
     }
 
     .chip-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 5px;
     }
 
     .chip {
       padding: 5px 10px;
       border: 1px solid var(--border);
-      background: #f8fafc;
-      border-radius: 6px;
-      font-size: 0.82rem;
+      background: var(--subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
       color: var(--text);
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
     }
 
     .chip.active {
       background: var(--primary);
-      color: #fff;
+      color: #ffffff;
       border-color: var(--primary);
-      font-weight: 700;
     }
 
     .input-mini {
-      width: 58px;
-      padding: 4px 6px;
+      width: 56px;
+      padding: 5px 6px;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.81rem;
       text-align: center;
+      background: var(--subtle);
+      color: var(--text);
+      font-family: inherit;
     }
 
     .select-slot {
-      padding: 5px 8px;
+      padding: 6px 10px;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.82rem;
-      background: #fff;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--subtle);
       color: var(--text);
       min-width: 145px;
+      font-family: inherit;
     }
 
     input[type="color"] {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 1px;
       cursor: pointer;
-      background: #fff;
+      background: #ffffff;
     }
 
     /* 메인 작업 공간 */
     .workspace {
       display: grid;
-      grid-template-columns: 1fr 360px;
-      gap: 16px;
+      grid-template-columns: 1fr 350px;
+      gap: 14px;
       align-items: start;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 880px) {
       .workspace {
         grid-template-columns: 1fr;
       }
     }
 
     .preview-area {
-      background: #e2e8f0;
-      padding: 18px;
-      border-radius: var(--radius);
+      background: #e9edf5;
+      border: 1px solid var(--border);
+      padding: 20px 16px;
+      border-radius: var(--radius-lg);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -343,16 +422,15 @@
     #timetable-canvas {
       background: #ffffff;
       padding: 8px 10px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      color: #1e293b;
+      color: #0f172a;
       transform-origin: top left;
       flex-shrink: 0;
     }
 
-    /* A6 / A5 / A4 자동 행높이 모드 */
     #timetable-canvas.auto-height {
       height: auto !important;
       justify-content: flex-start;
@@ -383,11 +461,11 @@
     }
 
     .tt-title-bar:hover {
-      outline: 1.5px dashed #93c5fd;
+      outline: 1.5px dashed #818cf8;
     }
 
     .tt-title-bar.selected {
-      outline: 2.5px solid #2563eb;
+      outline: 2px solid var(--primary);
     }
 
     table.tt-table {
@@ -417,7 +495,7 @@
 
     table.tt-table th.selected,
     table.tt-table td.selected {
-      outline: 2.5px solid #2563eb;
+      outline: 2px solid var(--primary);
       outline-offset: -2px;
       z-index: 2;
     }
@@ -431,20 +509,22 @@
     /* 우측 편집 패널 */
     .editor-panel {
       background: var(--panel);
-      padding: 18px;
-      border-radius: var(--radius);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+      padding: 18px 20px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
     }
 
     .editor-panel h3 {
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
     }
 
     .editor-panel h3.has-panel {
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
     .form-group {
@@ -453,7 +533,7 @@
 
     .form-group label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-sub);
       margin-bottom: 6px;
@@ -461,11 +541,20 @@
 
     .form-control {
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 11px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.88rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
       font-family: inherit;
+      background: var(--subtle);
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
     }
 
     .palette {
@@ -478,7 +567,7 @@
     .swatch {
       height: 24px;
       border-radius: 6px;
-      border: 1px solid rgba(0,0,0,0.1);
+      border: 1px solid rgba(15, 23, 42, 0.1);
       cursor: pointer;
     }
 
@@ -489,35 +578,42 @@
       margin-top: 10px;
     }
 
+    /* 아코디언 카드 (Weight Tracker 가이드/입력 접기 스타일) */
+    .accordion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .accordion-toggle {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .accordion-body {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
     /* 탭 2 & 3 카드 그리드 */
     .hub-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 14px;
       align-items: start;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 880px) {
       .hub-grid {
         grid-template-columns: 1fr;
       }
-    }
-
-    .card-box {
-      background: var(--panel);
-      padding: 18px;
-      border-radius: var(--radius);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-      margin-bottom: 16px;
-    }
-
-    .card-box h3 {
-      font-size: 1rem;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
     }
 
     .inline-fields {
@@ -534,111 +630,157 @@
     }
 
     .day-check-btn {
-      padding: 5px 10px;
+      padding: 6px 11px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #f8fafc;
-      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+      background: var(--subtle);
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
     }
 
     .day-check-btn.active {
       background: var(--primary);
-      color: #fff;
+      color: #ffffff;
       border-color: var(--primary);
     }
 
     .mini-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.82rem;
-      margin-top: 8px;
+      font-size: 0.81rem;
     }
 
     .mini-table th,
     .mini-table td {
       border: 1px solid var(--border);
-      padding: 6px 8px;
+      padding: 7px 6px;
       text-align: center;
     }
 
     .mini-table th {
-      background: #f8fafc;
+      background: var(--subtle);
       font-weight: 700;
+      color: var(--text-sub);
     }
 
     .mini-table input {
       width: 100%;
       border: none;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       background: transparent;
       font-family: inherit;
+      color: var(--text);
     }
 
     .program-item {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
       margin-bottom: 8px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      background: #fff;
+      background: var(--subtle);
     }
 
     .badge {
       display: inline-block;
       padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
       font-weight: 700;
     }
 
-    .badge-academy { background: #dbeafe; color: #1d4ed8; }
-    .badge-after { background: #fef3c7; color: #b45309; }
-    .badge-neulbom { background: #dcfce7; color: #15803d; }
+    .badge-academy { background: #e0e7ff; color: #3730a3; }
+    .badge-after { background: #e0f2fe; color: #0369a1; }
+    .badge-neulbom { background: #f1f5f9; color: #334155; }
 
+    /* 통계 요약 카드 (Weight Tracker 연간 요약 카드 스타일) */
     .summary-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     .stat-card {
       background: var(--panel);
-      padding: 16px;
-      border-radius: var(--radius);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+      padding: 15px 16px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
     }
 
     .stat-card .stat-title {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--text-sub);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .stat-card .stat-val {
-      font-size: 1.25rem;
+      font-size: 1.18rem;
       font-weight: 800;
+      letter-spacing: -0.02em;
       color: var(--text);
     }
 
     .status-text {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--text-sub);
-      margin-top: 6px;
+      margin-top: 8px;
+      line-height: 1.45;
     }
 
+    /* 하단 배너 & 의견 보내기 (Weight Tracker 푸터 스타일) */
+    .app-footer {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .banner-slot {
+      background: var(--panel);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .feedback-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    /* 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -647,32 +789,33 @@
     }
 
     .modal-card {
-      background: #fff;
-      border-radius: 16px;
-      max-width: 520px;
+      background: var(--panel);
+      border-radius: var(--radius-lg);
+      max-width: 480px;
       width: 100%;
-      padding: 18px;
+      padding: 20px;
       text-align: center;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
     }
 
     .modal-card h4 {
       font-size: 1rem;
+      font-weight: 800;
       margin-bottom: 6px;
     }
 
     .modal-card p {
       font-size: 0.82rem;
       color: var(--text-sub);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .modal-card img {
       max-width: 100%;
       max-height: 55vh;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-bottom: 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
     }
 
     .hidden {
@@ -684,45 +827,53 @@
 
 <div class="container">
   <!-- 상단 헤더 -->
-  <header class="top-header">
-    <div class="brand">
-      <h1>MAKE TIMETABLE</h1>
-      <div class="nav-tabs">
-        <button class="nav-tab active" id="tab-btn-timetable" onclick="switchTab('timetable')">📅 통합 시간표</button>
-        <button class="nav-tab" id="tab-btn-schedule" onclick="switchTab('schedule')">🏫 학교·학원 일정</button>
-        <button class="nav-tab" id="tab-btn-finance" onclick="switchTab('finance')">💰 월별 학원비</button>
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand-group">
+        <h1 class="brand-title">MAKE TIMETABLE</h1>
+        <span class="brand-sub">학교 정규 수업 · 방과후 · 학원 일정 및 교육비 통합 관리</span>
+      </div>
+      <div class="util-actions">
+        <button class="btn" onclick="exportBackupFile()">백업</button>
+        <button class="btn" onclick="document.getElementById('backup-file-input').click()">복원</button>
+        <button class="btn btn-danger" onclick="resetAll()">초기화</button>
+        <input type="file" id="backup-file-input" accept=".json,application/json" class="hidden" onchange="importBackupFile(event)">
       </div>
     </div>
-    <div class="action-btns">
-      <button class="btn" id="btn-undo" onclick="undo()" disabled>↩ 되돌리기</button>
-      <button class="btn" id="btn-redo" onclick="redo()" disabled>↪ 다시하기</button>
-      <button class="btn btn-danger" onclick="resetAll()">🔄 초기화</button>
-      <button class="btn btn-primary" onclick="exportImage()">🖼️ 이미지</button>
-      <button class="btn btn-primary" onclick="exportPDF()">📄 PDF</button>
-    </div>
+
+    <nav class="nav-tabs">
+      <button class="nav-tab active" id="tab-btn-timetable" onclick="switchTab('timetable')">통합 시간표</button>
+      <button class="nav-tab" id="tab-btn-schedule" onclick="switchTab('schedule')">학교·학원 일정</button>
+      <button class="nav-tab" id="tab-btn-finance" onclick="switchTab('finance')">월별 교육비</button>
+    </nav>
   </header>
 
-  <!-- 공통 아이별 버전 관리 바 -->
-  <div class="version-bar">
-    <span class="tool-label">💾 아이·버전 관리</span>
-    <select id="slot-select" class="select-slot" onchange="loadSelectedSlot()">
-      <option value="">-- 저장된 버전 선택 --</option>
-    </select>
-    <button class="chip" onclick="saveNewSlot()">＋ 현재 버전 저장</button>
-    <button class="chip" onclick="deleteSelectedSlot()">버전 삭제</button>
-    <span style="color:#cbd5e1;">|</span>
-    <button class="chip" onclick="exportBackupFile()">📥 전체 백업(.json)</button>
-    <button class="chip" onclick="document.getElementById('backup-file-input').click()">📂 백업 불러오기</button>
-    <input type="file" id="backup-file-input" accept=".json,application/json" class="hidden" onchange="importBackupFile(event)">
+  <!-- 공통 버전 관리 및 출력 바 -->
+  <div class="control-strip">
+    <div class="strip-group">
+      <span class="strip-label">버전</span>
+      <select id="slot-select" class="select-slot" onchange="loadSelectedSlot()">
+        <option value="">저장된 버전 선택</option>
+      </select>
+      <button class="chip" onclick="saveNewSlot()">저장</button>
+      <button class="chip" onclick="deleteSelectedSlot()">삭제</button>
+    </div>
+
+    <div class="strip-group">
+      <button class="btn" id="btn-undo" onclick="undo()" disabled>되돌리기</button>
+      <button class="btn" id="btn-redo" onclick="redo()" disabled>다시하기</button>
+      <button class="btn btn-primary" onclick="exportImage()">이미지 저장</button>
+      <button class="btn btn-gradient" onclick="exportPDF()">PDF 출력</button>
+    </div>
   </div>
 
   <!-- =========================================================
        VIEW 1: 통합 시간표 & 인쇄 편집
   ========================================================= -->
   <div id="view-timetable">
-    <section class="toolbar">
+    <section class="card toolbar">
       <div class="tool-row">
-        <span class="tool-label">폰트</span>
+        <span class="tool-label">서체</span>
         <div class="chip-group" id="font-chips"></div>
       </div>
 
@@ -732,13 +883,12 @@
         <input type="number" id="font-size-input" class="input-mini" min="5" max="60" value="14" onchange="setFontSize(this.value)">
         <span>px</span>
         <button class="chip" onclick="changeFontSize(1)">A+</button>
-        <button class="chip" id="btn-global-bold" onclick="toggleGlobalBold()">전체 <b>B</b></button>
-        <span style="color:#cbd5e1;">|</span>
-        <button class="btn btn-success" style="padding:5px 10px;" onclick="syncScheduleToTimetable(true)">🔄 등록된 학교·학원 일정 자동 반영</button>
+        <button class="chip" id="btn-global-bold" onclick="toggleGlobalBold()">전체 굵게</button>
+        <button class="btn btn-gradient" style="margin-left:auto;" onclick="syncScheduleToTimetable(true)">등록 일정 시간표에 반영</button>
       </div>
 
       <div class="tool-row">
-        <span class="tool-label">📐 인쇄 사이즈</span>
+        <span class="tool-label">인쇄 규격</span>
         <div class="chip-group" id="size-chips">
           <button class="chip active" data-w="85" data-h="55">85×55mm</button>
           <button class="chip" data-w="98" data-h="68">98×68mm</button>
@@ -748,18 +898,18 @@
           <button class="chip" data-w="297" data-h="210">A4 (297×210)</button>
         </div>
         <span>W <input type="number" id="input-w" class="input-mini" value="85" onchange="applyCustomSize()"></span>
-        <span>× H <input type="number" id="input-h" class="input-mini" value="55" onchange="applyCustomSize()"> mm</span>
+        <span>H <input type="number" id="input-h" class="input-mini" value="55" onchange="applyCustomSize()"> mm</span>
       </div>
 
       <div class="tool-row">
-        <span class="tool-label">🎨 표시·색상</span>
-        <button class="chip active" id="btn-toggle-title" onclick="toggleTitle()">제목 ON</button>
+        <span class="tool-label">표시·색상</span>
+        <button class="chip active" id="btn-toggle-title" onclick="toggleTitle()">제목 표시</button>
         <span>시간칸 <input type="number" id="input-time-w" class="input-mini" value="15" min="8" max="40" onchange="updateLayout()">%</span>
         <span>줄간격 <input type="number" id="input-lh" class="input-mini" value="1.2" step="0.05" min="0.9" max="2.2" onchange="updateLayout()"></span>
-        <span style="margin-left:4px;">요일일괄 <input type="color" id="color-header-bg" value="#e0f2fe" onchange="applyAllHeaderColors()"></span>
-        <span>글자 <input type="color" id="color-header-fg" value="#0369a1" onchange="applyAllHeaderColors()"></span>
-        <span style="margin-left:4px;">시간칸일괄 <input type="color" id="color-time-bg" value="#f8fafc" onchange="applyAllTimeColors()"></span>
-        <span>글자 <input type="color" id="color-time-fg" value="#334155" onchange="applyAllTimeColors()"></span>
+        <span>요일배경 <input type="color" id="color-header-bg" value="#eef2ff" onchange="applyAllHeaderColors()"></span>
+        <span>요일글자 <input type="color" id="color-header-fg" value="#3730a3" onchange="applyAllHeaderColors()"></span>
+        <span>시간배경 <input type="color" id="color-time-bg" value="#f8fafc" onchange="applyAllTimeColors()"></span>
+        <span>시간글자 <input type="color" id="color-time-fg" value="#334155" onchange="applyAllTimeColors()"></span>
       </div>
     </section>
 
@@ -767,29 +917,29 @@
       <div class="preview-area" id="preview-area">
         <div id="scale-wrapper">
           <div id="timetable-canvas">
-            <div class="tt-title-bar" id="tt-title" onclick="selectTitle()">📅 우리 아이 시간표</div>
+            <div class="tt-title-bar" id="tt-title" onclick="selectTitle()">우리 아이 시간표</div>
             <table class="tt-table" id="tt-table"></table>
           </div>
         </div>
       </div>
 
       <aside class="editor-panel">
-        <h3 id="panel-heading">👆 편집할 영역을 선택하세요</h3>
+        <h3 id="panel-heading">편집할 영역을 선택하세요</h3>
 
         <!-- 1. 제목 디자인 편집기 -->
         <div id="panel-title" class="hidden">
           <div class="form-group">
             <label>제목 텍스트</label>
-            <input type="text" id="title-text-input" class="form-control" placeholder="예: 📅 우리 아이 시간표">
+            <input type="text" id="title-text-input" class="form-control" placeholder="예: 우리 아이 시간표">
           </div>
 
           <div class="form-group">
-            <label>정렬 & 스타일</label>
+            <label>정렬 및 굵기</label>
             <div class="row-actions" style="margin-top:0;">
               <button class="chip" id="title-align-left" onclick="setTempTitleAlign('left')">왼쪽</button>
               <button class="chip" id="title-align-center" onclick="setTempTitleAlign('center')">가운데</button>
               <button class="chip" id="title-align-right" onclick="setTempTitleAlign('right')">오른쪽</button>
-              <button class="chip" id="title-bold-btn" onclick="toggleTempTitleBold()"><b>B</b> 굵게</button>
+              <button class="chip" id="title-bold-btn" onclick="toggleTempTitleBold()">굵게</button>
             </div>
           </div>
 
@@ -804,11 +954,11 @@
           </div>
 
           <div class="form-group">
-            <label>제목 배경 & 글자 색상</label>
+            <label>제목 배경 및 글자 색상</label>
             <div class="palette" id="title-palette"></div>
             <div style="display:flex; align-items:center; gap:8px; margin-top:6px; font-size:0.8rem;">
               <span>배경 <input type="color" id="title-bg-input" value="#ffffff"></span>
-              <span>글자 <input type="color" id="title-fg-input" value="#1e293b"></span>
+              <span>글자 <input type="color" id="title-fg-input" value="#0f172a"></span>
               <button class="chip" onclick="resetTitleColors()">초기화</button>
             </div>
           </div>
@@ -823,7 +973,7 @@
           </div>
 
           <div class="row-actions">
-            <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="applyTitleEdit()">✓ 적용</button>
+            <button class="btn btn-primary" style="flex:1;" onclick="applyTitleEdit()">적용</button>
           </div>
         </div>
 
@@ -835,25 +985,24 @@
           </div>
 
           <div class="form-group">
-            <label>개별 배경 & 글자 색상</label>
+            <label>개별 배경 및 글자 색상</label>
             <div class="palette" id="col-palette"></div>
             <div style="display:flex; align-items:center; gap:8px; margin-top:6px; font-size:0.8rem;">
-              <span>배경 <input type="color" id="col-bg-input" value="#e0f2fe"></span>
-              <span>글자 <input type="color" id="col-fg-input" value="#0369a1"></span>
-              <button class="chip" onclick="applyColEdit()">색상 적용</button>
+              <span>배경 <input type="color" id="col-bg-input" value="#eef2ff"></span>
+              <span>글자 <input type="color" id="col-fg-input" value="#3730a3"></span>
             </div>
           </div>
 
           <div class="row-actions">
-            <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="applyColEdit()">✓ 이름·색상 적용</button>
+            <button class="btn btn-primary" style="flex:1;" onclick="applyColEdit()">적용</button>
           </div>
 
           <div id="col-manage-box">
             <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
-            <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-sub); margin-bottom:6px;">요일(열) 추가 및 삭제</label>
+            <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--text-sub); margin-bottom:6px;">열 추가 및 삭제</label>
             <div class="row-actions" style="margin-top:0;">
-              <button class="btn" style="flex:1; justify-content:center;" onclick="addColRight()">＋ 열 추가 (오른쪽)</button>
-              <button class="btn btn-danger" style="flex:1; justify-content:center;" onclick="deleteCurrentCol()">－ 열 삭제</button>
+              <button class="btn" style="flex:1;" onclick="addColRight()">오른쪽에 열 추가</button>
+              <button class="btn btn-danger" style="flex:1;" onclick="deleteCurrentCol()">열 삭제</button>
             </div>
           </div>
         </div>
@@ -861,31 +1010,31 @@
         <!-- 3. 요일 셀 편집기 -->
         <div id="panel-cell" class="hidden">
           <div class="form-group">
-            <label>내용 (이모지 직접 입력 · 줄바꿈은 Enter)</label>
-            <textarea id="cell-text" class="form-control" rows="3" placeholder="예: ⚾ 야구"></textarea>
+            <label>내용 (줄바꿈은 Enter)</label>
+            <textarea id="cell-text" class="form-control" rows="3" placeholder="예: 야구"></textarea>
           </div>
 
           <div class="form-group">
-            <label>배경 & 글자 색상</label>
+            <label>배경 및 글자 색상</label>
             <div class="palette" id="color-palette"></div>
             <div style="display:flex; align-items:center; gap:8px; margin-top:6px; font-size:0.8rem;">
               <span>배경 <input type="color" id="cell-bg" value="#ffffff"></span>
-              <span>글자 <input type="color" id="cell-fg" value="#1e293b"></span>
-              <button class="chip" onclick="resetCellStyle()">색상 초기화</button>
+              <span>글자 <input type="color" id="cell-fg" value="#0f172a"></span>
+              <button class="chip" onclick="resetCellStyle()">초기화</button>
             </div>
           </div>
 
           <div class="form-group">
-            <label>스타일 & 병합</label>
-            <div class="row-actions">
-              <button class="chip" id="cell-bold-btn" onclick="toggleCellBold()"><b>B</b> 굵게</button>
-              <button class="chip" onclick="mergeDown()">⬇ 아래 칸과 병합</button>
-              <button class="chip" onclick="unmergeCell()">🔓 병합 해제</button>
+            <label>스타일 및 병합</label>
+            <div class="row-actions" style="margin-top:0;">
+              <button class="chip" id="cell-bold-btn" onclick="toggleCellBold()">굵게</button>
+              <button class="chip" onclick="mergeDown()">아래 칸과 병합</button>
+              <button class="chip" onclick="unmergeCell()">병합 해제</button>
             </div>
           </div>
 
           <div class="row-actions">
-            <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="applyCellEdit()">✓ 적용</button>
+            <button class="btn btn-primary" style="flex:1;" onclick="applyCellEdit()">적용</button>
             <button class="btn btn-danger" onclick="clearCell()">비우기</button>
           </div>
         </div>
@@ -894,11 +1043,11 @@
         <div id="panel-time" class="hidden">
           <div class="form-group">
             <label>시간 / 교시 라벨</label>
-            <input type="text" id="time-label-input" class="form-control" placeholder="예: 1교시 또는 09:00">
+            <input type="text" id="time-label-input" class="form-control" placeholder="예: 1교시 또는 14:00">
           </div>
 
           <div class="form-group">
-            <label>해당 시간칸 개별 배경 & 글자 색상</label>
+            <label>개별 배경 및 글자 색상</label>
             <div class="palette" id="time-palette"></div>
             <div style="display:flex; align-items:center; gap:8px; margin-top:6px; font-size:0.8rem;">
               <span>배경 <input type="color" id="time-bg-input" value="#f8fafc"></span>
@@ -907,12 +1056,12 @@
           </div>
 
           <div class="row-actions">
-            <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="applyTimeEdit()">✓ 적용</button>
+            <button class="btn btn-primary" style="flex:1;" onclick="applyTimeEdit()">적용</button>
           </div>
           <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
           <div class="row-actions">
-            <button class="btn" style="flex:1; justify-content:center;" onclick="addRowBelow()">＋ 행 추가 (아래)</button>
-            <button class="btn btn-danger" style="flex:1; justify-content:center;" onclick="deleteCurrentRow()">－ 행 삭제</button>
+            <button class="btn" style="flex:1;" onclick="addRowBelow()">아래에 행 추가</button>
+            <button class="btn btn-danger" style="flex:1;" onclick="deleteCurrentRow()">행 삭제</button>
           </div>
         </div>
       </aside>
@@ -924,75 +1073,88 @@
   ========================================================= -->
   <div id="view-schedule" class="hidden">
     <div class="hub-grid">
-      <!-- 좌측: 학교 정규 시간표 가져오기 -->
+      <!-- 좌측: 학교 정규 시간표 -->
       <div>
-        <div class="card-box">
-          <h3>🏫 1. 나이스(NEIS) 학교 정규 시간표 조회</h3>
-          <div class="inline-fields">
-            <div>
-              <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">학교명 검색</label>
-              <div style="display:flex; gap:4px; margin-top:4px;">
+        <!-- 아코디언 1: 나이스 조회 -->
+        <div class="card">
+          <div class="accordion-header" onclick="toggleAccordion('neis-acc-body', 'neis-acc-label')">
+            <span class="card-title">나이스(NEIS) 학교 정규 시간표 조회</span>
+            <span class="accordion-toggle" id="neis-acc-label">접기</span>
+          </div>
+          <div class="accordion-body" id="neis-acc-body">
+            <div class="form-group">
+              <label>학교명 검색</label>
+              <div style="display:flex; gap:6px;">
                 <input type="text" id="neis-school-name" class="form-control" placeholder="예: 오창초등학교">
-                <button class="btn" onclick="searchNeisSchool()">검색</button>
+                <button class="btn" style="white-space:nowrap;" onclick="searchNeisSchool()">검색</button>
               </div>
             </div>
-          </div>
-          <div id="neis-school-results" class="form-group hidden">
-            <label>검색된 학교 선택</label>
-            <select id="neis-school-select" class="form-control"></select>
-          </div>
-          <div class="inline-fields">
-            <div>
-              <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">학년</label>
-              <select id="neis-grade" class="form-control" style="margin-top:4px;">
-                <option value="1">1학년</option>
-                <option value="2">2학년</option>
-                <option value="3">3학년</option>
-                <option value="4">4학년</option>
-                <option value="5">5학년</option>
-                <option value="6">6학년</option>
-              </select>
+            <div id="neis-school-results" class="form-group hidden">
+              <label>검색된 학교 선택</label>
+              <select id="neis-school-select" class="form-control"></select>
             </div>
-            <div>
-              <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">반</label>
-              <input type="number" id="neis-class" class="form-control" style="margin-top:4px;" min="1" max="20" value="1">
+            <div class="inline-fields">
+              <div>
+                <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">학년</label>
+                <select id="neis-grade" class="form-control" style="margin-top:4px;">
+                  <option value="1">1학년</option>
+                  <option value="2">2학년</option>
+                  <option value="3">3학년</option>
+                  <option value="4">4학년</option>
+                  <option value="5">5학년</option>
+                  <option value="6">6학년</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">반</label>
+                <input type="number" id="neis-class" class="form-control" style="margin-top:4px;" min="1" max="20" value="1">
+              </div>
+              <div>
+                <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">조회 주간 기준일</label>
+                <input type="date" id="neis-date" class="form-control" style="margin-top:4px;">
+              </div>
             </div>
-            <div>
-              <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">조회 주간 기준일</label>
-              <input type="date" id="neis-date" class="form-control" style="margin-top:4px;">
-            </div>
+            <button class="btn btn-primary" style="width:100%;" onclick="fetchNeisTimetable()">정규 시간표 불러오기</button>
+            <div id="neis-status" class="status-text"></div>
           </div>
-          <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="fetchNeisTimetable()">📥 나이스 정규 시간표 불러오기</button>
-          <div id="neis-status" class="status-text"></div>
         </div>
 
-        <div class="card-box">
-          <h3>📷 2. 시간표 사진·캡처 AI 인식</h3>
-          <div class="form-group" style="margin-bottom:6px;">
-            <label>학교 시간표 사진 / 알림장 캡처 선택</label>
-            <input type="file" id="timetable-photo-input" accept="image/*" class="form-control" onchange="recognizeTimetablePhoto(event)">
+        <!-- 아코디언 2: AI 사진 인식 -->
+        <div class="card">
+          <div class="accordion-header" onclick="toggleAccordion('ocr-acc-body', 'ocr-acc-label')">
+            <span class="card-title">시간표 사진 AI 자동 인식</span>
+            <span class="accordion-toggle" id="ocr-acc-label">접기</span>
           </div>
-          <div id="ocr-status" class="status-text">사진을 선택하면 연결된 Cloudflare Worker AI가 교시별·요일별 과목을 자동 추출합니다.</div>
+          <div class="accordion-body" id="ocr-acc-body">
+            <div class="form-group" style="margin-bottom:6px;">
+              <label>학교 시간표 사진 또는 알림장 캡처 선택</label>
+              <input type="file" id="timetable-photo-input" accept="image/*" class="form-control" onchange="recognizeTimetablePhoto(event)">
+            </div>
+            <div id="ocr-status" class="status-text">사진을 선택하면 AI가 교시별·요일별 과목을 자동으로 추출합니다.</div>
+          </div>
         </div>
 
-        <div class="card-box">
-          <h3>
-            <span>📋 학교 정규 시간표 확인·수정</span>
-            <button class="chip" onclick="addSchoolPeriod()">＋ 교시 추가</button>
-          </h3>
+        <!-- 학교 시간표 그리드 -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">학교 정규 시간표 확인 및 수정</span>
+            <button class="chip" onclick="addSchoolPeriod()">교시 추가</button>
+          </div>
           <div style="overflow-x:auto;">
             <table class="mini-table" id="school-grid-table"></table>
           </div>
-          <div class="row-actions" style="margin-top:12px;">
-            <button class="btn btn-success" style="flex:1; justify-content:center;" onclick="syncScheduleToTimetable(true)">🔄 학교 + 학원 일정 통합 시간표에 반영</button>
+          <div class="row-actions" style="margin-top:14px;">
+            <button class="btn btn-gradient" style="flex:1; padding:10px;" onclick="syncScheduleToTimetable(true)">학교 및 학원 일정 통합 시간표에 반영</button>
           </div>
         </div>
       </div>
 
       <!-- 우측: 방과후 · 늘봄 · 학원 등록 및 목록 -->
       <div>
-        <div class="card-box">
-          <h3 id="prog-form-title">➕ 방과후 · 늘봄 · 학원 등록</h3>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title" id="prog-form-title">방과후 · 늘봄 · 학원 등록</span>
+          </div>
           <input type="hidden" id="prog-edit-id" value="">
           <div class="inline-fields">
             <div>
@@ -1005,12 +1167,12 @@
             </div>
             <div>
               <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">프로그램 / 학원명</label>
-              <input type="text" id="prog-name" class="form-control" style="margin-top:4px;" placeholder="예: ⚾ 야구, 피아노">
+              <input type="text" id="prog-name" class="form-control" style="margin-top:4px;" placeholder="예: 야구, 피아노">
             </div>
           </div>
 
           <div class="form-group">
-            <label>수업 요일 (복수 선택 가능)</label>
+            <label>수업 요일 (복수 선택)</label>
             <div class="day-checks" id="prog-day-checks">
               <button type="button" class="day-check-btn" data-day="월" onclick="toggleProgDay(this)">월</button>
               <button type="button" class="day-check-btn" data-day="화" onclick="toggleProgDay(this)">화</button>
@@ -1036,7 +1198,7 @@
           <div class="inline-fields">
             <div>
               <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">월 수강료 (원)</label>
-              <input type="number" id="prog-fee" class="form-control" style="margin-top:4px;" step="1000" min="0" value="0" placeholder="예: 150000">
+              <input type="number" id="prog-fee" class="form-control" style="margin-top:4px;" step="1000" min="0" value="0" placeholder="150000">
             </div>
             <div>
               <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">결제일 (매월)</label>
@@ -1048,22 +1210,22 @@
             <label>시간표 셀 색상</label>
             <div class="palette" id="prog-palette"></div>
             <div style="display:flex; align-items:center; gap:10px; font-size:0.8rem;">
-              <span>배경 <input type="color" id="prog-bg" value="#fef3c7"></span>
-              <span>글자 <input type="color" id="prog-fg" value="#1e293b"></span>
+              <span>배경 <input type="color" id="prog-bg" value="#e0e7ff"></span>
+              <span>글자 <input type="color" id="prog-fg" value="#0f172a"></span>
             </div>
           </div>
 
           <div class="row-actions">
-            <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="saveProgram()">✓ 일정 저장 및 시간표 반영</button>
+            <button class="btn btn-primary" style="flex:1; padding:9px;" onclick="saveProgram()">일정 저장 및 시간표 반영</button>
             <button class="btn hidden" id="prog-cancel-btn" onclick="resetProgramForm()">취소</button>
           </div>
         </div>
 
-        <div class="card-box">
-          <h3>
-            <span>📚 등록된 방과후·늘봄·학원 목록</span>
-            <button class="btn btn-success" style="padding:4px 10px; font-size:0.78rem;" onclick="syncScheduleToTimetable(true)">🔄 시간표 반영</button>
-          </h3>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">등록된 방과후·늘봄·학원 목록</span>
+            <button class="chip" onclick="syncScheduleToTimetable(true)">시간표 반영</button>
+          </div>
           <div id="program-list-container"></div>
         </div>
       </div>
@@ -1074,12 +1236,12 @@
        VIEW 3: 월별 교육비 관리
   ========================================================= -->
   <div id="view-finance" class="hidden">
-    <div class="card-box" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+    <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
       <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:800; font-size:0.95rem;">📅 정산 기준 월:</span>
+        <span style="font-weight:800; font-size:0.92rem;">정산 기준 월</span>
         <input type="month" id="finance-month-input" class="form-control" style="width:auto;" onchange="renderFinanceView()">
       </div>
-      <div style="font-size:0.82rem; color:var(--text-sub);">
+      <div style="font-size:0.8rem; color:var(--text-sub);">
         등록된 학원·방과후·늘봄의 월 수강료가 자동 연동됩니다.
       </div>
     </div>
@@ -1091,11 +1253,11 @@
       </div>
       <div class="stat-card">
         <div class="stat-title">학원비 소계</div>
-        <div class="stat-val" id="stat-academy-fee" style="color:#2563eb;">0원</div>
+        <div class="stat-val" id="stat-academy-fee" style="color:var(--primary);">0원</div>
       </div>
       <div class="stat-card">
         <div class="stat-title">방과후 · 늘봄 소계</div>
-        <div class="stat-val" id="stat-after-fee" style="color:#059669;">0원</div>
+        <div class="stat-val" id="stat-after-fee" style="color:#0284c7;">0원</div>
       </div>
       <div class="stat-card">
         <div class="stat-title">납부 완료 / 미납</div>
@@ -1104,13 +1266,15 @@
     </div>
 
     <div class="hub-grid">
-      <div class="card-box">
-        <h3>💳 정기 수강료 월별 납부 체크</h3>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">정기 수강료 월별 납부 내역</span>
+        </div>
         <div style="overflow-x:auto;">
           <table class="mini-table">
             <thead>
               <tr>
-                <th style="width:52px;">납부</th>
+                <th style="width:48px;">납부</th>
                 <th>구분</th>
                 <th>과목/학원명</th>
                 <th>결제일</th>
@@ -1123,8 +1287,10 @@
         </div>
       </div>
 
-      <div class="card-box">
-        <h3>🧾 교재비 · 특강비 등 비정기 추가 지출</h3>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">교재비 · 특강비 등 추가 지출</span>
+        </div>
         <div class="inline-fields">
           <div>
             <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">항목명</label>
@@ -1135,33 +1301,39 @@
             <input type="number" id="extra-cost-amount" class="form-control" style="margin-top:4px;" step="1000" min="0" placeholder="35000">
           </div>
         </div>
-        <button class="btn btn-primary" style="width:100%; justify-content:center; margin-bottom:12px;" onclick="addExtraCost()">＋ 추가 지출 기록</button>
+        <button class="btn btn-primary" style="width:100%; margin-bottom:12px;" onclick="addExtraCost()">추가 지출 기록</button>
         <div id="extra-cost-list"></div>
       </div>
     </div>
   </div>
+
+  <!-- 하단 푸터 (Weight Tracker 구조 통일) -->
+  <footer class="app-footer">
+    <div class="feedback-bar">
+      <span>기능 개선 제안이나 오류 제보를 남겨주세요.</span>
+      <a href="https://app.notion.com/p/441ecf63950e80b6a20ecd5e23a88119?v=441ecf63950e806b88c1000cc06df4ae&source=copy_link" target="_blank" rel="noopener noreferrer" class="btn" style="text-decoration:none;">의견 보내기</a>
+    </div>
+  </footer>
 </div>
 
 <!-- 모바일 이미지 저장용 모달 -->
 <div id="image-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeImageModal()">
   <div class="modal-card">
-    <h4>🖼️ 시간표 이미지 완성!</h4>
-    <p>아래 이미지를 <b>길게 눌러 '사진 앱에 저장'</b>하거나 공유 버튼으로 저장하세요.</p>
+    <h4>시간표 이미지 생성 완료</h4>
+    <p>아래 이미지를 길게 눌러 사진 앱에 저장하거나 공유 버튼을 눌러주세요.</p>
     <img id="modal-preview-img" src="" alt="완성된 시간표 이미지">
     <div class="row-actions" style="justify-content:center;">
-      <button class="btn btn-primary" id="modal-share-btn" onclick="shareGeneratedImage()">📤 공유 / 파일 저장</button>
+      <button class="btn btn-primary" id="modal-share-btn" onclick="shareGeneratedImage()">공유 및 파일 저장</button>
       <button class="btn" onclick="closeImageModal()">닫기</button>
     </div>
   </div>
 </div>
 
 <script>
-  // Weight Tracker와 동일한 Cloudflare Worker 엔드포인트 (API 키는 Cloudflare 환경 변수로 관리)
   const WORKER_URL = "https://cloudeflare-weight.youngdaisy.workers.dev";
 
   const FONTS = [
-    { name: "기본폰트", family: "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" },
-    { name: "프리텐다드", family: "'Pretendard', -apple-system, sans-serif" },
+    { name: "기본서체", family: "'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" },
     { name: "에스코어 드림", family: "'S-CoreDream', sans-serif" },
     { name: "페이퍼로지", family: "'Paperlogy', sans-serif" },
     { name: "나눔고딕", family: "'Nanum Gothic', sans-serif" },
@@ -1172,8 +1344,8 @@
   ];
 
   const PASTEL_COLORS = [
-    "#ffffff", "#fef2f2", "#fff7ed", "#fefce8", "#f0fdf4", "#ecfeff", "#eff6ff",
-    "#f5f3ff", "#fdf2f8", "#fee2e2", "#ffedd5", "#fef08a", "#dcfce7", "#dbeafe"
+    "#ffffff", "#f8fafc", "#eef2ff", "#e0e7ff", "#e0f2fe", "#f0fdf4", "#fefce8",
+    "#fff1f2", "#f5f3ff", "#fae8ff", "#ffedd5", "#fef08a", "#dcfce7", "#dbeafe"
   ];
 
   const DAY_SEQUENCE = ["월", "화", "수", "목", "금", "토", "일", "비고"];
@@ -1183,7 +1355,7 @@
     "18:00", "18:30", "19:00", "19:30", "20:00"
   ];
 
-  const STORAGE_KEY = "kids_timetable_editor_v13";
+  const STORAGE_KEY = "kids_timetable_editor_v14";
   const SLOTS_KEY = "kids_timetable_slots_v1";
   const BASE_SCALE = 4.2;
 
@@ -1198,14 +1370,14 @@
   }
 
   let state = {
-    title: "📅 우리 아이 시간표",
+    title: "우리 아이 시간표",
     showTitle: true,
     titleStyle: {
       align: "center",
       fontSize: 16,
       bold: true,
       bg: "#ffffff",
-      fg: "#1e293b",
+      fg: "#0f172a",
       border: "none"
     },
     fontFamily: FONTS[0].family,
@@ -1215,17 +1387,17 @@
     heightMm: 55,
     timeColWidth: 15,
     lineHeight: 1.2,
-    headerBg: "#e0f2fe",
-    headerFg: "#0369a1",
+    headerBg: "#eef2ff",
+    headerFg: "#3730a3",
     timeBg: "#f8fafc",
     timeFg: "#334155",
-    timeHeader: { label: "시간", bg: "#e0f2fe", fg: "#0369a1" },
+    timeHeader: { label: "시간", bg: "#eef2ff", fg: "#3730a3" },
     dayHeaders: [
-      { label: "월", bg: "#e0f2fe", fg: "#0369a1" },
-      { label: "화", bg: "#e0f2fe", fg: "#0369a1" },
-      { label: "수", bg: "#e0f2fe", fg: "#0369a1" },
-      { label: "목", bg: "#e0f2fe", fg: "#0369a1" },
-      { label: "금", bg: "#e0f2fe", fg: "#0369a1" }
+      { label: "월", bg: "#eef2ff", fg: "#3730a3" },
+      { label: "화", bg: "#eef2ff", fg: "#3730a3" },
+      { label: "수", bg: "#eef2ff", fg: "#3730a3" },
+      { label: "목", bg: "#eef2ff", fg: "#3730a3" },
+      { label: "금", bg: "#eef2ff", fg: "#3730a3" }
     ],
     rows: [
       { time: "1교시", timeBg: "#f8fafc", timeFg: "#334155", cells: defaultRowCells(["국어", "수학", "국어", "통합", "수학"]) },
@@ -1246,14 +1418,14 @@
       {
         id: "prog_sample_1",
         category: "학원",
-        name: "⚾ 야구",
+        name: "야구",
         days: ["월", "목"],
         startTime: "15:00",
         endTime: "16:30",
         fee: 150000,
         payDay: 10,
-        bg: "#dbeafe",
-        fg: "#1e293b"
+        bg: "#e0e7ff",
+        fg: "#0f172a"
       },
       {
         id: "prog_sample_2",
@@ -1264,8 +1436,8 @@
         endTime: "15:00",
         fee: 35000,
         payDay: 15,
-        bg: "#fef3c7",
-        fg: "#1e293b"
+        bg: "#e0f2fe",
+        fg: "#0f172a"
       }
     ],
     financeRecords: {}
@@ -1275,7 +1447,7 @@
     return texts.map(t => ({
       text: t,
       bg: "#ffffff",
-      fg: "#1e293b",
+      fg: "#0f172a",
       bold: false,
       rowSpan: 1,
       hidden: false
@@ -1305,7 +1477,7 @@
   }
 
   function init() {
-    const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("kids_timetable_editor_v12");
+    const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("kids_timetable_editor_v13");
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -1336,6 +1508,13 @@
     pushHistory();
     renderTable();
     window.addEventListener("resize", applyVisualScale);
+  }
+
+  function toggleAccordion(bodyId, labelId) {
+    const body = document.getElementById(bodyId);
+    const label = document.getElementById(labelId);
+    const isHidden = body.classList.toggle("hidden");
+    label.textContent = isHidden ? "펼치기" : "접기";
   }
 
   function switchTab(tabName) {
@@ -1389,7 +1568,7 @@
         const val = row.days[d] || "";
         html += `<td><input type="text" value="${escapeHtml(val)}" placeholder="-" onchange="updateSchoolCell(${rIdx}, '${d}', this.value)"></td>`;
       });
-      html += `<td><button class="chip" style="padding:2px 6px; color:#ef4444;" onclick="removeSchoolPeriod(${rIdx})">×</button></td>`;
+      html += `<td><button class="chip" style="padding:2px 6px; color:#e11d48;" onclick="removeSchoolPeriod(${rIdx})">×</button></td>`;
       html += `</tr>`;
     });
     html += `</tbody>`;
@@ -1438,7 +1617,7 @@
       alert("학교명을 입력해 주세요. (예: 오창초등학교)");
       return;
     }
-    statusEl.textContent = "학교 정보를 검색하는 중...";
+    statusEl.textContent = "학교 정보를 검색하는 중입니다.";
 
     try {
       const url = `https://open.neis.go.kr/hub/schoolInfo?Type=json&pIndex=1&pSize=20&SCHUL_NM=${encodeURIComponent(name)}`;
@@ -1457,7 +1636,7 @@
         `<option value="${idx}">${s.SCHUL_NM} (${s.LCTN_SC_NM} · ${s.ORG_RDNMA || ""})</option>`
       ).join("");
       document.getElementById("neis-school-results").classList.remove("hidden");
-      statusEl.textContent = `${searchedSchools.length}개 학교가 검색되었습니다. 학년·반 확인 후 불러오기를 눌러주세요.`;
+      statusEl.textContent = `${searchedSchools.length}개 학교가 검색되었습니다. 학년과 반을 확인한 뒤 불러오기를 눌러주세요.`;
     } catch (err) {
       statusEl.textContent = "나이스 서버 연결 중 오류가 발생했습니다. 네트워크 상태를 확인하거나 AI 사진 인식을 이용해 주세요.";
     }
@@ -1511,7 +1690,7 @@
       classNm
     };
 
-    statusEl.textContent = `${school.SCHUL_NM} ${grade}학년 ${classNm}반 시간표 조회 중...`;
+    statusEl.textContent = `${school.SCHUL_NM} ${grade}학년 ${classNm}반 시간표 조회 중입니다.`;
 
     try {
       const url = `https://open.neis.go.kr/hub/elsTimetable?Type=json&pIndex=1&pSize=100`
@@ -1524,7 +1703,7 @@
       const data = await res.json();
 
       if (!data.elsTimetable || !data.elsTimetable[1] || !data.elsTimetable[1].row) {
-        statusEl.textContent = "해당 주간에 등록된 나이스 시간표 데이터가 없습니다. (방학 기간이거나 학교 미입력 주간일 수 있습니다. 다른 날짜를 선택해 보세요.)";
+        statusEl.textContent = "해당 주간에 등록된 나이스 시간표 데이터가 없습니다. 방학 기간이거나 학교 미입력 주간일 수 있습니다.";
         return;
       }
 
@@ -1550,10 +1729,10 @@
         state.schoolSchedule = sortedPeriods.map(p => periodMap[p]);
         pushHistory();
         renderSchoolGrid();
-        statusEl.textContent = `✅ ${school.SCHUL_NM} ${grade}학년 ${classNm}반 시간표를 불러왔습니다! 아래 '통합 시간표에 반영'을 누르세요.`;
+        statusEl.textContent = `${school.SCHUL_NM} ${grade}학년 ${classNm}반 시간표를 불러왔습니다. 아래 반영 버튼을 눌러주세요.`;
       }
     } catch (err) {
-      statusEl.textContent = "나이스 API 조회 중 오류가 발생했습니다. 아래 시간표 사진 AI 인식을 이용해 주세요.";
+      statusEl.textContent = "나이스 API 조회 중 오류가 발생했습니다. 시간표 사진 AI 인식을 이용해 주세요.";
     }
   }
 
@@ -1593,7 +1772,7 @@
     if (!file) return;
 
     const statusEl = document.getElementById("ocr-status");
-    statusEl.textContent = "⏳ AI가 시간표 이미지를 분석하는 중입니다...";
+    statusEl.textContent = "AI가 시간표 이미지를 분석하는 중입니다.";
 
     try {
       const { base64Data, mimeType } = await resizeImageToBase64(file, 1280);
@@ -1636,19 +1815,19 @@
         }));
         pushHistory();
         renderSchoolGrid();
-        statusEl.textContent = "✅ 시간표 이미지 인식이 완료되었습니다! 내용을 확인한 뒤 '통합 시간표에 반영'을 누르세요.";
+        statusEl.textContent = "시간표 이미지 인식이 완료되었습니다. 내용을 확인한 뒤 통합 시간표에 반영해 주세요.";
       } else {
         throw new Error("유효한 시간표 데이터 없음");
       }
     } catch (err) {
-      statusEl.textContent = "❌ 이미지 인식에 실패했습니다. 시간표 표가 선명하게 찍힌 사진으로 다시 시도해 주세요.";
+      statusEl.textContent = "이미지 인식에 실패했습니다. 시간표 표가 선명하게 찍힌 사진으로 다시 시도해 주세요.";
     } finally {
       event.target.value = "";
     }
   }
 
   /* =========================================================
-     방과후 · 늘봄 · 학원 등록 및 방식 B 자동 그리드 매칭
+     방과후 · 늘봄 · 학원 등록 및 자동 그리드 매칭
   ========================================================= */
   function toggleProgDay(btn) {
     btn.classList.toggle("active");
@@ -1709,7 +1888,7 @@
   function editProgram(id) {
     const p = state.programs.find(item => item.id === id);
     if (!p) return;
-    document.getElementById("prog-form-title").textContent = "✏️ 일정 수정";
+    document.getElementById("prog-form-title").textContent = "일정 수정";
     document.getElementById("prog-edit-id").value = p.id;
     document.getElementById("prog-category").value = p.category;
     document.getElementById("prog-name").value = p.name;
@@ -1717,8 +1896,8 @@
     document.getElementById("prog-end").value = p.endTime;
     document.getElementById("prog-fee").value = p.fee;
     document.getElementById("prog-payday").value = p.payDay || 10;
-    document.getElementById("prog-bg").value = p.bg || "#fef3c7";
-    document.getElementById("prog-fg").value = p.fg || "#1e293b";
+    document.getElementById("prog-bg").value = p.bg || "#e0e7ff";
+    document.getElementById("prog-fg").value = p.fg || "#0f172a";
 
     document.querySelectorAll("#prog-day-checks .day-check-btn").forEach(btn => {
       btn.classList.toggle("active", p.days.includes(btn.dataset.day));
@@ -1734,7 +1913,7 @@
   }
 
   function resetProgramForm() {
-    document.getElementById("prog-form-title").textContent = "➕ 방과후 · 늘봄 · 학원 등록";
+    document.getElementById("prog-form-title").textContent = "방과후 · 늘봄 · 학원 등록";
     document.getElementById("prog-edit-id").value = "";
     document.getElementById("prog-name").value = "";
     document.getElementById("prog-fee").value = "0";
@@ -1752,19 +1931,19 @@
     wrap.innerHTML = state.programs.map(p => {
       const badgeCls = p.category === "학원" ? "badge-academy" : (p.category === "늘봄" ? "badge-neulbom" : "badge-after");
       return `
-        <div class="program-item" style="border-left: 5px solid ${p.bg};">
+        <div class="program-item" style="border-left: 4px solid ${p.bg};">
           <div>
             <div style="display:flex; align-items:center; gap:6px; margin-bottom:3px;">
               <span class="badge ${badgeCls}">${p.category}</span>
-              <strong style="font-size:0.92rem;">${escapeHtml(p.name)}</strong>
+              <strong style="font-size:0.9rem;">${escapeHtml(p.name)}</strong>
             </div>
-            <div style="font-size:0.8rem; color:var(--text-sub);">
+            <div style="font-size:0.79rem; color:var(--text-sub);">
               ${p.days.join("·")} | ${p.startTime}~${p.endTime} | 월 ${Number(p.fee).toLocaleString()}원 (매월 ${p.payDay || 10}일)
             </div>
           </div>
           <div style="display:flex; gap:4px;">
             <button class="chip" onclick="editProgram('${p.id}')">수정</button>
-            <button class="chip" style="color:#ef4444;" onclick="deleteProgram('${p.id}')">삭제</button>
+            <button class="chip" style="color:#e11d48;" onclick="deleteProgram('${p.id}')">삭제</button>
           </div>
         </div>
       `;
@@ -1782,14 +1961,13 @@
     return `${h}:${m}`;
   }
 
-  // 방식 B: 학교 교시 행 + 방과후 30분 단위 그리드 자동 생성 및 연속 시간 병합(rowSpan)
   function syncScheduleToTimetable(notify = false) {
     const neededDays = new Set(["월", "화", "수", "목", "금"]);
     state.programs.forEach(p => p.days.forEach(d => neededDays.add(d)));
     const orderedDays = ["월", "화", "수", "목", "금", "토", "일"].filter(d => neededDays.has(d));
 
-    const headerBg = state.headerBg || "#e0f2fe";
-    const headerFg = state.headerFg || "#0369a1";
+    const headerBg = state.headerBg || "#eef2ff";
+    const headerFg = state.headerFg || "#3730a3";
     const timeBg = state.timeBg || "#f8fafc";
     const timeFg = state.timeFg || "#334155";
 
@@ -1800,12 +1978,11 @@
 
     const newRows = [];
 
-    // 1) 학교 정규 교시 행 추가
     state.schoolSchedule.forEach(sRow => {
       const cells = orderedDays.map(d => ({
         text: sRow.days[d] || "",
         bg: "#ffffff",
-        fg: "#1e293b",
+        fg: "#0f172a",
         bold: false,
         rowSpan: 1,
         hidden: false
@@ -1818,7 +1995,6 @@
       });
     });
 
-    // 2) 방과후/학원 시간대 (최소 시작 ~ 최대 종료 시간을 30분 단위로 그리드 생성)
     if (state.programs.length > 0) {
       let minStart = Infinity;
       let maxEnd = -Infinity;
@@ -1842,8 +2018,8 @@
           if (matched) {
             return {
               text: matched.name,
-              bg: matched.bg || "#fef3c7",
-              fg: matched.fg || "#1e293b",
+              bg: matched.bg || "#e0e7ff",
+              fg: matched.fg || "#0f172a",
               bold: true,
               rowSpan: 1,
               hidden: false,
@@ -1853,7 +2029,7 @@
           return {
             text: "",
             bg: "#ffffff",
-            fg: "#1e293b",
+            fg: "#0f172a",
             bold: false,
             rowSpan: 1,
             hidden: false
@@ -1868,7 +2044,6 @@
         });
       }
 
-      // 같은 프로그램이 연속 30분 슬롯을 차지할 경우 세로 자동 병합(rowSpan)
       for (let c = 0; c < orderedDays.length; c++) {
         let r = 0;
         while (r < slotRows.length) {
@@ -1896,7 +2071,7 @@
 
     state.rows = newRows;
     selected = null;
-    showPanel(null, "👆 편집할 영역을 선택하세요");
+    showPanel(null, "편집할 영역을 선택하세요");
     pushHistory();
     renderTable();
 
@@ -1965,9 +2140,9 @@
           <div class="program-item">
             <div>
               <strong>${escapeHtml(ex.title)}</strong>
-              <span style="margin-left:8px; color:#2563eb; font-weight:700;">${amt.toLocaleString()}원</span>
+              <span style="margin-left:8px; color:var(--primary); font-weight:700;">${amt.toLocaleString()}원</span>
             </div>
-            <button class="chip" style="color:#ef4444;" onclick="removeExtraCost('${ym}', ${idx})">삭제</button>
+            <button class="chip" style="color:#e11d48;" onclick="removeExtraCost('${ym}', ${idx})">삭제</button>
           </div>
         `;
       }).join("");
@@ -2031,7 +2206,7 @@
     const select = document.getElementById("slot-select");
     const slots = getSavedSlots();
     const names = Object.keys(slots);
-    select.innerHTML = `<option value="">-- 저장된 버전 (${names.length}개) --</option>`;
+    select.innerHTML = `<option value="">저장된 버전 (${names.length})</option>`;
     names.forEach(name => {
       const opt = document.createElement("option");
       opt.value = name;
@@ -2061,7 +2236,7 @@
     state = JSON.parse(JSON.stringify(slots[name]));
     ensureStateDefaults();
     selected = null;
-    showPanel(null, "👆 편집할 영역을 선택하세요");
+    showPanel(null, "편집할 영역을 선택하세요");
     pushHistory();
     syncControlsFromState();
     renderSchoolGrid();
@@ -2127,14 +2302,14 @@
         state = parsed;
         ensureStateDefaults();
         selected = null;
-        showPanel(null, "👆 편집할 영역을 선택하세요");
+        showPanel(null, "편집할 영역을 선택하세요");
         pushHistory();
         syncControlsFromState();
         renderSchoolGrid();
         renderProgramList();
         renderFinanceView();
         renderTable();
-        alert("백업 파일을 성공적으로 불러왔습니다!");
+        alert("백업 파일을 성공적으로 불러왔습니다.");
       } catch (err) {
         alert("파일을 읽는 중 오류가 발생했습니다.");
       } finally {
@@ -2329,13 +2504,13 @@
     document.getElementById("input-h").value = state.heightMm;
 
     const titleBtn = document.getElementById("btn-toggle-title");
-    titleBtn.textContent = state.showTitle ? "제목 ON" : "제목 OFF";
+    titleBtn.textContent = state.showTitle ? "제목 표시" : "제목 숨김";
     titleBtn.classList.toggle("active", state.showTitle);
 
     document.getElementById("input-time-w").value = state.timeColWidth;
     document.getElementById("input-lh").value = state.lineHeight;
-    document.getElementById("color-header-bg").value = state.headerBg || state.timeHeader.bg || "#e0f2fe";
-    document.getElementById("color-header-fg").value = state.headerFg || state.timeHeader.fg || "#0369a1";
+    document.getElementById("color-header-bg").value = state.headerBg || state.timeHeader.bg || "#eef2ff";
+    document.getElementById("color-header-fg").value = state.headerFg || state.timeHeader.fg || "#3730a3";
     document.getElementById("color-time-bg").value = state.timeBg || (state.rows[0] && state.rows[0].timeBg) || "#f8fafc";
     document.getElementById("color-time-fg").value = state.timeFg || (state.rows[0] && state.rows[0].timeFg) || "#334155";
   }
@@ -2369,7 +2544,7 @@
       canvas.style.height = `${rawH}px`;
     }
 
-    const availW = Math.max(240, previewArea.clientWidth - 36);
+    const availW = Math.max(240, previewArea.clientWidth - 32);
     const scale = Math.min(1, availW / rawW);
 
     canvas.style.transform = `scale(${scale})`;
@@ -2489,7 +2664,7 @@
   // 1. 제목 선택 및 편집
   function selectTitle() {
     selected = { type: "title" };
-    showPanel("panel-title", "🏷️ 상단 제목 디자인 편집");
+    showPanel("panel-title", "상단 제목 편집");
     const ts = state.titleStyle;
     document.getElementById("title-text-input").value = state.title;
     document.getElementById("title-size-input").value = ts.fontSize;
@@ -2533,7 +2708,7 @@
 
   function resetTitleColors() {
     document.getElementById("title-bg-input").value = "#ffffff";
-    document.getElementById("title-fg-input").value = "#1e293b";
+    document.getElementById("title-fg-input").value = "#0f172a";
   }
 
   function syncTitlePanelButtons() {
@@ -2563,7 +2738,7 @@
   // 2. 시간 헤더 & 요일 헤더 선택/편집
   function selectTimeHeader() {
     selected = { type: "timeHeader" };
-    showPanel("panel-col", "🕐 왼쪽 상단 '시간' 헤더 편집");
+    showPanel("panel-col", "시간 헤더 편집");
     document.getElementById("col-label-title").textContent = "시간 헤더 라벨";
     document.getElementById("col-label-input").value = state.timeHeader.label;
     document.getElementById("col-bg-input").value = state.timeHeader.bg;
@@ -2575,7 +2750,7 @@
   function selectDayHeader(c) {
     selected = { type: "dayHeader", c };
     const dh = state.dayHeaders[c];
-    showPanel("panel-col", `📆 '${dh.label}' 요일 헤더 · 열 편집`);
+    showPanel("panel-col", `${dh.label} 요일 헤더 편집`);
     document.getElementById("col-label-title").textContent = "요일 라벨 이름";
     document.getElementById("col-label-input").value = dh.label;
     document.getElementById("col-bg-input").value = dh.bg;
@@ -2616,7 +2791,7 @@
       row.cells.splice(insertIdx, 0, {
         text: "",
         bg: "#ffffff",
-        fg: "#1e293b",
+        fg: "#0f172a",
         bold: false,
         rowSpan: 1,
         hidden: false
@@ -2641,7 +2816,7 @@
       row.cells.splice(delIdx, 1);
     });
     selected = null;
-    showPanel(null, "👆 편집할 영역을 선택하세요");
+    showPanel(null, "편집할 영역을 선택하세요");
     pushHistory();
     renderTable();
   }
@@ -2650,7 +2825,7 @@
   function selectCell(r, c) {
     selected = { type: "cell", r, c };
     const cell = state.rows[r].cells[c];
-    showPanel("panel-cell", `📌 ${state.dayHeaders[c].label} · ${state.rows[r].time} 편집`);
+    showPanel("panel-cell", `${state.dayHeaders[c].label} · ${state.rows[r].time} 편집`);
 
     document.getElementById("cell-text").value = cell.text;
     document.getElementById("cell-bg").value = cell.bg;
@@ -2667,7 +2842,7 @@
 
   function resetCellStyle() {
     document.getElementById("cell-bg").value = "#ffffff";
-    document.getElementById("cell-fg").value = "#1e293b";
+    document.getElementById("cell-fg").value = "#0f172a";
   }
 
   function applyCellEdit() {
@@ -2722,7 +2897,7 @@
   function selectTime(r) {
     selected = { type: "time", r };
     const row = state.rows[r];
-    showPanel("panel-time", `🕐 시간 라벨 · 행 편집`);
+    showPanel("panel-time", "시간 라벨 및 행 편집");
     document.getElementById("time-label-input").value = row.time;
     document.getElementById("time-bg-input").value = row.timeBg || "#f8fafc";
     document.getElementById("time-fg-input").value = row.timeFg || "#334155";
@@ -2762,7 +2937,7 @@
     }
     state.rows.splice(selected.r, 1);
     selected = null;
-    showPanel(null, "👆 편집할 영역을 선택하세요");
+    showPanel(null, "편집할 영역을 선택하세요");
     pushHistory();
     renderTable();
   }
