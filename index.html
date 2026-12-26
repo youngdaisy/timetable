@@ -106,21 +106,50 @@
       align-items: center;
       gap: 12px;
       background: var(--panel);
-      padding: 16px 20px;
+      padding: 14px 20px;
       border-radius: var(--radius);
       box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .brand {
       display: flex;
       align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand h1 {
       font-size: 1.3rem;
       font-weight: 800;
       letter-spacing: 0.02em;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .nav-tab {
+      padding: 6px 12px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-tab.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
     }
 
     .action-btns {
@@ -164,6 +193,16 @@
       background: var(--primary-hover);
     }
 
+    .btn-success {
+      background: #10b981;
+      color: #fff;
+      border-color: #10b981;
+    }
+
+    .btn-success:hover {
+      background: #059669;
+    }
+
     .btn-danger {
       color: #ef4444;
       border-color: #fecaca;
@@ -171,6 +210,20 @@
 
     .btn-danger:hover {
       background: #fef2f2;
+    }
+
+    /* 공통 버전 관리 바 */
+    .version-bar {
+      background: var(--panel);
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
     }
 
     /* 툴바 */
@@ -411,7 +464,7 @@
       padding: 8px 10px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-family: inherit;
     }
 
@@ -434,6 +487,152 @@
       flex-wrap: wrap;
       gap: 6px;
       margin-top: 10px;
+    }
+
+    /* 탭 2 & 3 카드 그리드 */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .hub-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card-box {
+      background: var(--panel);
+      padding: 18px;
+      border-radius: var(--radius);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+    }
+
+    .card-box h3 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .inline-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .day-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .day-check-btn {
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .day-check-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-top: 8px;
+    }
+
+    .mini-table th,
+    .mini-table td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .mini-table th {
+      background: #f8fafc;
+      font-weight: 700;
+    }
+
+    .mini-table input {
+      width: 100%;
+      border: none;
+      text-align: center;
+      font-size: 0.82rem;
+      background: transparent;
+      font-family: inherit;
+    }
+
+    .program-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .badge-academy { background: #dbeafe; color: #1d4ed8; }
+    .badge-after { background: #fef3c7; color: #b45309; }
+    .badge-neulbom { background: #dcfce7; color: #15803d; }
+
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      padding: 16px;
+      border-radius: var(--radius);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    .stat-card .stat-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .stat-card .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .status-text {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      margin-top: 6px;
     }
 
     .modal-backdrop {
@@ -488,6 +687,11 @@
   <header class="top-header">
     <div class="brand">
       <h1>MAKE TIMETABLE</h1>
+      <div class="nav-tabs">
+        <button class="nav-tab active" id="tab-btn-timetable" onclick="switchTab('timetable')">📅 통합 시간표</button>
+        <button class="nav-tab" id="tab-btn-schedule" onclick="switchTab('schedule')">🏫 학교·학원 일정</button>
+        <button class="nav-tab" id="tab-btn-finance" onclick="switchTab('finance')">💰 월별 학원비</button>
+      </div>
     </div>
     <div class="action-btns">
       <button class="btn" id="btn-undo" onclick="undo()" disabled>↩ 되돌리기</button>
@@ -498,216 +702,443 @@
     </div>
   </header>
 
-  <!-- 서식 & 사이즈 툴바 -->
-  <section class="toolbar">
-    <!-- 저장 & 불러오기 바 -->
-    <div class="tool-row">
-      <span class="tool-label">💾 버전 관리</span>
-      <select id="slot-select" class="select-slot" onchange="loadSelectedSlot()">
-        <option value="">-- 저장된 버전 선택 --</option>
-      </select>
-      <button class="chip" onclick="saveNewSlot()">＋ 현재 버전 저장</button>
-      <button class="chip" onclick="deleteSelectedSlot()">버전 삭제</button>
-      <span style="color:#cbd5e1;">|</span>
-      <button class="chip" onclick="exportBackupFile()">📥 파일 백업(.json)</button>
-      <button class="chip" onclick="document.getElementById('backup-file-input').click()">📂 파일 불러오기</button>
-      <input type="file" id="backup-file-input" accept=".json,application/json" class="hidden" onchange="importBackupFile(event)">
-    </div>
+  <!-- 공통 아이별 버전 관리 바 -->
+  <div class="version-bar">
+    <span class="tool-label">💾 아이·버전 관리</span>
+    <select id="slot-select" class="select-slot" onchange="loadSelectedSlot()">
+      <option value="">-- 저장된 버전 선택 --</option>
+    </select>
+    <button class="chip" onclick="saveNewSlot()">＋ 현재 버전 저장</button>
+    <button class="chip" onclick="deleteSelectedSlot()">버전 삭제</button>
+    <span style="color:#cbd5e1;">|</span>
+    <button class="chip" onclick="exportBackupFile()">📥 전체 백업(.json)</button>
+    <button class="chip" onclick="document.getElementById('backup-file-input').click()">📂 백업 불러오기</button>
+    <input type="file" id="backup-file-input" accept=".json,application/json" class="hidden" onchange="importBackupFile(event)">
+  </div>
 
-    <div class="tool-row">
-      <span class="tool-label">폰트</span>
-      <div class="chip-group" id="font-chips"></div>
-    </div>
-
-    <div class="tool-row">
-      <span class="tool-label">글자 크기</span>
-      <button class="chip" onclick="changeFontSize(-1)">A-</button>
-      <input type="number" id="font-size-input" class="input-mini" min="5" max="60" value="14" onchange="setFontSize(this.value)">
-      <span>px</span>
-      <button class="chip" onclick="changeFontSize(1)">A+</button>
-      <button class="chip" id="btn-global-bold" onclick="toggleGlobalBold()">전체 <b>B</b></button>
-    </div>
-
-    <div class="tool-row">
-      <span class="tool-label">📐 인쇄 사이즈</span>
-      <div class="chip-group" id="size-chips">
-        <button class="chip active" data-w="85" data-h="55">85×55mm</button>
-        <button class="chip" data-w="98" data-h="68">98×68mm</button>
-        <button class="chip" data-w="100" data-h="70">100×70mm</button>
-        <button class="chip" data-w="148" data-h="105">A6 (148×105)</button>
-        <button class="chip" data-w="210" data-h="148">A5 (210×148)</button>
-        <button class="chip" data-w="297" data-h="210">A4 (297×210)</button>
-      </div>
-      <span>W <input type="number" id="input-w" class="input-mini" value="85" onchange="applyCustomSize()"></span>
-      <span>× H <input type="number" id="input-h" class="input-mini" value="55" onchange="applyCustomSize()"> mm</span>
-    </div>
-
-    <div class="tool-row">
-      <span class="tool-label">🎨 표시·색상</span>
-      <button class="chip active" id="btn-toggle-title" onclick="toggleTitle()">제목 ON</button>
-      <span>시간칸 <input type="number" id="input-time-w" class="input-mini" value="15" min="8" max="40" onchange="updateLayout()">%</span>
-      <span>줄간격 <input type="number" id="input-lh" class="input-mini" value="1.2" step="0.05" min="0.9" max="2.2" onchange="updateLayout()"></span>
-      <span style="margin-left:4px;">요일일괄 <input type="color" id="color-header-bg" value="#e0f2fe" onchange="applyAllHeaderColors()"></span>
-      <span>글자 <input type="color" id="color-header-fg" value="#0369a1" onchange="applyAllHeaderColors()"></span>
-      <span style="margin-left:4px;">시간칸일괄 <input type="color" id="color-time-bg" value="#f8fafc" onchange="applyAllTimeColors()"></span>
-      <span>글자 <input type="color" id="color-time-fg" value="#334155" onchange="applyAllTimeColors()"></span>
-    </div>
-  </section>
-
-  <!-- 메인 작업 공간 -->
-  <div class="workspace">
-    <div class="preview-area" id="preview-area">
-      <div id="scale-wrapper">
-        <div id="timetable-canvas">
-          <div class="tt-title-bar" id="tt-title" onclick="selectTitle()">📅 우리 아이 시간표</div>
-          <table class="tt-table" id="tt-table"></table>
-        </div>
-      </div>
-    </div>
-
-    <aside class="editor-panel">
-      <h3 id="panel-heading">👆 편집할 영역을 선택하세요</h3>
-
-      <!-- 1. 제목 디자인 편집기 -->
-      <div id="panel-title" class="hidden">
-        <div class="form-group">
-          <label>제목 텍스트</label>
-          <input type="text" id="title-text-input" class="form-control" placeholder="예: 📅 우리 아이 시간표">
-        </div>
-
-        <div class="form-group">
-          <label>정렬 & 스타일</label>
-          <div class="row-actions" style="margin-top:0;">
-            <button class="chip" id="title-align-left" onclick="setTempTitleAlign('left')">왼쪽</button>
-            <button class="chip" id="title-align-center" onclick="setTempTitleAlign('center')">가운데</button>
-            <button class="chip" id="title-align-right" onclick="setTempTitleAlign('right')">오른쪽</button>
-            <button class="chip" id="title-bold-btn" onclick="toggleTempTitleBold()"><b>B</b> 굵게</button>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>제목 글자 크기 (8px ~ 60px)</label>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <button type="button" class="chip" onclick="changeTitleFontSize(-1)">A-</button>
-            <input type="number" id="title-size-input" class="input-mini" min="8" max="60" step="1" value="16" onchange="setTitleFontSizeInput(this.value)">
-            <span>px</span>
-            <button type="button" class="chip" onclick="changeTitleFontSize(1)">A+</button>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>제목 배경 & 글자 색상</label>
-          <div class="palette" id="title-palette"></div>
-          <div style="display:flex; align-items:center; gap:8px; margin-top:6px; font-size:0.8rem;">
-            <span>배경 <input type="color" id="title-bg-input" value="#ffffff"></span>
-            <span>글자 <input type="color" id="title-fg-input" value="#1e293b"></span>
-            <button class="chip" onclick="resetTitleColors()">초기화</button>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>제목 테두리 스타일</label>
-          <div class="row-actions" style="margin-top:0;">
-            <button class="chip" id="title-border-none" onclick="setTempTitleBorder('none')">없음</button>
-            <button class="chip" id="title-border-underline" onclick="setTempTitleBorder('underline')">하단 밑줄</button>
-            <button class="chip" id="title-border-box" onclick="setTempTitleBorder('box')">둥근 배지</button>
-          </div>
-        </div>
-
-        <div class="row-actions">
-          <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="applyTitleEdit()">✓ 적용</button>
-        </div>
+  <!-- =========================================================
+       VIEW 1: 통합 시간표 & 인쇄 편집
+  ========================================================= -->
+  <div id="view-timetable">
+    <section class="toolbar">
+      <div class="tool-row">
+        <span class="tool-label">폰트</span>
+        <div class="chip-group" id="font-chips"></div>
       </div>
 
-      <!-- 2. 요일(열) & 시간 헤더 편집기 -->
-      <div id="panel-col" class="hidden">
-        <div class="form-group">
-          <label id="col-label-title">헤더 라벨 이름</label>
-          <input type="text" id="col-label-input" class="form-control" placeholder="예: 월, 토, 시간">
-        </div>
+      <div class="tool-row">
+        <span class="tool-label">글자 크기</span>
+        <button class="chip" onclick="changeFontSize(-1)">A-</button>
+        <input type="number" id="font-size-input" class="input-mini" min="5" max="60" value="14" onchange="setFontSize(this.value)">
+        <span>px</span>
+        <button class="chip" onclick="changeFontSize(1)">A+</button>
+        <button class="chip" id="btn-global-bold" onclick="toggleGlobalBold()">전체 <b>B</b></button>
+        <span style="color:#cbd5e1;">|</span>
+        <button class="btn btn-success" style="padding:5px 10px;" onclick="syncScheduleToTimetable(true)">🔄 등록된 학교·학원 일정 자동 반영</button>
+      </div>
 
-        <div class="form-group">
-          <label>개별 배경 & 글자 색상</label>
-          <div class="palette" id="col-palette"></div>
-          <div style="display:flex; align-items:center; gap:8px; margin-top:6px; font-size:0.8rem;">
-            <span>배경 <input type="color" id="col-bg-input" value="#e0f2fe"></span>
-            <span>글자 <input type="color" id="col-fg-input" value="#0369a1"></span>
-            <button class="chip" onclick="applyColEdit()">색상 적용</button>
-          </div>
+      <div class="tool-row">
+        <span class="tool-label">📐 인쇄 사이즈</span>
+        <div class="chip-group" id="size-chips">
+          <button class="chip active" data-w="85" data-h="55">85×55mm</button>
+          <button class="chip" data-w="98" data-h="68">98×68mm</button>
+          <button class="chip" data-w="100" data-h="70">100×70mm</button>
+          <button class="chip" data-w="148" data-h="105">A6 (148×105)</button>
+          <button class="chip" data-w="210" data-h="148">A5 (210×148)</button>
+          <button class="chip" data-w="297" data-h="210">A4 (297×210)</button>
         </div>
+        <span>W <input type="number" id="input-w" class="input-mini" value="85" onchange="applyCustomSize()"></span>
+        <span>× H <input type="number" id="input-h" class="input-mini" value="55" onchange="applyCustomSize()"> mm</span>
+      </div>
 
-        <div class="row-actions">
-          <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="applyColEdit()">✓ 이름·색상 적용</button>
-        </div>
+      <div class="tool-row">
+        <span class="tool-label">🎨 표시·색상</span>
+        <button class="chip active" id="btn-toggle-title" onclick="toggleTitle()">제목 ON</button>
+        <span>시간칸 <input type="number" id="input-time-w" class="input-mini" value="15" min="8" max="40" onchange="updateLayout()">%</span>
+        <span>줄간격 <input type="number" id="input-lh" class="input-mini" value="1.2" step="0.05" min="0.9" max="2.2" onchange="updateLayout()"></span>
+        <span style="margin-left:4px;">요일일괄 <input type="color" id="color-header-bg" value="#e0f2fe" onchange="applyAllHeaderColors()"></span>
+        <span>글자 <input type="color" id="color-header-fg" value="#0369a1" onchange="applyAllHeaderColors()"></span>
+        <span style="margin-left:4px;">시간칸일괄 <input type="color" id="color-time-bg" value="#f8fafc" onchange="applyAllTimeColors()"></span>
+        <span>글자 <input type="color" id="color-time-fg" value="#334155" onchange="applyAllTimeColors()"></span>
+      </div>
+    </section>
 
-        <div id="col-manage-box">
-          <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
-          <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-sub); margin-bottom:6px;">요일(열) 추가 및 삭제</label>
-          <div class="row-actions" style="margin-top:0;">
-            <button class="btn" style="flex:1; justify-content:center;" onclick="addColRight()">＋ 열 추가 (오른쪽)</button>
-            <button class="btn btn-danger" style="flex:1; justify-content:center;" onclick="deleteCurrentCol()">－ 열 삭제</button>
+    <div class="workspace">
+      <div class="preview-area" id="preview-area">
+        <div id="scale-wrapper">
+          <div id="timetable-canvas">
+            <div class="tt-title-bar" id="tt-title" onclick="selectTitle()">📅 우리 아이 시간표</div>
+            <table class="tt-table" id="tt-table"></table>
           </div>
         </div>
       </div>
 
-      <!-- 3. 요일 셀 편집기 -->
-      <div id="panel-cell" class="hidden">
-        <div class="form-group">
-          <label>내용 (이모지 직접 입력 · 줄바꿈은 Enter)</label>
-          <textarea id="cell-text" class="form-control" rows="3" placeholder="예: ⚾ 야구"></textarea>
-        </div>
+      <aside class="editor-panel">
+        <h3 id="panel-heading">👆 편집할 영역을 선택하세요</h3>
 
-        <div class="form-group">
-          <label>배경 & 글자 색상</label>
-          <div class="palette" id="color-palette"></div>
-          <div style="display:flex; align-items:center; gap:8px; margin-top:6px; font-size:0.8rem;">
-            <span>배경 <input type="color" id="cell-bg" value="#ffffff"></span>
-            <span>글자 <input type="color" id="cell-fg" value="#1e293b"></span>
-            <button class="chip" onclick="resetCellStyle()">색상 초기화</button>
+        <!-- 1. 제목 디자인 편집기 -->
+        <div id="panel-title" class="hidden">
+          <div class="form-group">
+            <label>제목 텍스트</label>
+            <input type="text" id="title-text-input" class="form-control" placeholder="예: 📅 우리 아이 시간표">
           </div>
-        </div>
 
-        <div class="form-group">
-          <label>스타일 & 병합</label>
+          <div class="form-group">
+            <label>정렬 & 스타일</label>
+            <div class="row-actions" style="margin-top:0;">
+              <button class="chip" id="title-align-left" onclick="setTempTitleAlign('left')">왼쪽</button>
+              <button class="chip" id="title-align-center" onclick="setTempTitleAlign('center')">가운데</button>
+              <button class="chip" id="title-align-right" onclick="setTempTitleAlign('right')">오른쪽</button>
+              <button class="chip" id="title-bold-btn" onclick="toggleTempTitleBold()"><b>B</b> 굵게</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>제목 글자 크기 (8px ~ 60px)</label>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button type="button" class="chip" onclick="changeTitleFontSize(-1)">A-</button>
+              <input type="number" id="title-size-input" class="input-mini" min="8" max="60" step="1" value="16" onchange="setTitleFontSizeInput(this.value)">
+              <span>px</span>
+              <button type="button" class="chip" onclick="changeTitleFontSize(1)">A+</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>제목 배경 & 글자 색상</label>
+            <div class="palette" id="title-palette"></div>
+            <div style="display:flex; align-items:center; gap:8px; margin-top:6px; font-size:0.8rem;">
+              <span>배경 <input type="color" id="title-bg-input" value="#ffffff"></span>
+              <span>글자 <input type="color" id="title-fg-input" value="#1e293b"></span>
+              <button class="chip" onclick="resetTitleColors()">초기화</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>제목 테두리 스타일</label>
+            <div class="row-actions" style="margin-top:0;">
+              <button class="chip" id="title-border-none" onclick="setTempTitleBorder('none')">없음</button>
+              <button class="chip" id="title-border-underline" onclick="setTempTitleBorder('underline')">하단 밑줄</button>
+              <button class="chip" id="title-border-box" onclick="setTempTitleBorder('box')">둥근 배지</button>
+            </div>
+          </div>
+
           <div class="row-actions">
-            <button class="chip" id="cell-bold-btn" onclick="toggleCellBold()"><b>B</b> 굵게</button>
-            <button class="chip" onclick="mergeDown()">⬇ 아래 칸과 병합</button>
-            <button class="chip" onclick="unmergeCell()">🔓 병합 해제</button>
+            <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="applyTitleEdit()">✓ 적용</button>
           </div>
         </div>
 
-        <div class="row-actions">
-          <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="applyCellEdit()">✓ 적용</button>
-          <button class="btn btn-danger" onclick="clearCell()">비우기</button>
-        </div>
-      </div>
+        <!-- 2. 요일(열) & 시간 헤더 편집기 -->
+        <div id="panel-col" class="hidden">
+          <div class="form-group">
+            <label id="col-label-title">헤더 라벨 이름</label>
+            <input type="text" id="col-label-input" class="form-control" placeholder="예: 월, 토, 시간">
+          </div>
 
-      <!-- 4. 시간(행) 편집기 -->
-      <div id="panel-time" class="hidden">
-        <div class="form-group">
-          <label>시간 / 교시 라벨</label>
-          <input type="text" id="time-label-input" class="form-control" placeholder="예: 1교시 또는 09:00">
-        </div>
+          <div class="form-group">
+            <label>개별 배경 & 글자 색상</label>
+            <div class="palette" id="col-palette"></div>
+            <div style="display:flex; align-items:center; gap:8px; margin-top:6px; font-size:0.8rem;">
+              <span>배경 <input type="color" id="col-bg-input" value="#e0f2fe"></span>
+              <span>글자 <input type="color" id="col-fg-input" value="#0369a1"></span>
+              <button class="chip" onclick="applyColEdit()">색상 적용</button>
+            </div>
+          </div>
 
-        <div class="form-group">
-          <label>해당 시간칸 개별 배경 & 글자 색상</label>
-          <div class="palette" id="time-palette"></div>
-          <div style="display:flex; align-items:center; gap:8px; margin-top:6px; font-size:0.8rem;">
-            <span>배경 <input type="color" id="time-bg-input" value="#f8fafc"></span>
-            <span>글자 <input type="color" id="time-fg-input" value="#334155"></span>
+          <div class="row-actions">
+            <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="applyColEdit()">✓ 이름·색상 적용</button>
+          </div>
+
+          <div id="col-manage-box">
+            <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
+            <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-sub); margin-bottom:6px;">요일(열) 추가 및 삭제</label>
+            <div class="row-actions" style="margin-top:0;">
+              <button class="btn" style="flex:1; justify-content:center;" onclick="addColRight()">＋ 열 추가 (오른쪽)</button>
+              <button class="btn btn-danger" style="flex:1; justify-content:center;" onclick="deleteCurrentCol()">－ 열 삭제</button>
+            </div>
           </div>
         </div>
 
-        <div class="row-actions">
-          <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="applyTimeEdit()">✓ 적용</button>
+        <!-- 3. 요일 셀 편집기 -->
+        <div id="panel-cell" class="hidden">
+          <div class="form-group">
+            <label>내용 (이모지 직접 입력 · 줄바꿈은 Enter)</label>
+            <textarea id="cell-text" class="form-control" rows="3" placeholder="예: ⚾ 야구"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>배경 & 글자 색상</label>
+            <div class="palette" id="color-palette"></div>
+            <div style="display:flex; align-items:center; gap:8px; margin-top:6px; font-size:0.8rem;">
+              <span>배경 <input type="color" id="cell-bg" value="#ffffff"></span>
+              <span>글자 <input type="color" id="cell-fg" value="#1e293b"></span>
+              <button class="chip" onclick="resetCellStyle()">색상 초기화</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>스타일 & 병합</label>
+            <div class="row-actions">
+              <button class="chip" id="cell-bold-btn" onclick="toggleCellBold()"><b>B</b> 굵게</button>
+              <button class="chip" onclick="mergeDown()">⬇ 아래 칸과 병합</button>
+              <button class="chip" onclick="unmergeCell()">🔓 병합 해제</button>
+            </div>
+          </div>
+
+          <div class="row-actions">
+            <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="applyCellEdit()">✓ 적용</button>
+            <button class="btn btn-danger" onclick="clearCell()">비우기</button>
+          </div>
         </div>
-        <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
-        <div class="row-actions">
-          <button class="btn" style="flex:1; justify-content:center;" onclick="addRowBelow()">＋ 행 추가 (아래)</button>
-          <button class="btn btn-danger" style="flex:1; justify-content:center;" onclick="deleteCurrentRow()">－ 행 삭제</button>
+
+        <!-- 4. 시간(행) 편집기 -->
+        <div id="panel-time" class="hidden">
+          <div class="form-group">
+            <label>시간 / 교시 라벨</label>
+            <input type="text" id="time-label-input" class="form-control" placeholder="예: 1교시 또는 09:00">
+          </div>
+
+          <div class="form-group">
+            <label>해당 시간칸 개별 배경 & 글자 색상</label>
+            <div class="palette" id="time-palette"></div>
+            <div style="display:flex; align-items:center; gap:8px; margin-top:6px; font-size:0.8rem;">
+              <span>배경 <input type="color" id="time-bg-input" value="#f8fafc"></span>
+              <span>글자 <input type="color" id="time-fg-input" value="#334155"></span>
+            </div>
+          </div>
+
+          <div class="row-actions">
+            <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="applyTimeEdit()">✓ 적용</button>
+          </div>
+          <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
+          <div class="row-actions">
+            <button class="btn" style="flex:1; justify-content:center;" onclick="addRowBelow()">＋ 행 추가 (아래)</button>
+            <button class="btn btn-danger" style="flex:1; justify-content:center;" onclick="deleteCurrentRow()">－ 행 삭제</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 2: 학교 시간표 불러오기 & 학원·방과후·늘봄 관리
+  ========================================================= -->
+  <div id="view-schedule" class="hidden">
+    <div class="hub-grid">
+      <!-- 좌측: 학교 정규 시간표 가져오기 -->
+      <div>
+        <div class="card-box">
+          <h3>🏫 1. 나이스(NEIS) 학교 정규 시간표 조회</h3>
+          <div class="inline-fields">
+            <div>
+              <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">학교명 검색</label>
+              <div style="display:flex; gap:4px; margin-top:4px;">
+                <input type="text" id="neis-school-name" class="form-control" placeholder="예: 오창초등학교">
+                <button class="btn" onclick="searchNeisSchool()">검색</button>
+              </div>
+            </div>
+          </div>
+          <div id="neis-school-results" class="form-group hidden">
+            <label>검색된 학교 선택</label>
+            <select id="neis-school-select" class="form-control"></select>
+          </div>
+          <div class="inline-fields">
+            <div>
+              <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">학년</label>
+              <select id="neis-grade" class="form-control" style="margin-top:4px;">
+                <option value="1">1학년</option>
+                <option value="2">2학년</option>
+                <option value="3">3학년</option>
+                <option value="4">4학년</option>
+                <option value="5">5학년</option>
+                <option value="6">6학년</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">반</label>
+              <input type="number" id="neis-class" class="form-control" style="margin-top:4px;" min="1" max="20" value="1">
+            </div>
+            <div>
+              <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">조회 주간 기준일</label>
+              <input type="date" id="neis-date" class="form-control" style="margin-top:4px;">
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="fetchNeisTimetable()">📥 나이스 정규 시간표 불러오기</button>
+          <div id="neis-status" class="status-text"></div>
+        </div>
+
+        <div class="card-box">
+          <h3>📷 2. 시간표 사진·캡처 AI 인식</h3>
+          <div class="form-group" style="margin-bottom:6px;">
+            <label>학교 시간표 사진 / 알림장 캡처 선택</label>
+            <input type="file" id="timetable-photo-input" accept="image/*" class="form-control" onchange="recognizeTimetablePhoto(event)">
+          </div>
+          <div id="ocr-status" class="status-text">사진을 선택하면 연결된 Cloudflare Worker AI가 교시별·요일별 과목을 자동 추출합니다.</div>
+        </div>
+
+        <div class="card-box">
+          <h3>
+            <span>📋 학교 정규 시간표 확인·수정</span>
+            <button class="chip" onclick="addSchoolPeriod()">＋ 교시 추가</button>
+          </h3>
+          <div style="overflow-x:auto;">
+            <table class="mini-table" id="school-grid-table"></table>
+          </div>
+          <div class="row-actions" style="margin-top:12px;">
+            <button class="btn btn-success" style="flex:1; justify-content:center;" onclick="syncScheduleToTimetable(true)">🔄 학교 + 학원 일정 통합 시간표에 반영</button>
+          </div>
         </div>
       </div>
-    </aside>
+
+      <!-- 우측: 방과후 · 늘봄 · 학원 등록 및 목록 -->
+      <div>
+        <div class="card-box">
+          <h3 id="prog-form-title">➕ 방과후 · 늘봄 · 학원 등록</h3>
+          <input type="hidden" id="prog-edit-id" value="">
+          <div class="inline-fields">
+            <div>
+              <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">구분</label>
+              <select id="prog-category" class="form-control" style="margin-top:4px;">
+                <option value="학원">학원</option>
+                <option value="방과후">방과후</option>
+                <option value="늘봄">늘봄</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">프로그램 / 학원명</label>
+              <input type="text" id="prog-name" class="form-control" style="margin-top:4px;" placeholder="예: ⚾ 야구, 피아노">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>수업 요일 (복수 선택 가능)</label>
+            <div class="day-checks" id="prog-day-checks">
+              <button type="button" class="day-check-btn" data-day="월" onclick="toggleProgDay(this)">월</button>
+              <button type="button" class="day-check-btn" data-day="화" onclick="toggleProgDay(this)">화</button>
+              <button type="button" class="day-check-btn" data-day="수" onclick="toggleProgDay(this)">수</button>
+              <button type="button" class="day-check-btn" data-day="목" onclick="toggleProgDay(this)">목</button>
+              <button type="button" class="day-check-btn" data-day="금" onclick="toggleProgDay(this)">금</button>
+              <button type="button" class="day-check-btn" data-day="토" onclick="toggleProgDay(this)">토</button>
+              <button type="button" class="day-check-btn" data-day="일" onclick="toggleProgDay(this)">일</button>
+            </div>
+          </div>
+
+          <div class="inline-fields">
+            <div>
+              <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">시작 시간</label>
+              <select id="prog-start" class="form-control" style="margin-top:4px;"></select>
+            </div>
+            <div>
+              <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">종료 시간</label>
+              <select id="prog-end" class="form-control" style="margin-top:4px;"></select>
+            </div>
+          </div>
+
+          <div class="inline-fields">
+            <div>
+              <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">월 수강료 (원)</label>
+              <input type="number" id="prog-fee" class="form-control" style="margin-top:4px;" step="1000" min="0" value="0" placeholder="예: 150000">
+            </div>
+            <div>
+              <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">결제일 (매월)</label>
+              <input type="number" id="prog-payday" class="form-control" style="margin-top:4px;" min="1" max="31" value="10">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>시간표 셀 색상</label>
+            <div class="palette" id="prog-palette"></div>
+            <div style="display:flex; align-items:center; gap:10px; font-size:0.8rem;">
+              <span>배경 <input type="color" id="prog-bg" value="#fef3c7"></span>
+              <span>글자 <input type="color" id="prog-fg" value="#1e293b"></span>
+            </div>
+          </div>
+
+          <div class="row-actions">
+            <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="saveProgram()">✓ 일정 저장 및 시간표 반영</button>
+            <button class="btn hidden" id="prog-cancel-btn" onclick="resetProgramForm()">취소</button>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <h3>
+            <span>📚 등록된 방과후·늘봄·학원 목록</span>
+            <button class="btn btn-success" style="padding:4px 10px; font-size:0.78rem;" onclick="syncScheduleToTimetable(true)">🔄 시간표 반영</button>
+          </h3>
+          <div id="program-list-container"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 3: 월별 교육비 관리
+  ========================================================= -->
+  <div id="view-finance" class="hidden">
+    <div class="card-box" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:800; font-size:0.95rem;">📅 정산 기준 월:</span>
+        <input type="month" id="finance-month-input" class="form-control" style="width:auto;" onchange="renderFinanceView()">
+      </div>
+      <div style="font-size:0.82rem; color:var(--text-sub);">
+        등록된 학원·방과후·늘봄의 월 수강료가 자동 연동됩니다.
+      </div>
+    </div>
+
+    <div class="summary-cards">
+      <div class="stat-card">
+        <div class="stat-title">총 월 교육비 합계</div>
+        <div class="stat-val" id="stat-total-fee">0원</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">학원비 소계</div>
+        <div class="stat-val" id="stat-academy-fee" style="color:#2563eb;">0원</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">방과후 · 늘봄 소계</div>
+        <div class="stat-val" id="stat-after-fee" style="color:#059669;">0원</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">납부 완료 / 미납</div>
+        <div class="stat-val" id="stat-paid-status">0원 / 0원</div>
+      </div>
+    </div>
+
+    <div class="hub-grid">
+      <div class="card-box">
+        <h3>💳 정기 수강료 월별 납부 체크</h3>
+        <div style="overflow-x:auto;">
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th style="width:52px;">납부</th>
+                <th>구분</th>
+                <th>과목/학원명</th>
+                <th>결제일</th>
+                <th>월 수강료</th>
+                <th>메모</th>
+              </tr>
+            </thead>
+            <tbody id="finance-regular-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>🧾 교재비 · 특강비 등 비정기 추가 지출</h3>
+        <div class="inline-fields">
+          <div>
+            <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">항목명</label>
+            <input type="text" id="extra-cost-title" class="form-control" style="margin-top:4px;" placeholder="예: 수학 교재비, 방학특강">
+          </div>
+          <div>
+            <label style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">금액 (원)</label>
+            <input type="number" id="extra-cost-amount" class="form-control" style="margin-top:4px;" step="1000" min="0" placeholder="35000">
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center; margin-bottom:12px;" onclick="addExtraCost()">＋ 추가 지출 기록</button>
+        <div id="extra-cost-list"></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -725,6 +1156,9 @@
 </div>
 
 <script>
+  // Weight Tracker와 동일한 Cloudflare Worker 엔드포인트 (API 키는 Cloudflare 환경 변수로 관리)
+  const WORKER_URL = "https://cloudeflare-weight.youngdaisy.workers.dev";
+
   const FONTS = [
     { name: "기본폰트", family: "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" },
     { name: "프리텐다드", family: "'Pretendard', -apple-system, sans-serif" },
@@ -743,9 +1177,25 @@
   ];
 
   const DAY_SEQUENCE = ["월", "화", "수", "목", "금", "토", "일", "비고"];
-  const STORAGE_KEY = "kids_timetable_editor_v12";
+  const TIME_OPTIONS = [
+    "12:00", "12:30", "13:00", "13:30", "14:00", "14:30",
+    "15:00", "15:30", "16:00", "16:30", "17:00", "17:30",
+    "18:00", "18:30", "19:00", "19:30", "20:00"
+  ];
+
+  const STORAGE_KEY = "kids_timetable_editor_v13";
   const SLOTS_KEY = "kids_timetable_slots_v1";
   const BASE_SCALE = 4.2;
+
+  function createDefaultSchoolSchedule() {
+    return [
+      { period: "1교시", days: { "월": "국어", "화": "수학", "수": "국어", "목": "통합", "금": "수학" } },
+      { period: "2교시", days: { "월": "수학", "화": "통합", "수": "수학", "목": "국어", "금": "국어" } },
+      { period: "3교시", days: { "월": "통합", "화": "국어", "수": "통합", "목": "창체", "금": "통합" } },
+      { period: "4교시", days: { "월": "창체", "화": "창체", "수": "안전", "목": "체육", "금": "창체" } },
+      { period: "5교시", days: { "월": "", "화": "즐생", "수": "", "목": "국어", "금": "" } }
+    ];
+  }
 
   let state = {
     title: "📅 우리 아이 시간표",
@@ -783,7 +1233,42 @@
       { time: "3교시", timeBg: "#f8fafc", timeFg: "#334155", cells: defaultRowCells(["통합", "국어", "통합", "창체", "통합"]) },
       { time: "4교시", timeBg: "#f8fafc", timeFg: "#334155", cells: defaultRowCells(["창체", "창체", "안전", "체육", "창체"]) },
       { time: "방과후", timeBg: "#f8fafc", timeFg: "#334155", cells: defaultRowCells(["야구", "한자", "독서", "야구", "놀이"]) }
-    ]
+    ],
+    schoolInfo: {
+      schoolName: "",
+      officeCode: "",
+      schoolCode: "",
+      grade: "1",
+      classNm: "1"
+    },
+    schoolSchedule: createDefaultSchoolSchedule(),
+    programs: [
+      {
+        id: "prog_sample_1",
+        category: "학원",
+        name: "⚾ 야구",
+        days: ["월", "목"],
+        startTime: "15:00",
+        endTime: "16:30",
+        fee: 150000,
+        payDay: 10,
+        bg: "#dbeafe",
+        fg: "#1e293b"
+      },
+      {
+        id: "prog_sample_2",
+        category: "방과후",
+        name: "독서논술",
+        days: ["수"],
+        startTime: "14:00",
+        endTime: "15:00",
+        fee: 35000,
+        payDay: 15,
+        bg: "#fef3c7",
+        fg: "#1e293b"
+      }
+    ],
+    financeRecords: {}
   };
 
   function defaultRowCells(texts) {
@@ -806,13 +1291,21 @@
   let tempTitleBorder = "none";
   let latestGeneratedBlob = null;
   let latestGeneratedFilename = "시간표.png";
+  let searchedSchools = [];
 
   function isAutoRowHeightMode() {
     return state.widthMm >= 148;
   }
 
+  function ensureStateDefaults() {
+    if (!state.schoolInfo) state.schoolInfo = { schoolName: "", officeCode: "", schoolCode: "", grade: "1", classNm: "1" };
+    if (!Array.isArray(state.schoolSchedule)) state.schoolSchedule = createDefaultSchoolSchedule();
+    if (!Array.isArray(state.programs)) state.programs = [];
+    if (!state.financeRecords) state.financeRecords = {};
+  }
+
   function init() {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("kids_timetable_editor_v12");
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -821,17 +1314,706 @@
         }
       } catch (e) {}
     }
+    ensureStateDefaults();
+
+    const today = new Date();
+    document.getElementById("neis-date").value = today.toISOString().slice(0, 10);
+    document.getElementById("finance-month-input").value = today.toISOString().slice(0, 7);
+
     buildFontChips();
     buildPalette("color-palette", "cell-bg");
     buildPalette("title-palette", "title-bg-input");
     buildPalette("col-palette", "col-bg-input");
     buildPalette("time-palette", "time-bg-input");
+    buildPalette("prog-palette", "prog-bg");
+    populateTimeSelects();
     bindSizeChips();
     refreshSlotDropdown();
     syncControlsFromState();
+    renderSchoolGrid();
+    renderProgramList();
+    renderFinanceView();
     pushHistory();
     renderTable();
     window.addEventListener("resize", applyVisualScale);
+  }
+
+  function switchTab(tabName) {
+    ["timetable", "schedule", "finance"].forEach(t => {
+      document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName);
+      document.getElementById(`tab-btn-${t}`).classList.toggle("active", t === tabName);
+    });
+    if (tabName === "timetable") applyVisualScale();
+    if (tabName === "schedule") {
+      renderSchoolGrid();
+      renderProgramList();
+    }
+    if (tabName === "finance") renderFinanceView();
+  }
+
+  function populateTimeSelects() {
+    const startSel = document.getElementById("prog-start");
+    const endSel = document.getElementById("prog-end");
+    startSel.innerHTML = "";
+    endSel.innerHTML = "";
+    TIME_OPTIONS.forEach((t, idx) => {
+      if (idx < TIME_OPTIONS.length - 1) {
+        const o1 = document.createElement("option");
+        o1.value = t;
+        o1.textContent = t;
+        if (t === "14:00") o1.selected = true;
+        startSel.appendChild(o1);
+      }
+      if (idx > 0) {
+        const o2 = document.createElement("option");
+        o2.value = t;
+        o2.textContent = t;
+        if (t === "15:00") o2.selected = true;
+        endSel.appendChild(o2);
+      }
+    });
+  }
+
+  /* =========================================================
+     학교 시간표 관리 + NEIS API 조회 + Cloudflare Worker AI 사진 인식
+  ========================================================= */
+  function renderSchoolGrid() {
+    const table = document.getElementById("school-grid-table");
+    const days = ["월", "화", "수", "목", "금"];
+    let html = `<thead><tr><th style="width:72px;">교시</th>${days.map(d => `<th>${d}</th>`).join("")}<th style="width:42px;">삭제</th></tr></thead><tbody>`;
+
+    state.schoolSchedule.forEach((row, rIdx) => {
+      html += `<tr>`;
+      html += `<td><input type="text" value="${escapeHtml(row.period)}" onchange="updateSchoolPeriodName(${rIdx}, this.value)"></td>`;
+      days.forEach(d => {
+        const val = row.days[d] || "";
+        html += `<td><input type="text" value="${escapeHtml(val)}" placeholder="-" onchange="updateSchoolCell(${rIdx}, '${d}', this.value)"></td>`;
+      });
+      html += `<td><button class="chip" style="padding:2px 6px; color:#ef4444;" onclick="removeSchoolPeriod(${rIdx})">×</button></td>`;
+      html += `</tr>`;
+    });
+    html += `</tbody>`;
+    table.innerHTML = html;
+
+    if (state.schoolInfo) {
+      if (state.schoolInfo.schoolName && !document.getElementById("neis-school-name").value) {
+        document.getElementById("neis-school-name").value = state.schoolInfo.schoolName;
+      }
+      document.getElementById("neis-grade").value = state.schoolInfo.grade || "1";
+      document.getElementById("neis-class").value = state.schoolInfo.classNm || "1";
+    }
+  }
+
+  function updateSchoolPeriodName(rIdx, val) {
+    state.schoolSchedule[rIdx].period = val.trim() || `${rIdx + 1}교시`;
+    pushHistory();
+  }
+
+  function updateSchoolCell(rIdx, day, val) {
+    state.schoolSchedule[rIdx].days[day] = val.trim();
+    pushHistory();
+  }
+
+  function addSchoolPeriod() {
+    const nextNum = state.schoolSchedule.length + 1;
+    state.schoolSchedule.push({
+      period: `${nextNum}교시`,
+      days: { "월": "", "화": "", "수": "", "목": "", "금": "" }
+    });
+    pushHistory();
+    renderSchoolGrid();
+  }
+
+  function removeSchoolPeriod(rIdx) {
+    if (state.schoolSchedule.length <= 1) return;
+    state.schoolSchedule.splice(rIdx, 1);
+    pushHistory();
+    renderSchoolGrid();
+  }
+
+  async function searchNeisSchool() {
+    const name = document.getElementById("neis-school-name").value.trim();
+    const statusEl = document.getElementById("neis-status");
+    if (!name) {
+      alert("학교명을 입력해 주세요. (예: 오창초등학교)");
+      return;
+    }
+    statusEl.textContent = "학교 정보를 검색하는 중...";
+
+    try {
+      const url = `https://open.neis.go.kr/hub/schoolInfo?Type=json&pIndex=1&pSize=20&SCHUL_NM=${encodeURIComponent(name)}`;
+      const res = await fetch(url);
+      const data = await res.json();
+
+      if (!data.schoolInfo || !data.schoolInfo[1] || !data.schoolInfo[1].row) {
+        statusEl.textContent = "검색된 학교가 없습니다. 정확한 학교명을 입력해 주세요.";
+        document.getElementById("neis-school-results").classList.add("hidden");
+        return;
+      }
+
+      searchedSchools = data.schoolInfo[1].row;
+      const sel = document.getElementById("neis-school-select");
+      sel.innerHTML = searchedSchools.map((s, idx) =>
+        `<option value="${idx}">${s.SCHUL_NM} (${s.LCTN_SC_NM} · ${s.ORG_RDNMA || ""})</option>`
+      ).join("");
+      document.getElementById("neis-school-results").classList.remove("hidden");
+      statusEl.textContent = `${searchedSchools.length}개 학교가 검색되었습니다. 학년·반 확인 후 불러오기를 눌러주세요.`;
+    } catch (err) {
+      statusEl.textContent = "나이스 서버 연결 중 오류가 발생했습니다. 네트워크 상태를 확인하거나 AI 사진 인식을 이용해 주세요.";
+    }
+  }
+
+  function getWeekRangeYmd(dateStr) {
+    const base = dateStr ? new Date(dateStr) : new Date();
+    const day = base.getDay();
+    const diffToMon = day === 0 ? -6 : 1 - day;
+    const mon = new Date(base);
+    mon.setDate(base.getDate() + diffToMon);
+    const fri = new Date(mon);
+    fri.setDate(mon.getDate() + 4);
+
+    const fmt = d => d.toISOString().slice(0, 10).replace(/-/g, "");
+    return { fromYmd: fmt(mon), toYmd: fmt(fri) };
+  }
+
+  async function fetchNeisTimetable() {
+    const statusEl = document.getElementById("neis-status");
+
+    let school = null;
+    const selBox = document.getElementById("neis-school-results");
+    if (!selBox.classList.contains("hidden") && searchedSchools.length > 0) {
+      school = searchedSchools[Number(document.getElementById("neis-school-select").value) || 0];
+    } else if (state.schoolInfo && state.schoolInfo.officeCode && state.schoolInfo.schoolCode) {
+      school = {
+        ATPT_OFCDC_SC_CODE: state.schoolInfo.officeCode,
+        SD_SCHUL_CODE: state.schoolInfo.schoolCode,
+        SCHUL_NM: state.schoolInfo.schoolName
+      };
+    } else {
+      await searchNeisSchool();
+      if (searchedSchools.length > 0) {
+        school = searchedSchools[0];
+      }
+    }
+
+    if (!school) return;
+
+    const grade = document.getElementById("neis-grade").value;
+    const classNm = document.getElementById("neis-class").value;
+    const dateVal = document.getElementById("neis-date").value;
+    const { fromYmd, toYmd } = getWeekRangeYmd(dateVal);
+
+    state.schoolInfo = {
+      schoolName: school.SCHUL_NM,
+      officeCode: school.ATPT_OFCDC_SC_CODE,
+      schoolCode: school.SD_SCHUL_CODE,
+      grade,
+      classNm
+    };
+
+    statusEl.textContent = `${school.SCHUL_NM} ${grade}학년 ${classNm}반 시간표 조회 중...`;
+
+    try {
+      const url = `https://open.neis.go.kr/hub/elsTimetable?Type=json&pIndex=1&pSize=100`
+        + `&ATPT_OFCDC_SC_CODE=${school.ATPT_OFCDC_SC_CODE}`
+        + `&SD_SCHUL_CODE=${school.SD_SCHUL_CODE}`
+        + `&GRADE=${grade}&CLASS_NM=${classNm}`
+        + `&TI_FROM_YMD=${fromYmd}&TI_TO_YMD=${toYmd}`;
+
+      const res = await fetch(url);
+      const data = await res.json();
+
+      if (!data.elsTimetable || !data.elsTimetable[1] || !data.elsTimetable[1].row) {
+        statusEl.textContent = "해당 주간에 등록된 나이스 시간표 데이터가 없습니다. (방학 기간이거나 학교 미입력 주간일 수 있습니다. 다른 날짜를 선택해 보세요.)";
+        return;
+      }
+
+      const rows = data.elsTimetable[1].row;
+      const dayNames = ["일", "월", "화", "수", "목", "금", "토"];
+      const periodMap = {};
+
+      rows.forEach(item => {
+        const ymd = item.ALL_TI_YMD;
+        const dObj = new Date(`${ymd.slice(0,4)}-${ymd.slice(4,6)}-${ymd.slice(6,8)}`);
+        const dName = dayNames[dObj.getDay()];
+        if (!["월", "화", "수", "목", "금"].includes(dName)) return;
+
+        const pNum = Number(item.PERIO) || 1;
+        if (!periodMap[pNum]) {
+          periodMap[pNum] = { period: `${pNum}교시`, days: { "월": "", "화": "", "수": "", "목": "", "금": "" } };
+        }
+        periodMap[pNum].days[dName] = (item.ITRT_CNTNT || "").replace(/^-/, "").trim();
+      });
+
+      const sortedPeriods = Object.keys(periodMap).map(Number).sort((a, b) => a - b);
+      if (sortedPeriods.length > 0) {
+        state.schoolSchedule = sortedPeriods.map(p => periodMap[p]);
+        pushHistory();
+        renderSchoolGrid();
+        statusEl.textContent = `✅ ${school.SCHUL_NM} ${grade}학년 ${classNm}반 시간표를 불러왔습니다! 아래 '통합 시간표에 반영'을 누르세요.`;
+      }
+    } catch (err) {
+      statusEl.textContent = "나이스 API 조회 중 오류가 발생했습니다. 아래 시간표 사진 AI 인식을 이용해 주세요.";
+    }
+  }
+
+  function resizeImageToBase64(file, maxWidth = 1280) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+          resolve({
+            base64Data: dataUrl.split(",")[1],
+            mimeType: "image/jpeg"
+          });
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function recognizeTimetablePhoto(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    const statusEl = document.getElementById("ocr-status");
+    statusEl.textContent = "⏳ AI가 시간표 이미지를 분석하는 중입니다...";
+
+    try {
+      const { base64Data, mimeType } = await resizeImageToBase64(file, 1280);
+
+      const promptText = `이 학교 시간표 이미지에서 교시별, 요일별(월, 화, 수, 목, 금) 과목명을 추출해 아래 JSON 형식으로만 응답해줘. 마크다운 코드블록 없이 순수 JSON만 출력해.
+{"schedule":[{"period":"1교시","days":{"월":"국어","화":"수학","수":"국어","목":"통합","금":"수학"}}]}`;
+
+      const res = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          prompt: promptText,
+          imageBase64: base64Data,
+          mimeType
+        })
+      });
+
+      if (!res.ok) throw new Error(`Worker 응답 오류 (${res.status})`);
+      const data = await res.json();
+
+      let parsed = null;
+      if (Array.isArray(data.schedule)) {
+        parsed = data;
+      } else {
+        const rawText = data.text || data.result || (data.candidates && data.candidates[0]?.content?.parts?.[0]?.text) || JSON.stringify(data);
+        const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+        if (jsonMatch) parsed = JSON.parse(jsonMatch[0]);
+      }
+
+      if (parsed && Array.isArray(parsed.schedule) && parsed.schedule.length > 0) {
+        state.schoolSchedule = parsed.schedule.map((item, idx) => ({
+          period: item.period || `${idx + 1}교시`,
+          days: {
+            "월": item.days?.["월"] || "",
+            "화": item.days?.["화"] || "",
+            "수": item.days?.["수"] || "",
+            "목": item.days?.["목"] || "",
+            "금": item.days?.["금"] || ""
+          }
+        }));
+        pushHistory();
+        renderSchoolGrid();
+        statusEl.textContent = "✅ 시간표 이미지 인식이 완료되었습니다! 내용을 확인한 뒤 '통합 시간표에 반영'을 누르세요.";
+      } else {
+        throw new Error("유효한 시간표 데이터 없음");
+      }
+    } catch (err) {
+      statusEl.textContent = "❌ 이미지 인식에 실패했습니다. 시간표 표가 선명하게 찍힌 사진으로 다시 시도해 주세요.";
+    } finally {
+      event.target.value = "";
+    }
+  }
+
+  /* =========================================================
+     방과후 · 늘봄 · 학원 등록 및 방식 B 자동 그리드 매칭
+  ========================================================= */
+  function toggleProgDay(btn) {
+    btn.classList.toggle("active");
+  }
+
+  function saveProgram() {
+    const id = document.getElementById("prog-edit-id").value;
+    const category = document.getElementById("prog-category").value;
+    const name = document.getElementById("prog-name").value.trim();
+    const startTime = document.getElementById("prog-start").value;
+    const endTime = document.getElementById("prog-end").value;
+    const fee = Math.max(0, Number(document.getElementById("prog-fee").value) || 0);
+    const payDay = Math.min(31, Math.max(1, Number(document.getElementById("prog-payday").value) || 10));
+    const bg = document.getElementById("prog-bg").value;
+    const fg = document.getElementById("prog-fg").value;
+
+    const days = Array.from(document.querySelectorAll("#prog-day-checks .day-check-btn.active")).map(b => b.dataset.day);
+
+    if (!name) {
+      alert("프로그램 또는 학원명을 입력해 주세요.");
+      return;
+    }
+    if (days.length === 0) {
+      alert("수업 요일을 1개 이상 선택해 주세요.");
+      return;
+    }
+    if (startTime >= endTime) {
+      alert("종료 시간은 시작 시간보다 늦어야 합니다.");
+      return;
+    }
+
+    const item = {
+      id: id || `prog_${Date.now()}`,
+      category,
+      name,
+      days,
+      startTime,
+      endTime,
+      fee,
+      payDay,
+      bg,
+      fg
+    };
+
+    if (id) {
+      const idx = state.programs.findIndex(p => p.id === id);
+      if (idx !== -1) state.programs[idx] = item;
+    } else {
+      state.programs.push(item);
+    }
+
+    resetProgramForm();
+    renderProgramList();
+    syncScheduleToTimetable(false);
+    alert(`'${name}' 일정이 저장되고 통합 시간표에 반영되었습니다.`);
+  }
+
+  function editProgram(id) {
+    const p = state.programs.find(item => item.id === id);
+    if (!p) return;
+    document.getElementById("prog-form-title").textContent = "✏️ 일정 수정";
+    document.getElementById("prog-edit-id").value = p.id;
+    document.getElementById("prog-category").value = p.category;
+    document.getElementById("prog-name").value = p.name;
+    document.getElementById("prog-start").value = p.startTime;
+    document.getElementById("prog-end").value = p.endTime;
+    document.getElementById("prog-fee").value = p.fee;
+    document.getElementById("prog-payday").value = p.payDay || 10;
+    document.getElementById("prog-bg").value = p.bg || "#fef3c7";
+    document.getElementById("prog-fg").value = p.fg || "#1e293b";
+
+    document.querySelectorAll("#prog-day-checks .day-check-btn").forEach(btn => {
+      btn.classList.toggle("active", p.days.includes(btn.dataset.day));
+    });
+    document.getElementById("prog-cancel-btn").classList.remove("hidden");
+  }
+
+  function deleteProgram(id) {
+    if (!confirm("이 일정을 삭제할까요?")) return;
+    state.programs = state.programs.filter(p => p.id !== id);
+    renderProgramList();
+    syncScheduleToTimetable(false);
+  }
+
+  function resetProgramForm() {
+    document.getElementById("prog-form-title").textContent = "➕ 방과후 · 늘봄 · 학원 등록";
+    document.getElementById("prog-edit-id").value = "";
+    document.getElementById("prog-name").value = "";
+    document.getElementById("prog-fee").value = "0";
+    document.querySelectorAll("#prog-day-checks .day-check-btn").forEach(btn => btn.classList.remove("active"));
+    document.getElementById("prog-cancel-btn").classList.add("hidden");
+  }
+
+  function renderProgramList() {
+    const wrap = document.getElementById("program-list-container");
+    if (state.programs.length === 0) {
+      wrap.innerHTML = `<div class="status-text">등록된 방과후·늘봄·학원 일정이 없습니다.</div>`;
+      return;
+    }
+
+    wrap.innerHTML = state.programs.map(p => {
+      const badgeCls = p.category === "학원" ? "badge-academy" : (p.category === "늘봄" ? "badge-neulbom" : "badge-after");
+      return `
+        <div class="program-item" style="border-left: 5px solid ${p.bg};">
+          <div>
+            <div style="display:flex; align-items:center; gap:6px; margin-bottom:3px;">
+              <span class="badge ${badgeCls}">${p.category}</span>
+              <strong style="font-size:0.92rem;">${escapeHtml(p.name)}</strong>
+            </div>
+            <div style="font-size:0.8rem; color:var(--text-sub);">
+              ${p.days.join("·")} | ${p.startTime}~${p.endTime} | 월 ${Number(p.fee).toLocaleString()}원 (매월 ${p.payDay || 10}일)
+            </div>
+          </div>
+          <div style="display:flex; gap:4px;">
+            <button class="chip" onclick="editProgram('${p.id}')">수정</button>
+            <button class="chip" style="color:#ef4444;" onclick="deleteProgram('${p.id}')">삭제</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function timeToMinutes(tStr) {
+    const [h, m] = tStr.split(":").map(Number);
+    return h * 60 + m;
+  }
+
+  function minutesToTime(mins) {
+    const h = String(Math.floor(mins / 60)).padStart(2, "0");
+    const m = String(mins % 60).padStart(2, "0");
+    return `${h}:${m}`;
+  }
+
+  // 방식 B: 학교 교시 행 + 방과후 30분 단위 그리드 자동 생성 및 연속 시간 병합(rowSpan)
+  function syncScheduleToTimetable(notify = false) {
+    const neededDays = new Set(["월", "화", "수", "목", "금"]);
+    state.programs.forEach(p => p.days.forEach(d => neededDays.add(d)));
+    const orderedDays = ["월", "화", "수", "목", "금", "토", "일"].filter(d => neededDays.has(d));
+
+    const headerBg = state.headerBg || "#e0f2fe";
+    const headerFg = state.headerFg || "#0369a1";
+    const timeBg = state.timeBg || "#f8fafc";
+    const timeFg = state.timeFg || "#334155";
+
+    state.dayHeaders = orderedDays.map(d => {
+      const existing = state.dayHeaders.find(h => h.label === d);
+      return existing ? existing : { label: d, bg: headerBg, fg: headerFg };
+    });
+
+    const newRows = [];
+
+    // 1) 학교 정규 교시 행 추가
+    state.schoolSchedule.forEach(sRow => {
+      const cells = orderedDays.map(d => ({
+        text: sRow.days[d] || "",
+        bg: "#ffffff",
+        fg: "#1e293b",
+        bold: false,
+        rowSpan: 1,
+        hidden: false
+      }));
+      newRows.push({
+        time: sRow.period,
+        timeBg,
+        timeFg,
+        cells
+      });
+    });
+
+    // 2) 방과후/학원 시간대 (최소 시작 ~ 최대 종료 시간을 30분 단위로 그리드 생성)
+    if (state.programs.length > 0) {
+      let minStart = Infinity;
+      let maxEnd = -Infinity;
+      state.programs.forEach(p => {
+        minStart = Math.min(minStart, timeToMinutes(p.startTime));
+        maxEnd = Math.max(maxEnd, timeToMinutes(p.endTime));
+      });
+
+      const slotRows = [];
+      for (let m = minStart; m < maxEnd; m += 30) {
+        const slotStart = m;
+        const slotEnd = m + 30;
+        const label = minutesToTime(slotStart);
+
+        const cells = orderedDays.map(d => {
+          const matched = state.programs.find(p =>
+            p.days.includes(d) &&
+            timeToMinutes(p.startTime) <= slotStart &&
+            timeToMinutes(p.endTime) >= slotEnd
+          );
+          if (matched) {
+            return {
+              text: matched.name,
+              bg: matched.bg || "#fef3c7",
+              fg: matched.fg || "#1e293b",
+              bold: true,
+              rowSpan: 1,
+              hidden: false,
+              _progId: matched.id
+            };
+          }
+          return {
+            text: "",
+            bg: "#ffffff",
+            fg: "#1e293b",
+            bold: false,
+            rowSpan: 1,
+            hidden: false
+          };
+        });
+
+        slotRows.push({
+          time: label,
+          timeBg,
+          timeFg,
+          cells
+        });
+      }
+
+      // 같은 프로그램이 연속 30분 슬롯을 차지할 경우 세로 자동 병합(rowSpan)
+      for (let c = 0; c < orderedDays.length; c++) {
+        let r = 0;
+        while (r < slotRows.length) {
+          const curr = slotRows[r].cells[c];
+          if (curr._progId) {
+            let span = 1;
+            while (
+              r + span < slotRows.length &&
+              slotRows[r + span].cells[c]._progId === curr._progId
+            ) {
+              slotRows[r + span].cells[c].hidden = true;
+              span++;
+            }
+            curr.rowSpan = span;
+            delete curr._progId;
+            r += span;
+          } else {
+            r++;
+          }
+        }
+      }
+
+      slotRows.forEach(sr => newRows.push(sr));
+    }
+
+    state.rows = newRows;
+    selected = null;
+    showPanel(null, "👆 편집할 영역을 선택하세요");
+    pushHistory();
+    renderTable();
+
+    if (notify) {
+      switchTab("timetable");
+    }
+  }
+
+  /* =========================================================
+     월별 교육비 정산 관리
+  ========================================================= */
+  function getMonthFinanceData(ym) {
+    if (!state.financeRecords[ym]) {
+      state.financeRecords[ym] = { paidMap: {}, memoMap: {}, extras: [] };
+    }
+    return state.financeRecords[ym];
+  }
+
+  function renderFinanceView() {
+    const ym = document.getElementById("finance-month-input").value || new Date().toISOString().slice(0, 7);
+    const rec = getMonthFinanceData(ym);
+
+    let academyTotal = 0;
+    let afterTotal = 0;
+    let paidTotal = 0;
+    let unpaidTotal = 0;
+
+    const tbody = document.getElementById("finance-regular-tbody");
+    if (state.programs.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" style="color:var(--text-sub); padding:16px;">등록된 학원·방과후·늘봄 일정이 없습니다.</td></tr>`;
+    } else {
+      tbody.innerHTML = state.programs.map(p => {
+        const fee = Number(p.fee) || 0;
+        const isPaid = !!rec.paidMap[p.id];
+        const memo = rec.memoMap[p.id] || "";
+
+        if (p.category === "학원") academyTotal += fee;
+        else afterTotal += fee;
+
+        if (isPaid) paidTotal += fee;
+        else unpaidTotal += fee;
+
+        return `
+          <tr>
+            <td><input type="checkbox" ${isPaid ? "checked" : ""} onchange="toggleProgramPaid('${ym}', '${p.id}', this.checked)"></td>
+            <td>${p.category}</td>
+            <td style="font-weight:700;">${escapeHtml(p.name)}</td>
+            <td>매월 ${p.payDay || 10}일</td>
+            <td style="font-weight:700;">${fee.toLocaleString()}원</td>
+            <td><input type="text" value="${escapeHtml(memo)}" placeholder="메모 입력" onchange="updateProgramMemo('${ym}', '${p.id}', this.value)"></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    let extraTotal = 0;
+    const extraWrap = document.getElementById("extra-cost-list");
+    if (rec.extras.length === 0) {
+      extraWrap.innerHTML = `<div class="status-text">이번 달 추가 지출 내역이 없습니다.</div>`;
+    } else {
+      extraWrap.innerHTML = rec.extras.map((ex, idx) => {
+        const amt = Number(ex.amount) || 0;
+        extraTotal += amt;
+        paidTotal += amt;
+        return `
+          <div class="program-item">
+            <div>
+              <strong>${escapeHtml(ex.title)}</strong>
+              <span style="margin-left:8px; color:#2563eb; font-weight:700;">${amt.toLocaleString()}원</span>
+            </div>
+            <button class="chip" style="color:#ef4444;" onclick="removeExtraCost('${ym}', ${idx})">삭제</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    const grandTotal = academyTotal + afterTotal + extraTotal;
+    document.getElementById("stat-total-fee").textContent = `${grandTotal.toLocaleString()}원`;
+    document.getElementById("stat-academy-fee").textContent = `${academyTotal.toLocaleString()}원`;
+    document.getElementById("stat-after-fee").textContent = `${afterTotal.toLocaleString()}원`;
+    document.getElementById("stat-paid-status").textContent = `${paidTotal.toLocaleString()}원 / ${unpaidTotal.toLocaleString()}원`;
+  }
+
+  function toggleProgramPaid(ym, progId, checked) {
+    const rec = getMonthFinanceData(ym);
+    rec.paidMap[progId] = checked;
+    pushHistory();
+    renderFinanceView();
+  }
+
+  function updateProgramMemo(ym, progId, val) {
+    const rec = getMonthFinanceData(ym);
+    rec.memoMap[progId] = val;
+    pushHistory();
+  }
+
+  function addExtraCost() {
+    const ym = document.getElementById("finance-month-input").value || new Date().toISOString().slice(0, 7);
+    const title = document.getElementById("extra-cost-title").value.trim();
+    const amount = Math.max(0, Number(document.getElementById("extra-cost-amount").value) || 0);
+    if (!title || amount <= 0) {
+      alert("항목명과 금액을 입력해 주세요.");
+      return;
+    }
+    const rec = getMonthFinanceData(ym);
+    rec.extras.push({ title, amount });
+    document.getElementById("extra-cost-title").value = "";
+    document.getElementById("extra-cost-amount").value = "";
+    pushHistory();
+    renderFinanceView();
+  }
+
+  function removeExtraCost(ym, idx) {
+    const rec = getMonthFinanceData(ym);
+    rec.extras.splice(idx, 1);
+    pushHistory();
+    renderFinanceView();
   }
 
   /* =========================================================
@@ -861,14 +2043,14 @@
 
   function saveNewSlot() {
     const defaultName = state.title.replace(/[^\w가-힣\s]/g, "").trim() || "내 시간표";
-    const name = prompt("저장할 버전 이름을 입력하세요 (같은 이름 입력 시 덮어쓰기):", defaultName);
+    const name = prompt("저장할 버전 이름을 입력하세요 (예: 첫째, 둘째):", defaultName);
     if (!name || !name.trim()) return;
     const cleanName = name.trim();
     const slots = getSavedSlots();
     slots[cleanName] = JSON.parse(JSON.stringify(state));
     localStorage.setItem(SLOTS_KEY, JSON.stringify(slots));
     refreshSlotDropdown(cleanName);
-    alert(`'${cleanName}' 버전이 저장되었습니다. 상단 드롭다운에서 언제든 다시 불러올 수 있습니다.`);
+    alert(`'${cleanName}' 버전이 저장되었습니다.`);
   }
 
   function loadSelectedSlot() {
@@ -877,10 +2059,14 @@
     const slots = getSavedSlots();
     if (!slots[name]) return;
     state = JSON.parse(JSON.stringify(slots[name]));
+    ensureStateDefaults();
     selected = null;
     showPanel(null, "👆 편집할 영역을 선택하세요");
     pushHistory();
     syncControlsFromState();
+    renderSchoolGrid();
+    renderProgramList();
+    renderFinanceView();
     renderTable();
   }
 
@@ -899,7 +2085,7 @@
 
   async function exportBackupFile() {
     const cleanTitle = (state.title.replace(/[^\w가-힣]/g, "") || "시간표").slice(0, 15);
-    const filename = `${cleanTitle}_백업.json`;
+    const filename = `${cleanTitle}_통합백업.json`;
     const jsonStr = JSON.stringify(state, null, 2);
     const blob = new Blob([jsonStr], { type: "application/json" });
 
@@ -910,7 +2096,7 @@
         try {
           await navigator.share({
             files: [file],
-            title: "시간표 백업 파일"
+            title: "시간표·일정 통합 백업 파일"
           });
           return;
         } catch (e) {}
@@ -939,12 +2125,16 @@
           return;
         }
         state = parsed;
+        ensureStateDefaults();
         selected = null;
         showPanel(null, "👆 편집할 영역을 선택하세요");
         pushHistory();
         syncControlsFromState();
+        renderSchoolGrid();
+        renderProgramList();
+        renderFinanceView();
         renderTable();
-        alert("백업 파일을 성공적으로 불러왔습니다! 이어서 수정할 수 있습니다.");
+        alert("백업 파일을 성공적으로 불러왔습니다!");
       } catch (err) {
         alert("파일을 읽는 중 오류가 발생했습니다.");
       } finally {
@@ -969,7 +2159,11 @@
     if (historyIdx > 0) {
       historyIdx--;
       state = JSON.parse(history[historyIdx]);
+      ensureStateDefaults();
       syncControlsFromState();
+      renderSchoolGrid();
+      renderProgramList();
+      renderFinanceView();
       renderTable();
       updateHistoryButtons();
     }
@@ -979,7 +2173,11 @@
     if (historyIdx < history.length - 1) {
       historyIdx++;
       state = JSON.parse(history[historyIdx]);
+      ensureStateDefaults();
       syncControlsFromState();
+      renderSchoolGrid();
+      renderProgramList();
+      renderFinanceView();
       renderTable();
       updateHistoryButtons();
     }
@@ -991,7 +2189,7 @@
   }
 
   function resetAll() {
-    if (confirm("현재 편집 중인 시간표를 기본 설정 상태로 되돌릴까요? (저장된 버전 목록은 유지됩니다)")) {
+    if (confirm("현재 편집 중인 시간표와 일정을 기본 상태로 되돌릴까요? (저장된 버전 목록은 유지됩니다)")) {
       localStorage.removeItem(STORAGE_KEY);
       location.reload();
     }
@@ -1180,7 +2378,7 @@
   }
 
   function escapeHtml(str) {
-    return str
+    return String(str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -1595,6 +2793,9 @@
 
   // 이미지(PNG) 내보내기
   async function exportImage() {
+    if (document.getElementById("view-timetable").classList.contains("hidden")) {
+      switchTab("timetable");
+    }
     const prevSel = selected;
     selected = null;
     renderTable();
@@ -1648,6 +2849,9 @@
 
   // PDF 내보내기
   async function exportPDF() {
+    if (document.getElementById("view-timetable").classList.contains("hidden")) {
+      switchTab("timetable");
+    }
     const prevSel = selected;
     selected = null;
     renderTable();
